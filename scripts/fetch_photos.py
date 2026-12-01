@@ -155,6 +155,11 @@ def pick_photos(sid: str, ent: dict) -> list[dict]:
         lic = classify_license(strip_html(meta.get("LicenseShortName", {}).get("value")))
         if lic["decision"] != AUTO or strip_html(meta.get("Restrictions", {}).get("value")):
             continue
+        # 現地の写真だけを使う（浮世絵・古写真・絵はがきを除く）
+        dt = strip_html(meta.get("DateTimeOriginal", {}).get("value"))
+        yr = next((int(dt[i:i + 4]) for i in range(len(dt) - 3) if dt[i:i + 4].isdigit()), None) if dt else None
+        if (yr is not None and yr < 1990) or (yr is None and lic["family"] == "pd"):
+            continue
         rel = f"images/{sid}/{len(out) + 1}.jpg"
         try:
             save_jpeg(info.get("thumburl") or info["url"], ROOT / rel)
