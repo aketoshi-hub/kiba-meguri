@@ -356,7 +356,7 @@ def nearby_html(s: dict) -> str:
             rows.append(f'<li><span class="pill">{label}</span><a href="https://www.google.com/maps/search/?api=1&query={q}" target="_blank" rel="noopener">{e(p["name"])}</a>　<span class="note">直線で約{d:.0f}km</span></li>')
     if not rows:
         return ""
-    return '<p><b>近くの道の駅・温泉</b>　<span class="note">位置はOpenStreetMapから。車中泊の可否や営業は各施設で確認を</span></p><ul class="plain">' + "".join(rows) + "</ul>"
+    return '<p><b>近くの道の駅・温泉</b>　<span class="note">位置は © OpenStreetMap contributors。車中泊の可否や営業は各施設で確認を</span></p><ul class="plain">' + "".join(rows) + "</ul>"
 
 
 def build_spot(s: dict) -> str:
