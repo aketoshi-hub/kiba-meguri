@@ -7150,7 +7150,13 @@
   "parking": "約20台",
   "car": "",
   "stay": [],
-  "food": [],
+  "food": [
+   {
+    "name": "キララ多伎",
+    "note": "食事処",
+    "url": "https://rurubu.jp/andmore/spot/80033349"
+   }
+  ],
   "local": "",
   "sources": [
    {
@@ -7212,7 +7218,13 @@
   "parking": "約400台。第1・第2駐車場は20分まで無料、以後1時間300円",
   "car": "",
   "stay": [],
-  "food": [],
+  "food": [
+   {
+    "name": "手打うどんおおもり",
+    "note": "うどん",
+    "url": "https://rurubu.jp/andmore/spot/80033651"
+   }
+  ],
   "local": "",
   "sources": [
    {
@@ -7332,7 +7344,23 @@
   "parking": "島に車では渡らない。宮島口（廿日市市）周辺の有料駐車場に停めてフェリーで渡る",
   "car": "",
   "stay": [],
-  "food": [],
+  "food": [
+   {
+    "name": "天心閣",
+    "note": "カフェ",
+    "url": "https://rurubu.jp/andmore/spot/80097216"
+   },
+   {
+    "name": "Cafe Lente",
+    "note": "カフェ",
+    "url": "https://rurubu.jp/andmore/spot/80096684"
+   },
+   {
+    "name": "タムカイマ",
+    "note": "和洋菓子",
+    "url": "https://rurubu.jp/andmore/spot/80096883"
+   }
+  ],
   "local": "",
   "sources": [
    {
@@ -7451,7 +7479,18 @@
   "parking": "近くの無料駐車場を使う",
   "car": "",
   "stay": [],
-  "food": [],
+  "food": [
+   {
+    "name": "お食事処 喜船",
+    "note": "海鮮",
+    "url": "https://rurubu.jp/andmore/spot/80036653"
+   },
+   {
+    "name": "大漁",
+    "note": "食事処",
+    "url": "https://rurubu.jp/andmore/spot/80036588"
+   }
+  ],
   "local": "",
   "sources": [
    {
@@ -7514,7 +7553,18 @@
   "parking": "宮の駐車場はなく、参道入口周辺の民営駐車場を使う",
   "car": "",
   "stay": [],
-  "food": [],
+  "food": [
+   {
+    "name": "うどん茶屋てんてこ舞",
+    "note": "うどん",
+    "url": "https://rurubu.jp/andmore/spot/80036337"
+   },
+   {
+    "name": "ことひらテラス",
+    "note": "茶屋・甘味",
+    "url": "https://rurubu.jp/andmore/spot/80036336"
+   }
+  ],
   "local": "",
   "sources": [
    {
@@ -7576,7 +7626,23 @@
   "parking": "本社に約400台",
   "car": "",
   "stay": [],
-  "food": [],
+  "food": [
+   {
+    "name": "周ちゃんまるごとカフェ",
+    "note": "カフェ",
+    "url": "https://rurubu.jp/andmore/spot/80036777"
+   },
+   {
+    "name": "プチ珈琲館",
+    "note": "カフェ",
+    "url": "https://rurubu.jp/andmore/spot/80036781"
+   },
+   {
+    "name": "JAえひめ未来あぐり工房こめっこぱん。",
+    "note": "パン",
+    "url": "https://rurubu.jp/andmore/spot/80036786"
+   }
+  ],
   "local": "",
   "sources": [
    {
@@ -7811,7 +7877,18 @@
   "parking": "約80台",
   "car": "",
   "stay": [],
-  "food": [],
+  "food": [
+   {
+    "name": "西村商店",
+    "note": "海鮮",
+    "url": "https://rurubu.jp/andmore/spot/80104260"
+   },
+   {
+    "name": "アルパシア",
+    "note": "郷土料理",
+    "url": "https://rurubu.jp/andmore/spot/80037177"
+   }
+  ],
   "local": "",
   "sources": [
    {
