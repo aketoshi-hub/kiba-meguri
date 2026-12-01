@@ -148,7 +148,13 @@
   "parking": "第一展望台に約140台。普通車500円（4月上旬〜11月下旬のみ有料）",
   "car": "",
   "stay": [],
-  "food": [],
+  "food": [
+   {
+    "name": "摩周湖カムイテラス",
+    "note": "茶屋・甘味処（るるぶの周辺グルメより）",
+    "url": "https://rurubu.jp/andmore/spot/80001889"
+   }
+  ],
   "local": "",
   "sources": [
    {
@@ -208,7 +214,18 @@
   "parking": "約300台",
   "car": "",
   "stay": [],
-  "food": [],
+  "food": [
+   {
+    "name": "食堂 うしお",
+    "note": "鮮魚料理（るるぶの周辺グルメより）",
+    "url": "https://rurubu.jp/andmore/spot/80108471"
+   },
+   {
+    "name": "お食事処 みさき",
+    "note": "鮮魚料理（るるぶの周辺グルメより）",
+    "url": "https://rurubu.jp/andmore/spot/80001409"
+   }
+  ],
   "local": "",
   "sources": [
    {
@@ -273,7 +290,18 @@
   "parking": "約200台。土日祝・桜の時期・札幌まつり・正月は混むので公共交通がすすめられている",
   "car": "",
   "stay": [],
-  "food": [],
+  "food": [
+   {
+    "name": "円山炭馳走 鉄八",
+    "note": "食事処（るるぶの周辺グルメより）",
+    "url": "https://rurubu.jp/andmore/spot/80117556"
+   },
+   {
+    "name": "塩成吉思汗 八仙 大通",
+    "note": "ジンギスカン（市街地）（るるぶの周辺グルメより）",
+    "url": "https://rurubu.jp/andmore/spot/80117645"
+   }
+  ],
   "local": "",
   "sources": [
    {
@@ -337,7 +365,18 @@
   "parking": "無料の駐車場あり（50台・北海道観光公式／200台・るるぶ、と案内に差がある）",
   "car": "",
   "stay": [],
-  "food": [],
+  "food": [
+   {
+    "name": "マルトマ食堂",
+    "note": "ラーメン・海鮮（苫小牧）（るるぶの周辺グルメより）",
+    "url": "https://rurubu.jp/andmore/spot/80001002"
+   },
+   {
+    "name": "魚活鮮とあぶり焼 海へ 苫小牧店",
+    "note": "鮮魚料理（苫小牧）（るるぶの周辺グルメより）",
+    "url": "https://rurubu.jp/andmore/spot/80105508"
+   }
+  ],
   "local": "",
   "sources": [
    {
@@ -709,7 +748,18 @@
   "parking": "神社専用はなく、休屋の南・北駐車場（計約450台、有料。普通車1日500円）を使う",
   "car": "",
   "stay": [],
-  "food": [],
+  "food": [
+   {
+    "name": "十和田食堂",
+    "note": "鮮魚料理（るるぶの周辺グルメより）",
+    "url": "https://rurubu.jp/andmore/spot/80002221"
+   },
+   {
+    "name": "信州屋",
+    "note": "洋食・レストラン（るるぶの周辺グルメより）",
+    "url": "https://rurubu.jp/andmore/spot/80002218"
+   }
+  ],
   "local": "",
   "sources": [
    {
@@ -1131,7 +1181,13 @@
   "parking": "山頂に約300台（羽黒山有料道路を使う）。随神門側から石段を歩く場合は麓の駐車場",
   "car": "",
   "stay": [],
-  "food": [],
+  "food": [
+   {
+    "name": "羽黒山斎館",
+    "note": "和食（精進料理）（るるぶの周辺グルメより）",
+    "url": "https://rurubu.jp/andmore/spot/80004566"
+   }
+  ],
   "local": "",
   "sources": [
    {
@@ -1322,7 +1378,18 @@
   "parking": "寺の駐車場はなく、門前の民営駐車場（1回500円前後、計約1000台）を使う",
   "car": "",
   "stay": [],
-  "food": [],
+  "food": [
+   {
+    "name": "ふもとや",
+    "note": "食事処（るるぶの周辺グルメより）",
+    "url": "https://rurubu.jp/andmore/spot/80004392"
+   },
+   {
+    "name": "瀧不動生蕎麦",
+    "note": "そば（るるぶの周辺グルメより）",
+    "url": "https://rurubu.jp/andmore/spot/80004313"
+   }
+  ],
   "local": "",
   "sources": [
    {
@@ -2383,7 +2450,18 @@
   "parking": "無料、約200台",
   "car": "",
   "stay": [],
-  "food": [],
+  "food": [
+   {
+    "name": "寒香亭",
+    "note": "茶屋・甘味処（るるぶの周辺グルメより）",
+    "url": "https://rurubu.jp/andmore/spot/80010128"
+   },
+   {
+    "name": "野の花庵",
+    "note": "そば・うどん（るるぶの周辺グルメより）",
+    "url": "https://rurubu.jp/andmore/spot/80010100"
+   }
+  ],
   "local": "",
   "sources": [
    {
@@ -2565,7 +2643,23 @@
   "parking": "参拝者用 約50台。台数が少ないので参拝後はすぐ出ること",
   "car": "",
   "stay": [],
-  "food": [],
+  "food": [
+   {
+    "name": "Bon Vent",
+    "note": "フランス料理（るるぶの周辺グルメより）",
+    "url": "https://rurubu.jp/andmore/spot/80134378"
+   },
+   {
+    "name": "喫茶ベリエ",
+    "note": "カフェ（るるぶの周辺グルメより）",
+    "url": "https://rurubu.jp/andmore/spot/80134176"
+   },
+   {
+    "name": "DIP ME BANANA",
+    "note": "スイーツ（るるぶの周辺グルメより）",
+    "url": "https://rurubu.jp/andmore/spot/80134296"
+   }
+  ],
   "local": "",
   "sources": [
    {
@@ -2628,7 +2722,23 @@
   "parking": "山麓の駐車場 約250台。1日 普通車500円・大型車1000円",
   "car": "",
   "stay": [],
-  "food": [],
+  "food": [
+   {
+    "name": "TAKAO MOUNTAIN HOUSE",
+    "note": "カフェ（るるぶの周辺グルメより）",
+    "url": "https://rurubu.jp/andmore/spot/80133547"
+   },
+   {
+    "name": "TAKAO COFFEE ROASTERY＆CREAM",
+    "note": "カフェ（るるぶの周辺グルメより）",
+    "url": "https://rurubu.jp/andmore/spot/80124444"
+   },
+   {
+    "name": "有喜堂本店 工場店",
+    "note": "和洋菓子（るるぶの周辺グルメより）",
+    "url": "https://rurubu.jp/andmore/spot/81266218"
+   }
+  ],
   "local": "",
   "sources": [
    {
@@ -2696,7 +2806,18 @@
   "parking": "神社に駐車場はなく、麓の阿夫利第1駐車場などに停めてケーブルカーで上がる",
   "car": "",
   "stay": [],
-  "food": [],
+  "food": [
+   {
+    "name": "とうふ処 小川家",
+    "note": "郷土料理（豆腐）（るるぶの周辺グルメより）",
+    "url": "https://rurubu.jp/andmore/spot/80014257"
+   },
+   {
+    "name": "ねぎし旅館",
+    "note": "和食（るるぶの周辺グルメより）",
+    "url": "https://rurubu.jp/andmore/spot/80014256"
+   }
+  ],
   "local": "",
   "sources": [
    {
@@ -2821,7 +2942,23 @@
   "parking": "無料、約50台。大型バスも停められる（事前に問い合わせ）",
   "car": "",
   "stay": [],
-  "food": [],
+  "food": [
+   {
+    "name": "酒菜処もりた",
+    "note": "郷土料理（るるぶの周辺グルメより）",
+    "url": "https://rurubu.jp/andmore/spot/80010215"
+   },
+   {
+    "name": "Big Mama’s Cafe",
+    "note": "カフェ（るるぶの周辺グルメより）",
+    "url": "https://rurubu.jp/andmore/spot/80010231"
+   },
+   {
+    "name": "角八本店",
+    "note": "和洋菓子（るるぶの周辺グルメより）",
+    "url": "https://rurubu.jp/andmore/spot/80010220"
+   }
+  ],
   "local": "",
   "sources": [
    {
@@ -2888,7 +3025,23 @@
   "parking": "神社の駐車場はない。江の島島内の県営・民営駐車場を使う（休日は混む）",
   "car": "",
   "stay": [],
-  "food": [],
+  "food": [
+   {
+    "name": "あさひ本店",
+    "note": "和洋菓子（るるぶの周辺グルメより）",
+    "url": "https://rurubu.jp/andmore/spot/80014080"
+   },
+   {
+    "name": "江の島パンケーキ",
+    "note": "カフェ（るるぶの周辺グルメより）",
+    "url": "https://rurubu.jp/andmore/spot/80112248"
+   },
+   {
+    "name": "湘南韓国料理 GOKAN",
+    "note": "韓国料理（るるぶの周辺グルメより）",
+    "url": "https://rurubu.jp/andmore/spot/80119634"
+   }
+  ],
   "local": "",
   "sources": [
    {
@@ -3337,7 +3490,13 @@
   "parking": "中宮祈願殿に駐車場あり。峰本社へは立山駅の駐車場に停めて、ケーブルカーとバスで室堂へ上がり、そこから登山",
   "car": "",
   "stay": [],
-  "food": [],
+  "food": [
+   {
+    "name": "NATUR",
+    "note": "カフェ（るるぶの周辺グルメより）",
+    "url": "https://rurubu.jp/andmore/spot/80016233"
+   }
+  ],
   "local": "",
   "sources": [
    {
@@ -3526,7 +3685,23 @@
   "parking": "約100台",
   "car": "",
   "stay": [],
-  "food": [],
+  "food": [
+   {
+    "name": "あづみ野ごはん 風ゆら",
+    "note": "和食（るるぶの周辺グルメより）",
+    "url": "https://rurubu.jp/andmore/spot/80019584"
+   },
+   {
+    "name": "イタリア料理ラ・フェリチタァ",
+    "note": "イタリア料理（るるぶの周辺グルメより）",
+    "url": "https://rurubu.jp/andmore/spot/80019580"
+   },
+   {
+    "name": "あづみ堂",
+    "note": "食料品・地酒（るるぶの周辺グルメより）",
+    "url": "https://rurubu.jp/andmore/spot/80019587"
+   }
+  ],
   "local": "",
   "sources": [
    {
