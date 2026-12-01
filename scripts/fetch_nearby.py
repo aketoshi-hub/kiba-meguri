@@ -33,7 +33,7 @@ def get(url: str, params: dict) -> dict:
                 return json.load(r)
         except Exception as e:  # noqa: BLE001
             print("  retry", e, file=sys.stderr)
-            time.sleep(20 * (i + 1))
+            time.sleep(70 * (i + 1))
     raise RuntimeError("failed")
 
 
@@ -47,8 +47,12 @@ def classes(names: list[str]) -> list[str]:
     return [c for c, n in rows[:3] if n >= 2]
 
 
+# 前回の実行で多数決により決まった分類（問い合わせ回数を減らすため固定）
+FIXED = {"michinoeki": ["Q1187691"], "onsen": ["Q655311", "Q11408869", "Q11428612"]}
+
+
 def collect(kind: str) -> list[dict]:
-    cls = classes(SAMPLES[kind])
+    cls = FIXED.get(kind) or classes(SAMPLES[kind])
     if not cls:
         return []
     values = " ".join(f"wd:{c}" for c in cls)
@@ -76,7 +80,14 @@ def collect(kind: str) -> list[dict]:
 
 def main() -> None:
     for kind in ("michinoeki", "onsen"):
-        rows = collect(kind)
+        if (ROOT / "data" / f"{kind}.json").exists() and "--force" not in sys.argv:
+            continue
+        time.sleep(65)
+        try:
+            rows = collect(kind)
+        except RuntimeError:
+            print(f"  {kind}: 取得できず、次回に回す", file=sys.stderr)
+            continue
         if rows:
             (ROOT / "data" / f"{kind}.json").write_text(json.dumps(rows, ensure_ascii=False, indent=0), encoding="utf-8")
 
