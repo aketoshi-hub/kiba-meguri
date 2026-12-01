@@ -996,15 +996,36 @@
   "goshuin": "確認中",
   "hours": "確認中",
   "fee": "確認中",
-  "tel": "",
-  "tel_label": "",
+  "tel": "018-892-3002",
+  "tel_label": "唐松神社",
   "official": "",
   "parking": "確認中",
   "car": "",
   "stay": [],
-  "food": [],
+  "food": [
+   {
+    "name": "千寿し",
+    "note": "寿司、約660m",
+    "url": ""
+   },
+   {
+    "name": "居酒屋 澤",
+    "note": "居酒屋、約730m",
+    "url": ""
+   },
+   {
+    "name": "ラーメンショップAji-Q協和店",
+    "note": "ラーメン、約940m",
+    "url": ""
+   }
+  ],
   "local": "",
-  "sources": [],
+  "sources": [
+   {
+    "title": "じゃらんnet",
+    "url": "https://www.jalan.net/kankou/spt_05427ag2130012260/"
+   }
+  ],
   "checked": "",
   "visited": null,
   "impression": null,
@@ -1316,7 +1337,18 @@
   "parking": "約300台",
   "car": "",
   "stay": [],
-  "food": [],
+  "food": [
+   {
+    "name": "塩竈 すし哲 本店",
+    "note": "寿司",
+    "url": "https://rurubu.jp/andmore/spot/80003503"
+   },
+   {
+    "name": "シェヌー",
+    "note": "フランス料理",
+    "url": "https://rurubu.jp/andmore/spot/80003504"
+   }
+  ],
   "local": "",
   "sources": [
    {
@@ -1570,7 +1602,18 @@
   "parking": "約120台",
   "car": "",
   "stay": [],
-  "food": [],
+  "food": [
+   {
+    "name": "花扇",
+    "note": "そば",
+    "url": "https://rurubu.jp/andmore/spot/80005850"
+   },
+   {
+    "name": "天国茶屋",
+    "note": "郷土料理",
+    "url": "https://rurubu.jp/andmore/spot/80005839"
+   }
+  ],
   "local": "",
   "sources": [
    {
@@ -1744,7 +1787,18 @@
   "parking": "約50台",
   "car": "",
   "stay": [],
-  "food": [],
+  "food": [
+   {
+    "name": "コーヒーショップ スプーン",
+    "note": "カフェ",
+    "url": "https://rurubu.jp/andmore/spot/80007006"
+   },
+   {
+    "name": "レークス日光",
+    "note": "洋食",
+    "url": "https://rurubu.jp/andmore/spot/80006976"
+   }
+  ],
   "local": "",
   "sources": [
    {
@@ -1859,15 +1913,20 @@
   "goshuin": "確認中",
   "hours": "確認中",
   "fee": "確認中",
-  "tel": "",
-  "tel_label": "",
+  "tel": "0294-21-8445",
+  "tel_label": "御岩神社",
   "official": "",
-  "parking": "確認中",
+  "parking": "あり（台数は案内に記載なし）",
   "car": "",
   "stay": [],
   "food": [],
   "local": "",
-  "sources": [],
+  "sources": [
+   {
+    "title": "観光いばらき",
+    "url": "https://www.ibarakiguide.jp/spot.php?mode=detail&code=470"
+   }
+  ],
   "checked": "",
   "visited": null,
   "impression": null,
@@ -2067,7 +2126,18 @@
   "parking": "約200台",
   "car": "",
   "stay": [],
-  "food": [],
+  "food": [
+   {
+    "name": "海のごはん家 磯菊",
+    "note": "海鮮",
+    "url": "https://rurubu.jp/andmore/spot/80104208"
+   },
+   {
+    "name": "磯料理 山水",
+    "note": "海鮮",
+    "url": "https://rurubu.jp/andmore/spot/80006402"
+   }
+  ],
   "local": "",
   "sources": [
    {
@@ -2129,7 +2199,18 @@
   "parking": "神社の駐車場 約80台、500円（祈祷を受けると無料）",
   "car": "",
   "stay": [],
-  "food": [],
+  "food": [
+   {
+    "name": "おみやげ・お食事処 神田家",
+    "note": "食事処・郷土料理",
+    "url": "https://rurubu.jp/andmore/spot/80006206"
+   },
+   {
+    "name": "つつじヶ丘レストハウス",
+    "note": "食事処",
+    "url": "https://rurubu.jp/andmore/spot/80006190"
+   }
+  ],
   "local": "",
   "sources": [
    {
@@ -2193,7 +2274,18 @@
   "parking": "約30台。周辺にコインパーキングあり",
   "car": "",
   "stay": [],
-  "food": [],
+  "food": [
+   {
+    "name": "泰山堂カフェ",
+    "note": "カフェ",
+    "url": "https://rurubu.jp/andmore/spot/80067792"
+   },
+   {
+    "name": "うまいもの処 みな寿し",
+    "note": "寿司",
+    "url": "https://rurubu.jp/andmore/spot/80008731"
+   }
+  ],
   "local": "",
   "sources": [
    {
@@ -2256,7 +2348,23 @@
   "parking": "神宮の駐車場 約115台、普通車300円（正月は変わる）",
   "car": "",
   "stay": [],
-  "food": [],
+  "food": [
+   {
+    "name": "丸三老舗 神宮駅前店",
+    "note": "和菓子",
+    "url": "https://rurubu.jp/andmore/spot/80006249"
+   },
+   {
+    "name": "アイリスラーメン",
+    "note": "ラーメン",
+    "url": "https://rurubu.jp/andmore/spot/80006254"
+   },
+   {
+    "name": "イタリア料理 Buona Fortuna",
+    "note": "イタリア料理",
+    "url": "https://rurubu.jp/andmore/spot/80006253"
+   }
+  ],
   "local": "",
   "sources": [
    {
@@ -2319,7 +2427,18 @@
   "parking": "秩父市営三峯駐車場 普通車約250台・大型19台、1日520円",
   "car": "",
   "stay": [],
-  "food": [],
+  "food": [
+   {
+    "name": "お食事処 郷路館",
+    "note": "郷土料理",
+    "url": "https://rurubu.jp/andmore/spot/80008709"
+   },
+   {
+    "name": "小教院",
+    "note": "カフェ",
+    "url": "https://rurubu.jp/andmore/spot/80008694"
+   }
+  ],
   "local": "",
   "sources": [
    {
@@ -8447,15 +8566,36 @@
   "goshuin": "確認中",
   "hours": "確認中",
   "fee": "確認中",
-  "tel": "",
-  "tel_label": "",
+  "tel": "0967-83-0159",
+  "tel_label": "幣立神宮",
   "official": "",
-  "parking": "確認中",
+  "parking": "80台",
   "car": "",
   "stay": [],
-  "food": [],
+  "food": [
+   {
+    "name": "ゆずの木 ねむの木 みずたまの木",
+    "note": "山都町のカフェ",
+    "url": ""
+   },
+   {
+    "name": "Wakka",
+    "note": "天然水を使った手打ちそば",
+    "url": ""
+   },
+   {
+    "name": "JUGAAD BROS DOUGHNUTS",
+    "note": "馬見原商店街のドーナツ店",
+    "url": ""
+   }
+  ],
   "local": "",
-  "sources": [],
+  "sources": [
+   {
+    "title": "もっと、もーっと！くまもっと。（熊本県観光サイト）",
+    "url": "https://kumamoto.guide/spots/detail/11820"
+   }
+  ],
   "checked": "",
   "visited": null,
   "impression": null,
@@ -8465,7 +8605,8 @@
   "ki_reason": [
    "九州のほぼ中央、山都町の山の中に鎮まる。九州の真ん中は、四方の海から最も遠い場所。気の目線では、九州全体の気の中心。",
    "本殿裏の巨大な檜と、石段を下った先の東御手洗の湧き水。五色人祭は、世界の人々の祖先を祀るとされる祭り。人を分けずにつなぐ気。"
-  ]
+  ],
+  "parking_short": "80台"
  },
  {
   "kami": [],
