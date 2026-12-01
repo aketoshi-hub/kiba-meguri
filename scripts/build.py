@@ -228,6 +228,16 @@ def build_spot(s: dict) -> str:
     tags = "".join(f'<span class="pill">{e(t)}</span>' for t in s["origin_tags"])
     kis = "".join(f'<span class="pill" style="background:#f3e6c8">{e(t)}</span>' for t in s["ki_tags"])
     kigan = "".join(f'<span class="pill">{e(t)}</span>' for t in s["kigan"])
+    if s.get("tel"):
+        telbtn = f'<a class="btn" href="{tel_href(s["tel"])}">電話する</a>'
+        telnote = f'<p class="note">電話先：{e(s["tel_label"])}（{e(s["tel"])}）</p>'
+    else:
+        telbtn = ""
+        telnote = '<p class="note">電話番号は確認中。公式サイトかGoogleマップの情報で確かめてほしい。</p>'
+    if s.get("checked"):
+        checked = f"<p>情報を確かめた日：{e(s['checked'])}。参拝時間や御朱印の受付は変わることがあるので、出かける前に電話か公式で確かめてほしい。</p>"
+    else:
+        checked = "<p>由来は一般に伝わる話をもとにまとめた。参拝時間・御朱印・駐車場などはまだ確かめていない（順に確認して更新する）。出かける前に公式で確かめてほしい。</p>"
     ph = s.get("photos") or []
     gallery = ""
     if ph:
@@ -242,10 +252,10 @@ def build_spot(s: dict) -> str:
 <div class="lead">{e(s['lead'])}</div></div></div>
 <div class="actions">
 <a class="btn pri" href="{gmap_dir(s)}" target="_blank" rel="noopener">ここへ行く（ナビ）</a>
-<a class="btn" href="{tel_href(s['tel'])}">電話する</a>
+{telbtn}
 <a class="btn" href="{gmap_search(s)}" target="_blank" rel="noopener">Googleマップで見る</a>
 {official}</div>
-<p class="note">電話先：{e(s['tel_label'])}（{e(s['tel'])}）</p>
+{telnote}
 <div class="cols"><div>
 <section class="blk ki-box"><h2>気功家の目で見るところ</h2><p>{e(s['why'])}</p>
 <p><b>向いている人</b>　{e(s['suits'])}</p><p><b>過ごし方</b>　{e(s['howto'])}</p>{health}</section>
@@ -254,10 +264,10 @@ def build_spot(s: dict) -> str:
 <section class="blk"><h2>由来と神々</h2>{story}<p class="note">祀られている神：{e(kami)}</p></section>
 <section class="blk"><h2>地図（Googleマップ）</h2><iframe class="gmap" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://maps.google.com/maps?q={s['lat']},{s['lng']}&z=15&output=embed" title="{e(s['name'])}の地図"></iframe>
 <p class="note"><a href="{gmap_search(s)}" target="_blank" rel="noopener">Googleマップのアプリで開く</a></p></section>
-<section class="blk"><h2>車で行く人へ</h2><p>{e(s['car'])}</p><p><b>駐車場</b>　{e(s['parking'])}</p>
+<section class="blk"><h2>車で行く人へ</h2>{f"<p>{e(s['car'])}</p>" if s['car'] else ""}<p><b>駐車場</b>　{e(s['parking'])}</p>
 <p><b>近くで泊まる・停める</b></p><ul class="plain">{stay}</ul></section>
-<section class="blk"><h2>近くで食べる・買う</h2><ul class="plain">{food}</ul><p style="margin-top:10px"><b>あわせて</b>　{e(s['local'])}</p></section>
-<section class="blk sources"><h2>出典と確認日</h2><ul class="plain">{src}{wiki}</ul><p>情報を確かめた日：{e(s['checked'])}。参拝時間や御朱印の受付は変わることがあるので、出かける前に電話か公式で確かめてほしい。</p></section>
+<section class="blk"><h2>近くで食べる・買う</h2><ul class="plain">{food}</ul>{f'<p style="margin-top:10px"><b>あわせて</b>　{e(s["local"])}</p>' if s['local'] else ""}</section>
+<section class="blk sources"><h2>出典と確認日</h2><ul class="plain">{src}{wiki}</ul>{checked}</section>
 </div>
 <aside class="side"><dl>
 <dt>御朱印</dt><dd>{e(s['goshuin'])}</dd>
