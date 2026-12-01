@@ -1,0 +1,42 @@
+{
+ "togakushi": {
+  "qid": "Q218828",
+  "lat": 36.742504,
+  "lng": 138.085128,
+  "official": "https://www.togakushi-jinja.jp/",
+  "jawiki": "戸隠神社",
+  "distance_km": 2.5
+ },
+ "haruna": {
+  "qid": "Q3128007",
+  "lat": 36.454237,
+  "lng": 138.850161,
+  "official": "http://www.haruna.or.jp/",
+  "jawiki": "榛名神社",
+  "distance_km": 0.9
+ },
+ "muro-ryuketsu": {
+  "qid": "Q135038988",
+  "lat": 34.534893,
+  "lng": 136.047162,
+  "official": null,
+  "jawiki": "龍穴神社",
+  "distance_km": 0.8
+ },
+ "amanoiwato": {
+  "qid": "Q2841102",
+  "lat": 32.734444,
+  "lng": 131.350556,
+  "official": null,
+  "jawiki": "天岩戸神社",
+  "distance_km": 0.4
+ },
+ "munakata": {
+  "qid": "Q704962",
+  "lat": 33.830833,
+  "lng": 130.514167,
+  "official": "http://www.munakata-taisha.or.jp/",
+  "jawiki": "宗像大社",
+  "distance_km": 0.1
+ }
+}

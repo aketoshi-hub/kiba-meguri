@@ -1,0 +1,196 @@
+{
+ "togakushi": [
+  {
+   "src": "images/togakushi/1.jpg",
+   "file": "160430 Togakushi-jinja Chusha Nagano Japan02n.jpg",
+   "author": "663highland",
+   "license": "CC BY 2.5",
+   "licenseUrl": "https://creativecommons.org/licenses/by/2.5",
+   "page": "https://commons.wikimedia.org/wiki/File:160430_Togakushi-jinja_Chusha_Nagano_Japan02n.jpg"
+  },
+  {
+   "src": "images/togakushi/2.jpg",
+   "file": "Hiroshige II Shinshū Togakushiyama.jpg",
+   "author": "Utagawa Hiroshige II",
+   "license": "Public domain",
+   "licenseUrl": "",
+   "page": "https://commons.wikimedia.org/wiki/File:Hiroshige_II_Shinsh%C5%AB_Togakushiyama.jpg"
+  },
+  {
+   "src": "images/togakushi/3.jpg",
+   "file": "Togakushi - Togakushi0.jpg",
+   "author": "lumoplank",
+   "license": "CC0",
+   "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+   "page": "https://commons.wikimedia.org/wiki/File:Togakushi_-_Togakushi0.jpg"
+  },
+  {
+   "src": "images/togakushi/4.jpg",
+   "file": "Togakushi - Togakushi13.jpg",
+   "author": "lumoplank",
+   "license": "CC0",
+   "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+   "page": "https://commons.wikimedia.org/wiki/File:Togakushi_-_Togakushi13.jpg"
+  },
+  {
+   "src": "images/togakushi/5.jpg",
+   "file": "Togakushi - Togakushi17.jpg",
+   "author": "lumoplank",
+   "license": "CC0",
+   "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+   "page": "https://commons.wikimedia.org/wiki/File:Togakushi_-_Togakushi17.jpg"
+  },
+  {
+   "src": "images/togakushi/6.jpg",
+   "file": "Togakushi - Togakushi6.jpg",
+   "author": "lumoplank",
+   "license": "CC0",
+   "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+   "page": "https://commons.wikimedia.org/wiki/File:Togakushi_-_Togakushi6.jpg"
+  }
+ ],
+ "haruna": [
+  {
+   "src": "images/haruna/1.jpg",
+   "file": "Haruna Honden.JPG",
+   "author": "Unkei6hokusai4",
+   "license": "CC BY-SA 3.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Haruna_Honden.JPG"
+  },
+  {
+   "src": "images/haruna/2.jpg",
+   "file": "Haruna-jinja (sanctuaire de Haruna) - panneau de porte sculpté - A56265.jpg",
+   "author": "Dumas Roger",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Haruna-jinja_(sanctuaire_de_Haruna)_-_panneau_de_porte_sculpt%C3%A9_-_A56265.jpg"
+  }
+ ],
+ "muro-ryuketsu": [
+  {
+   "src": "images/muro-ryuketsu/1.jpg",
+   "file": "Murouji-ryuketsu-jinja haiden.jpg",
+   "author": "KENPEI",
+   "license": "CC BY-SA 3.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Murouji-ryuketsu-jinja_haiden.jpg"
+  },
+  {
+   "src": "images/muro-ryuketsu/2.jpg",
+   "file": "Muro-ryuketsu-jinja, Amanoiwato-1.jpg",
+   "author": "Saigen Jiro",
+   "license": "CC0",
+   "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+   "page": "https://commons.wikimedia.org/wiki/File:Muro-ryuketsu-jinja,_Amanoiwato-1.jpg"
+  },
+  {
+   "src": "images/muro-ryuketsu/3.jpg",
+   "file": "Muro-ryuketsu-jinja, Amanoiwato-2.jpg",
+   "author": "Saigen Jiro",
+   "license": "CC0",
+   "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+   "page": "https://commons.wikimedia.org/wiki/File:Muro-ryuketsu-jinja,_Amanoiwato-2.jpg"
+  },
+  {
+   "src": "images/muro-ryuketsu/4.jpg",
+   "file": "Muro-ryuketsu-jinja, Amanoiwato-3.jpg",
+   "author": "Saigen Jiro",
+   "license": "CC0",
+   "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+   "page": "https://commons.wikimedia.org/wiki/File:Muro-ryuketsu-jinja,_Amanoiwato-3.jpg"
+  },
+  {
+   "src": "images/muro-ryuketsu/5.jpg",
+   "file": "Muro-ryuketsu-jinja, entrance.jpg",
+   "author": "Saigen Jiro",
+   "license": "CC0",
+   "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+   "page": "https://commons.wikimedia.org/wiki/File:Muro-ryuketsu-jinja,_entrance.jpg"
+  },
+  {
+   "src": "images/muro-ryuketsu/6.jpg",
+   "file": "Muro-ryuketsu-jinja, haiden.jpg",
+   "author": "Saigen Jiro",
+   "license": "CC0",
+   "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+   "page": "https://commons.wikimedia.org/wiki/File:Muro-ryuketsu-jinja,_haiden.jpg"
+  }
+ ],
+ "amanoiwato": [
+  {
+   "src": "images/amanoiwato/1.jpg",
+   "file": "Amanoiwato-west-shrine (28795304727).jpg",
+   "author": "Big Ben in Japan",
+   "license": "CC BY-SA 2.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Amanoiwato-west-shrine_(28795304727).jpg"
+  },
+  {
+   "src": "images/amanoiwato/2.jpg",
+   "file": "Amanoiwato Shrine (30722535953).jpg",
+   "author": "David Stanley from Nanaimo, Canada",
+   "license": "CC BY 2.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Amanoiwato_Shrine_(30722535953).jpg"
+  },
+  {
+   "src": "images/amanoiwato/3.jpg",
+   "file": "Amanoiwato-jinja - Place to Store old Amulets and Talismans 2024.jpg",
+   "author": "Sanjo",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Amanoiwato-jinja_-_Place_to_Store_old_Amulets_and_Talismans_2024.jpg"
+  },
+  {
+   "src": "images/amanoiwato/4.jpg",
+   "file": "Ogatama-takachiho.jpg",
+   "author": "Takasunrise0921",
+   "license": "CC BY 2.5",
+   "licenseUrl": "https://creativecommons.org/licenses/by/2.5",
+   "page": "https://commons.wikimedia.org/wiki/File:Ogatama-takachiho.jpg"
+  },
+  {
+   "src": "images/amanoiwato/5.jpg",
+   "file": "Tajikarao.jpg",
+   "author": "As6673",
+   "license": "Public domain",
+   "licenseUrl": "",
+   "page": "https://commons.wikimedia.org/wiki/File:Tajikarao.jpg"
+  },
+  {
+   "src": "images/amanoiwato/6.jpg",
+   "file": "天岩戸神社の招霊の木 - panoramio.jpg",
+   "author": "sk01",
+   "license": "CC BY-SA 3.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+   "page": "https://commons.wikimedia.org/wiki/File:%E5%A4%A9%E5%B2%A9%E6%88%B8%E7%A5%9E%E7%A4%BE%E3%81%AE%E6%8B%9B%E9%9C%8A%E3%81%AE%E6%9C%A8_-_panoramio.jpg"
+  }
+ ],
+ "munakata": [
+  {
+   "src": "images/munakata/1.jpg",
+   "file": "Munakata-taisha, shaden.JPG",
+   "author": "Saigen Jiro",
+   "license": "CC0",
+   "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+   "page": "https://commons.wikimedia.org/wiki/File:Munakata-taisha,_shaden.JPG"
+  },
+  {
+   "src": "images/munakata/2.jpg",
+   "file": "宗像大社みあれ祭.jpg",
+   "author": "Amaknowjp",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "page": "https://commons.wikimedia.org/wiki/File:%E5%AE%97%E5%83%8F%E5%A4%A7%E7%A4%BE%E3%81%BF%E3%81%82%E3%82%8C%E7%A5%AD.jpg"
+  },
+  {
+   "src": "images/munakata/3.jpg",
+   "file": "宗像大社沖津宮鳥居.jpg",
+   "author": "ハポニアラ",
+   "license": "CC BY 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+   "page": "https://commons.wikimedia.org/wiki/File:%E5%AE%97%E5%83%8F%E5%A4%A7%E7%A4%BE%E6%B2%96%E6%B4%A5%E5%AE%AE%E9%B3%A5%E5%B1%85.jpg"
+  }
+ ]
+}
