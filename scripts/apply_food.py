@@ -14,8 +14,8 @@ for f in sorted((ROOT / "data" / "food").glob("*.json")):
             continue
         items = []
         for x in v["food"][:3]:
-            note = "、".join(t for t in (x.get("genre"), x.get("dist"), x.get("hours")) if t)
-            items.append({"name": x["name"], "note": note or "周辺の食事処", "url": x.get("url", "")})
+            note = "、".join(t for t in (x.get("genre"), x.get("area"), x.get("dist"), x.get("hours")) if t)
+            items.append({"name": x["name"], "note": (note + "（るるぶの周辺グルメより）") if note else "るるぶの周辺グルメより", "url": x.get("url", "")})
         s["food"] = items
         n += 1
 p.write_text(json.dumps(S, ensure_ascii=False, indent=1), encoding="utf-8")
