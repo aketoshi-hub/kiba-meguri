@@ -1,35 +1,41 @@
-import json, urllib.request, urllib.parse, time, sys
-UA={'User-Agent':'michi-camp-probe/0.1 (research)'}
+import json, urllib.request, urllib.parse, time, re, os
+UA={'User-Agent':'Mozilla/5.0 (compatible; michi-camp-research/0.1)'}
+os.makedirs('_probe/p2',exist_ok=True)
 out={}
-def get(url,data=None,timeout=180):
-    req=urllib.request.Request(url,data=data,headers=UA)
+def get(url,timeout=90):
+    req=urllib.request.Request(url,headers=UA)
     with urllib.request.urlopen(req,timeout=timeout) as r: return r.status, r.read()
-def ovp(q):
-    s,b=get('https://overpass-api.de/api/interpreter',urllib.parse.urlencode({'data':q}).encode())
-    return json.loads(b)
-try:
-    j=ovp('[out:json][timeout:170];area["ISO3166-1"="JP"]->.a;(nwr["name"~"^道の駅"](area.a););out tags center;')
-    els=j['elements']; out['osm_michi']=len(els)
-    keys={}
-    for e in els:
-        for k in e.get('tags',{}): keys[k]=keys.get(k,0)+1
-    out['osm_michi_keys']=sorted(keys.items(),key=lambda x:-x[1])[:60]
-    json.dump(els,open('_probe/osm_michi.json','w'),ensure_ascii=False)
-except Exception as ex: out['osm_michi_err']=repr(ex)
-time.sleep(5)
-try:
-    j=ovp('[out:json][timeout:170];area["ISO3166-1"="JP"]->.a;(nwr["tourism"="caravan_site"](area.a);nwr["name"~"RVパーク"](area.a););out tags center;')
-    out['osm_rv']=len(j['elements']); json.dump(j['elements'],open('_probe/osm_rv.json','w'),ensure_ascii=False)
-except Exception as ex: out['osm_rv_err']=repr(ex)
-try:
-    q='SELECT ?s ?sLabel ?coord ?img WHERE { ?s wdt:P31 wd:Q1058622 . OPTIONAL{?s wdt:P625 ?coord} OPTIONAL{?s wdt:P18 ?img} SERVICE wikibase:label { bd:serviceParam wikibase:language "ja". } }'
-    s,b=get('https://query.wikidata.org/sparql?format=json&query='+urllib.parse.quote(q))
-    rows=json.loads(b)['results']['bindings']; out['wd_michi']=len(rows); out['wd_img']=sum(1 for r in rows if 'img' in r)
-    json.dump(rows,open('_probe/wd_michi.json','w'),ensure_ascii=False)
-except Exception as ex: out['wd_err']=repr(ex)
-for u in ['https://nlftp.mlit.go.jp/ksj/gml/datalist/KsjTmplt-P35.html','https://www.michi-no-eki.jp/stations/search','https://www.rvpark.jp/','https://www.kurumatabi.com/','https://ja.wikipedia.org/wiki/%E9%81%93%E3%81%AE%E9%A7%85%E4%B8%80%E8%A6%A7']:
+def save(name,u):
     try:
-        s,b=get(u,timeout=60); out[u]=[s,len(b)]
-        open('_probe/'+urllib.parse.quote(u,safe='')[:80]+'.html','wb').write(b)
-    except Exception as ex: out[u]=repr(ex)
-json.dump(out,open('_probe/result.json','w'),ensure_ascii=False,indent=1)
+        s,b=get(u); open('_probe/p2/'+name,'wb').write(b); out[name]=[u,s,len(b)]
+    except Exception as ex: out[name]=[u,repr(ex)]
+    time.sleep(2)
+save('pref13.html','https://www.michi-no-eki.jp/stations/search/13/all/all')
+save('pref22.html','https://www.michi-no-eki.jp/stations/search/22/all/all')
+save('terms.html','https://www.michi-no-eki.jp/about/terms')
+save('mne_link.html','https://www.michi-no-eki.jp/link')
+# find a station link
+try:
+    t=open('_probe/p2/pref13.html',encoding='utf-8').read()
+    links=sorted(set(re.findall(r'href="(/stations/views/\d+)"',t)))
+    out['station_links']=links[:20]
+    if links: save('station1.html','https://www.michi-no-eki.jp'+links[0])
+    t=open('_probe/p2/pref22.html',encoding='utf-8').read()
+    links=sorted(set(re.findall(r'href="(/stations/views/\d+)"',t)))
+    out['station_links22']=len(links)
+    if links: save('station2.html','https://www.michi-no-eki.jp'+links[3])
+except Exception as ex: out['link_err']=repr(ex)
+save('rvpark_top.html','https://rv-park.jp/')
+save('rvpark_list.html','https://rv-park.jp/search/')
+try:
+    t=open('_probe/p2/rvpark_top.html',encoding='utf-8',errors='ignore').read()
+    out['rv_links']=sorted(set(re.findall(r'href="([^"]+)"',t)))[:150]
+except Exception as ex: out['rv_err']=repr(ex)
+save('P35.zip','https://nlftp.mlit.go.jp/ksj/gml/data/P35/P35-18/P35-18_GML.zip')
+save('wd_q.json','https://www.wikidata.org/wiki/Special:EntityData/Q11376181.json')
+q='[out:json][timeout:120];(nwr["amenity"~"restaurant|cafe|fast_food"](around:3000,35.6017,139.0640);nwr["amenity"="public_bath"](around:15000,35.6017,139.0640);nwr["natural"="hot_spring"](around:15000,35.6017,139.0640);nwr["leisure"~"dog_park|park"](around:5000,35.6017,139.0640);nwr["tourism"~"attraction|viewpoint|museum"](around:10000,35.6017,139.0640););out tags center;'
+try:
+    req=urllib.request.Request('https://overpass-api.de/api/interpreter',data=urllib.parse.urlencode({'data':q}).encode(),headers=UA)
+    b=urllib.request.urlopen(req,timeout=150).read(); open('_probe/p2/ovp_sample.json','wb').write(b); out['ovp']=len(b)
+except Exception as ex: out['ovp_err']=repr(ex)
+json.dump(out,open('_probe/p2/result.json','w'),ensure_ascii=False,indent=1)
