@@ -2699,7 +2699,18 @@
   "parking": "神社に駐車場はない。麓の滝本駅周辺の駐車場に停めて、御岳登山鉄道（ケーブルカー）で上がる",
   "car": "",
   "stay": [],
-  "food": [],
+  "food": [
+   {
+    "name": "山楽茶屋 古狸山",
+    "note": "カフェ",
+    "url": "https://rurubu.jp/andmore/spot/80012409"
+   },
+   {
+    "name": "山香荘 一宮坊",
+    "note": "そば",
+    "url": "https://rurubu.jp/andmore/spot/80012408"
+   }
+  ],
   "local": "",
   "sources": [
    {
@@ -4000,7 +4011,18 @@
   "parking": "約70台（上限500円）。門前に民営駐車場も多い",
   "car": "",
   "stay": [],
-  "food": [],
+  "food": [
+   {
+    "name": "けんぞう蕎麦",
+    "note": "そば",
+    "url": "https://rurubu.jp/andmore/spot/80017595"
+   },
+   {
+    "name": "ほっきょ荘",
+    "note": "和食・地酒",
+    "url": "https://rurubu.jp/andmore/spot/80017593"
+   }
+  ],
   "local": "",
   "sources": [
    {
@@ -4175,7 +4197,18 @@
   "parking": "約200台",
   "car": "",
   "stay": [],
-  "food": [],
+  "food": [
+   {
+    "name": "いずみ屋",
+    "note": "郷土料理",
+    "url": "https://rurubu.jp/andmore/spot/80019037"
+   },
+   {
+    "name": "うなぎ小林",
+    "note": "うなぎ",
+    "url": "https://rurubu.jp/andmore/spot/80019036"
+   }
+  ],
   "local": "",
   "sources": [
    {
@@ -4470,7 +4503,18 @@
   "parking": "公営の駐車場はなく、周辺の有料駐車場を使う",
   "car": "",
   "stay": [],
-  "food": [],
+  "food": [
+   {
+    "name": "アンティーク茶房 里庵",
+    "note": "カフェ",
+    "url": "https://rurubu.jp/andmore/spot/80018352"
+   },
+   {
+    "name": "レストランシェ・ガロ",
+    "note": "フランス・イタリア料理",
+    "url": "https://rurubu.jp/andmore/spot/80018349"
+   }
+  ],
   "local": "",
   "sources": [
    {
@@ -4587,7 +4631,18 @@
   "parking": "約150台。30分無料、以後1時間200円",
   "car": "",
   "stay": [],
-  "food": [],
+  "food": [
+   {
+    "name": "お好み食堂 伊東",
+    "note": "富士宮やきそば",
+    "url": "https://rurubu.jp/andmore/spot/80022274"
+   },
+   {
+    "name": "じねん坊",
+    "note": "お好み焼き・富士宮やきそば",
+    "url": "https://rurubu.jp/andmore/spot/80022273"
+   }
+  ],
   "local": "",
   "sources": [
    {
@@ -4652,7 +4707,18 @@
   "parking": "普通車約400台、バス6台",
   "car": "",
   "stay": [],
-  "food": [],
+  "food": [
+   {
+    "name": "あつた蓬莱軒 神宮店",
+    "note": "うなぎ",
+    "url": "https://rurubu.jp/andmore/spot/80023783"
+   },
+   {
+    "name": "きよめ餅総本家",
+    "note": "和菓子",
+    "url": "https://rurubu.jp/andmore/spot/80023781"
+   }
+  ],
   "local": "",
   "sources": [
    {
@@ -4722,7 +4788,18 @@
   "parking": "約68台、1時間200円。近くに有料駐車場もある",
   "car": "",
   "stay": [],
-  "food": [],
+  "food": [
+   {
+    "name": "うなぎ すみの坊 本町店",
+    "note": "うなぎ",
+    "url": "https://rurubu.jp/andmore/spot/80022211"
+   },
+   {
+    "name": "鰻割烹 御殿川",
+    "note": "うなぎ",
+    "url": "https://rurubu.jp/andmore/spot/80022209"
+   }
+  ],
   "local": "",
   "sources": [
    {
@@ -4965,7 +5042,18 @@
   "parking": "約150台、1回700円",
   "car": "",
   "stay": [],
-  "food": [],
+  "food": [
+   {
+    "name": "つるや食堂",
+    "note": "そば・甘味",
+    "url": "https://rurubu.jp/andmore/spot/80027543"
+   },
+   {
+    "name": "橋立海産センター",
+    "note": "海産物",
+    "url": "https://rurubu.jp/andmore/spot/80027527"
+   }
+  ],
   "local": "",
   "sources": [
    {
@@ -5210,7 +5298,18 @@
   "parking": "約18台、2時間1000円。台数が少なく、紅葉や川床の時期は満車が続く",
   "car": "",
   "stay": [],
-  "food": [],
+  "food": [
+   {
+    "name": "貴船 ふじや",
+    "note": "郷土料理",
+    "url": "https://rurubu.jp/andmore/spot/80111040"
+   },
+   {
+    "name": "貴船 喜らく",
+    "note": "和食",
+    "url": "https://rurubu.jp/andmore/spot/80111739"
+   }
+  ],
   "local": "",
   "sources": [
    {
@@ -5273,7 +5372,18 @@
   "parking": "寺の駐車場はなく、周辺の有料駐車場を使う",
   "car": "",
   "stay": [],
-  "food": [],
+  "food": [
+   {
+    "name": "レ・フレール・ムトウ",
+    "note": "洋菓子",
+    "url": "https://rurubu.jp/andmore/spot/80026315"
+   },
+   {
+    "name": "貴船 ふじや",
+    "note": "郷土料理（貴船）",
+    "url": "https://rurubu.jp/andmore/spot/80111040"
+   }
+  ],
   "local": "",
   "sources": [
    {
