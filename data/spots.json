@@ -5570,7 +5570,23 @@
   "parking": "約250台",
   "car": "",
   "stay": [],
-  "food": [],
+  "food": [
+   {
+    "name": "五木茶屋 伏見稲荷店",
+    "note": "和食",
+    "url": "https://rurubu.jp/andmore/spot/80133297"
+   },
+   {
+    "name": "家守堂",
+    "note": "茶屋・甘味",
+    "url": "https://rurubu.jp/andmore/spot/80123116"
+   },
+   {
+    "name": "菓寮 伊藤軒",
+    "note": "カフェ",
+    "url": "https://rurubu.jp/andmore/spot/80111657"
+   }
+  ],
   "local": "",
   "sources": [
    {
@@ -5697,7 +5713,18 @@
   "parking": "約200台",
   "car": "",
   "stay": [],
-  "food": [],
+  "food": [
+   {
+    "name": "卑弥呼庵",
+    "note": "カフェ",
+    "url": "https://rurubu.jp/andmore/spot/80031481"
+   },
+   {
+    "name": "彩華ラーメン本店",
+    "note": "ラーメン",
+    "url": "https://rurubu.jp/andmore/spot/80031497"
+   }
+  ],
   "local": "",
   "sources": [
    {
@@ -5961,7 +5988,18 @@
   "parking": "内宮周辺に伊勢市営の有料駐車場が10か所以上（最初の1時間無料、以後時間制）",
   "car": "",
   "stay": [],
-  "food": [],
+  "food": [
+   {
+    "name": "すし久",
+    "note": "寿司・郷土料理",
+    "url": "https://rurubu.jp/andmore/spot/80024675"
+   },
+   {
+    "name": "とうふや",
+    "note": "和食",
+    "url": "https://rurubu.jp/andmore/spot/80024670"
+   }
+  ],
   "local": "",
   "sources": [
    {
@@ -6091,7 +6129,18 @@
   "parking": "奥之院前（中の橋）周辺に約200台",
   "car": "",
   "stay": [],
-  "food": [],
+  "food": [
+   {
+    "name": "南峰堂",
+    "note": "和菓子・茶屋",
+    "url": "https://rurubu.jp/andmore/spot/80032268"
+   },
+   {
+    "name": "かさ國",
+    "note": "和菓子",
+    "url": "https://rurubu.jp/andmore/spot/80032301"
+   }
+  ],
   "local": "",
   "sources": [
    {
@@ -6333,7 +6382,23 @@
   "parking": "普通車約14台・大型2台。隣に道の駅 熊野・花の窟がある",
   "car": "",
   "stay": [],
-  "food": [],
+  "food": [
+   {
+    "name": "道の駅 熊野・花の窟",
+    "note": "道の駅・郷土料理",
+    "url": "https://rurubu.jp/andmore/spot/80113931"
+   },
+   {
+    "name": "いこらい広場",
+    "note": "食料品・地酒",
+    "url": "https://rurubu.jp/andmore/spot/80025067"
+   },
+   {
+    "name": "お食事・居酒屋しんばし",
+    "note": "和食・居酒屋",
+    "url": "https://rurubu.jp/andmore/spot/80025066"
+   }
+  ],
   "local": "",
   "sources": [
    {
@@ -6704,7 +6769,18 @@
   "parking": "約120台",
   "car": "",
   "stay": [],
-  "food": [],
+  "food": [
+   {
+    "name": "ギャラリー木空風＆カフェドリ",
+    "note": "カフェ",
+    "url": "https://rurubu.jp/andmore/spot/80033221"
+   },
+   {
+    "name": "レストラン フローラ",
+    "note": "洋食",
+    "url": "https://rurubu.jp/andmore/spot/80033190"
+   }
+  ],
   "local": "",
   "sources": [
    {
