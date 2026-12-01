@@ -14,7 +14,7 @@ ROOT = Path(__file__).resolve().parent.parent
 OUT = ROOT / "public"
 SITE_URL = "https://kiba-meguri.pages.dev"
 SITE_NAME = "気場めぐり"
-TAGLINE = "気の通う場所を、全国から"
+TAGLINE = "滝、山、岩、水辺、社。気の通う場所を全国から"
 MIENAI_URL = "https://mienai-health.pages.dev"
 
 REGIONS = ["北海道", "東北", "関東", "中部", "近畿", "中国", "四国", "九州・沖縄"]
@@ -25,6 +25,19 @@ REGION_COLOR = {
     "四国": ("#2e4450", "#86a9bd"), "九州・沖縄": ("#5a2f2a", "#d39a7c"),
 }
 # 地方ごとの差し色（落ち着いた中で見分けがつく色）
+# 種類のまとまり（絞り込み用）
+KIND_GROUP = [("神社・寺", ["神社", "寺", "御嶽"]), ("滝", ["滝"]), ("山・岩", ["山", "巨石", "岩", "峠", "高原"]),
+              ("湖・川・湧水", ["湖", "湧水", "渓谷", "川", "池"]), ("森・巨木", ["森", "巨木"]), ("海・岬・島", ["岬", "島", "海岸"]),
+              ("洞窟", ["洞窟", "鍾乳洞"])]
+
+
+def kind_group(kind: str) -> str:
+    for g, ks in KIND_GROUP:
+        if kind in ks:
+            return g
+    return "そのほか"
+
+
 REGION_ACCENT = {
     "北海道": "#3d7ea6", "東北": "#4f8a5b", "関東": "#c08a2e", "中部": "#2f8c84",
     "近畿": "#7a5aa6", "中国": "#c0603a", "四国": "#2f72a8", "九州・沖縄": "#c2454a",
@@ -138,6 +151,8 @@ section.blk h2::before{content:"";display:inline-block;width:6px;height:18px;bor
 section.blk p{margin:0 0 12px}
 .ki-box{background:linear-gradient(135deg,#efe6d3,#f8f3e8);border:1px solid #e0d2b4;border-radius:14px;padding:18px 18px 8px}
 .ki-box h2{border:0!important;color:var(--gold)}
+.reason{background:var(--card);border:1px solid var(--line);border-left:5px solid var(--c,var(--accent));border-radius:14px;padding:18px 18px 8px}
+.reason h2{border:0!important}
 .side{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;font-size:14px;align-self:start}
 .side dl{margin:0}
 .side dt{font-size:12px;color:var(--ink2);margin-top:12px}
@@ -224,11 +239,11 @@ def card(s: dict, base: str) -> str:
     if s.get("large") == "可":
         tags += '<span class="tag" style="background:#e3f0e3;border-color:#b7d3b7;color:#2f6b3a">大型車OK</span>'
     data = {
-        "region": s["region"], "pref": s["pref"], "origin": s["origin_tags"], "kigan": s["kigan"], "ki": s["ki_tags"],
+        "region": s["region"], "pref": s["pref"], "kind": kind_group(s.get("kind", "")), "origin": s["origin_tags"], "kigan": s["kigan"], "ki": s["ki_tags"],
         "large": "可" if s.get("large") == "可" else "",
     }
     return f"""<a class="card" style="--c:{c}" href="{base}spots/{s['id']}/" data-f='{e(json.dumps(data, ensure_ascii=False))}'>
-<div class="ph" style="{ph_style(s)}"><span class="pf"><span class="dot">{e(s['region'])}</span>{e(s['pref'])}・{e(s['city'])}</span><span class="badge {cls}">{lab}</span>
+<div class="ph" style="{ph_style(s)}"><span class="pf"><span class="dot">{e(s['region'])}</span>{e(s['pref'])}・{e(s.get('kind', ''))}</span><span class="badge {cls}">{lab}</span>
 <span class="nm">{e(s['name'])}</span></div>
 <div class="bd">{e(s['lead'])}<div class="tags">{tags}</div></div></a>"""
 
@@ -264,15 +279,18 @@ def build_index(spots: list[dict]) -> str:
 
     rg = "".join(f'<button class="chip rg" style="--c:{REGION_ACCENT[r]}" data-k="region" data-v="{e(r)}">{e(r)}</button>' for r in regions)
     pf = "".join(f'<button class="chip pf" style="--c:{REGION_ACCENT.get(pref_region[x], "#555")}" data-k="pref" data-v="{e(x)}" data-r="{e(pref_region[x])}">{e(x)}<small style="opacity:.6"> {pref_n[x]}</small></button>' for x in prefs)
+    present = {kind_group(s.get("kind", "")) for s in spots}
+    kinds_row = "".join(f'<button class="chip" data-k="kind" data-v="{e(g)}">{e(g)}</button>' for g, _ in KIND_GROUP if g in present)
     prefopts = '<option value="">県から選ぶ（全国）</option>' + "".join(f'<option value="{e(x)}">{e(x)}（{pref_n[x]}）</option>' for x in prefs)
     cards = "".join(card(s, "") for s in spots)
     hero_ph = next((s["photos"][0]["src"] for sid in ("togakushi", "nachi", "kumano-hongu") for s in spots if s["id"] == sid and s.get("photos")), None)
     hero_bg = f"background:linear-gradient(180deg,rgba(20,16,10,.35),rgba(20,16,10,.78)),url('/{hero_ph}') center/cover;color:#fff;margin:0 -16px;padding:90px 16px 40px" if hero_ph else ""
     body = f"""<div class="hero dark" style="{hero_bg}"><h1>立って、確かめに行く場所。</h1>
-<p>全国の気場（イヤシロチ）を、気の流れという目で選んで集めた。龍と水、山と岩。由来がはっきりしていて、静かに立てる場所ばかり。御朱印、参拝時間、電話、Googleマップ、駐車場と大型車の可否まで、出かけるのに要ることを一枚に。いま全国{len(spots)}か所。</p></div>
+<p>滝の前、岩の上、湖のほとり、森の奥、そして古い社。パワースポット、イヤシロチと呼ばれてきた場所を、気の流れという目で選んで集めた。なぜそこが気場なのかの解説と、時間、電話、Googleマップ、駐車場と大型車の可否、近くの道の駅や店まで一枚に。いま全国{len(spots)}か所。</p></div>
 {URANAI_FEAT.replace("{base}", "")}
 <div class="filters">
 <div class="lab">地方</div><div class="chips">{rg}</div>
+<div class="lab">種類</div><div class="chips">{kinds_row}</div>
 <div class="lab">都道府県</div><div class="chips" id="prefs"><select id="prefsel" style="padding:7px 10px;border-radius:999px;border:1px solid var(--line);font-size:14px;font-family:inherit;background:#fff">{prefopts}</select>{pf}</div>
 {row("由来", "origin", origins, "or")}{row("祈願（伝わるご利益）", "kigan", kigans, "kg")}{row("気の質（見立て）", "ki", kis, "kk")}
 <div class="lab">車</div><div class="chips"><button class="chip" data-k="large" data-v="可">大型車で停められる</button></div>
@@ -304,7 +322,7 @@ document.getElementById('prefsel').onchange=ev=>{{const v=ev.target.value;docume
 apply();
 document.getElementById('reset').onclick=()=>{{for(const k in sel)delete sel[k];document.querySelectorAll('.filters .chip.on').forEach(x=>x.classList.remove('on'));apply()}};
 </script>"""
-    return page(SITE_NAME, body, path="", desc=f"{TAGLINE}。龍・水・山・岩の由来がはっきりした全国の気場を、御朱印・参拝時間・駐車場（大型車の可否）・九星気学の吉方位占いつきで紹介。", nav="top")
+    return page(SITE_NAME, body, path="", desc=f"{TAGLINE}。滝・山・巨石・湖・森・社など全国のパワースポットを、気の目線の解説、時間・駐車場（大型車の可否）・近くの道の駅、九星気学の吉方位占いつきで紹介。", nav="top")
 
 
 def build_spot(s: dict) -> str:
@@ -331,6 +349,9 @@ def build_spot(s: dict) -> str:
         checked = f"<p>情報を確かめた日：{e(s['checked'])}。参拝時間や御朱印の受付は変わることがあるので、出かける前に電話か公式で確かめてほしい。</p>"
     else:
         checked = "<p>由来は一般に伝わる話をもとにまとめた。参拝時間・御朱印・駐車場などはまだ確かめていない（順に確認して更新する）。出かける前に公式で確かめてほしい。</p>"
+    reason = ""
+    if s.get("ki_reason"):
+        reason = '<section class="blk reason"><h2>なぜ、ここが気場なのか</h2>' + "".join(f"<p>{e(x)}</p>" for x in s["ki_reason"]) + '<p class="note">気の目線での見立て。感じ方は人によって違う。</p></section>'
     ph = s.get("photos") or []
     gallery = ""
     if ph:
@@ -350,11 +371,12 @@ def build_spot(s: dict) -> str:
 {official}</div>
 {telnote}
 <div class="cols" style="--c:{REGION_ACCENT.get(s['region'], '#a8432f')}"><div>
+{reason}
 <section class="blk ki-box"><h2>気の見どころ</h2><p>{e(s['why'])}</p>
 <p><b>向いている人</b>　{e(s['suits'])}</p><p><b>過ごし方</b>　{e(s['howto'])}</p>{health}</section>
 {imp}
 {gallery}
-<section class="blk"><h2>由来と神々</h2>{story}<p class="note">祀られている神：{e(kami)}</p></section>
+<section class="blk"><h2>{"由来と神々" if kami else "由来と言い伝え"}</h2>{story}{f'<p class="note">祀られている神：{e(kami)}</p>' if kami else ""}</section>
 <section class="blk"><h2>地図（Googleマップ）</h2><iframe class="gmap" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://maps.google.com/maps?q={s['lat']},{s['lng']}&z=15&output=embed" title="{e(s['name'])}の地図"></iframe>
 <p class="note"><a href="{gmap_search(s)}" target="_blank" rel="noopener">Googleマップのアプリで開く</a></p></section>
 <section class="blk"><h2>車で行く人へ</h2><div>{large_badge(s)}</div>{f"<p>{e(s['car'])}</p>" if s['car'] else ""}<p><b>駐車場</b>　{e(s['parking'])}</p>
@@ -364,7 +386,7 @@ def build_spot(s: dict) -> str:
 <section class="blk sources"><h2>出典と確認日</h2><ul class="plain">{src}{wiki}</ul>{checked}</section>
 </div>
 <aside class="side"><dl>
-<dt>御朱印</dt><dd>{e(s['goshuin'])}</dd>
+{f"<dt>御朱印</dt><dd>{e(s['goshuin'])}</dd>" if s.get("kind") in ("神社", "寺") or (s.get("goshuin") or "確認中") != "確認中" else ""}<dt>種類</dt><dd>{e(s.get("kind", ""))}</dd>
 <dt>参拝・授与の時間</dt><dd>{e(s['hours'])}</dd>
 <dt>料金</dt><dd>{e(s['fee'])}</dd>
 <dt>駐車場</dt><dd>{large_badge(s)}<br>{e(s.get('parking_short') or s['parking'])}</dd>
@@ -439,7 +461,7 @@ def build_uranai(spots: list[dict]) -> str:
 def build_about() -> str:
     body = """<div class="hero" style="padding-bottom:8px"><h1>選び方</h1></div>
 <section class="blk"><p>人気ランキングでも口コミの数でもなく、気の流れという目で選ぶ。基準は四つ。</p>
-<ul class="plain"><li>山・岩・滝・湧水・巨木など、自然そのものがご神体か、信仰の起点になっている</li>
+<ul class="plain"><li>滝・山・岩・湖・湧水・巨木など、自然そのものに力がある。社がある場所なら、自然がご神体か信仰の起点になっている</li>
 <li>龍・水・天岩戸など、土地に根ざした伝承が古くから続いている</li>
 <li>人が少なく、静かに立てる時間帯や場所がある</li>
 <li>車で行ける。または近くに停めて歩ける</li></ul></section>

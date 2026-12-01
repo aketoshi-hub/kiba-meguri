@@ -19,7 +19,7 @@ WD = "https://www.wikidata.org/w/api.php"
 SPARQL = "https://query.wikidata.org/sparql"
 
 SAMPLES = {
-    "michinoeki": ["道の駅摩周温泉", "道の駅むなかた", "道の駅 富士吉田", "道の駅 川場田園プラザ", "道の駅 萩しーまーと", "道の駅 十津川郷"],
+    "michinoeki": ["道の駅摩周温泉", "道の駅むなかた", "道の駅富士吉田", "道の駅川場田園プラザ", "道の駅萩しーまーと", "道の駅十津川郷", "道の駅もてぎ", "道の駅うつのみや ろまんちっく村"],
     "onsen": ["登別温泉", "草津温泉", "別府温泉", "道後温泉", "有馬温泉", "下呂温泉", "乳頭温泉郷"],
 }
 
@@ -33,25 +33,18 @@ def get(url: str, params: dict) -> dict:
                 return json.load(r)
         except Exception as e:  # noqa: BLE001
             print("  retry", e, file=sys.stderr)
-            time.sleep(5 * (i + 1))
+            time.sleep(20 * (i + 1))
     raise RuntimeError("failed")
 
 
 def classes(names: list[str]) -> list[str]:
-    cnt: collections.Counter = collections.Counter()
-    for n in names:
-        res = get(WD, {"action": "wbsearchentities", "search": n, "language": "ja", "limit": 3, "type": "item", "format": "json"})
-        ids = [x["id"] for x in res.get("search", [])][:1]
-        if not ids:
-            continue
-        ent = get(WD, {"action": "wbgetentities", "ids": ids[0], "props": "claims", "format": "json"})["entities"][ids[0]]
-        for c in ent.get("claims", {}).get("P31", []):
-            v = c["mainsnak"].get("datavalue", {}).get("value", {}).get("id")
-            if v:
-                cnt[v] += 1
-        time.sleep(1)
-    print("  classes", cnt.most_common(5))
-    return [q for q, n in cnt.most_common(3) if n >= 2]
+    """よく知られた項目のラベル（完全一致）から、その分類（P31）を多数決で決める。"""
+    vals = " ".join(f'"{n}"@ja' for n in names)
+    q = f"SELECT ?c (COUNT(?x) AS ?n) WHERE {{ VALUES ?l {{ {vals} }} ?x rdfs:label ?l; wdt:P31 ?c. }} GROUP BY ?c ORDER BY DESC(?n)"
+    d = get(SPARQL, {"query": q, "format": "json"})
+    rows = [(b["c"]["value"].rsplit("/", 1)[-1], int(b["n"]["value"])) for b in d["results"]["bindings"]]
+    print("  classes", rows[:5])
+    return [c for c, n in rows[:3] if n >= 2]
 
 
 def collect(kind: str) -> list[dict]:
