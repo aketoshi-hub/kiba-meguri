@@ -14,7 +14,7 @@ ROOT = Path(__file__).resolve().parent.parent
 OUT = ROOT / "public"
 SITE_URL = "https://kiba-meguri.pages.dev"
 SITE_NAME = "気場めぐり"
-TAGLINE = "仙道気功家が選ぶ、全国の気場"
+TAGLINE = "気の通う場所を、全国から"
 MIENAI_URL = "https://mienai-health.pages.dev"
 
 REGIONS = ["北海道", "東北", "関東", "中部", "近畿", "中国", "四国", "九州・沖縄"]
@@ -23,6 +23,11 @@ REGION_COLOR = {
     "関東": ("#4a3f2f", "#c4a874"), "中部": ("#24403a", "#7fa898"),
     "近畿": ("#3b3150", "#a596c0"), "中国": ("#503a2e", "#c99a7a"),
     "四国": ("#2e4450", "#86a9bd"), "九州・沖縄": ("#5a2f2a", "#d39a7c"),
+}
+# 地方ごとの差し色（落ち着いた中で見分けがつく色）
+REGION_ACCENT = {
+    "北海道": "#3d7ea6", "東北": "#4f8a5b", "関東": "#c08a2e", "中部": "#2f8c84",
+    "近畿": "#7a5aa6", "中国": "#c0603a", "四国": "#2f72a8", "九州・沖縄": "#c2454a",
 }
 
 e = html.escape
@@ -62,18 +67,46 @@ nav.main a:hover,nav.main a.on{background:var(--paper2)}
 main{max-width:1080px;margin:0 auto;padding:0 16px 64px}
 .hero{padding:56px 0 32px;text-align:left}
 .hero h1{font-family:"Noto Serif JP",serif;font-size:clamp(28px,6vw,46px);line-height:1.35;margin:0 0 16px;letter-spacing:.04em}
-.hero[style] p{color:#f3ede2}
+.hero.dark p{color:#f3ede2}
 .hero p{color:var(--ink2);max-width:640px;margin:0}
 .chips{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0}
 .chip{border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:5px 12px;
 font-size:13px;cursor:pointer;font-family:inherit}
 .chip.on{background:var(--ink);color:var(--paper);border-color:var(--ink)}
-.filters{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin:8px 0 24px}
-.filters .lab{font-size:12px;color:var(--ink2);margin-top:6px}
+.chip.rg{border-color:var(--c);color:var(--c);font-weight:700}
+.chip.rg.on{background:var(--c);color:#fff;border-color:var(--c)}
+.chip.or{border-color:#b9c3d6;color:var(--indigo)}.chip.or.on{background:var(--indigo);border-color:var(--indigo);color:#fff}
+.chip.kg{border-color:#e3b9ae;color:var(--accent)}.chip.kg.on{background:var(--accent);border-color:var(--accent);color:#fff}
+.chip.kk{border-color:#dcc89c;color:var(--gold)}.chip.kk.on{background:var(--gold);border-color:var(--gold);color:#fff}
+.chip.pf{font-size:12px;padding:4px 10px}
+.chip.pf.on{background:var(--c,var(--ink));border-color:var(--c,var(--ink));color:#fff}
+.filters{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px 16px 10px;margin:22px 0 24px;
+box-shadow:0 6px 24px rgba(60,40,10,.06)}
+.filters .lab{font-size:12px;color:var(--ink2);margin-top:8px;font-weight:700;letter-spacing:.06em}
+.filters .lab::before{content:"";display:inline-block;width:8px;height:8px;border-radius:2px;background:var(--gold);margin-right:6px;vertical-align:1px}
+.count{font-size:13px;color:var(--ink2);margin:0 0 10px}
+.count b{font-size:20px;color:var(--accent);font-family:"Noto Serif JP",serif}
+.reset{background:none;border:0;color:var(--indigo);text-decoration:underline;font-size:13px;cursor:pointer;font-family:inherit;padding:0;margin-left:8px}
+.uranai-feat{position:relative;overflow:hidden;margin:22px 0 8px;border-radius:20px;padding:24px 20px;color:#fff;
+background:radial-gradient(90% 120% at 100% 0%,#7a5aa6 0%,transparent 55%),radial-gradient(80% 100% at 0% 100%,#c0603a 0%,transparent 60%),linear-gradient(135deg,#22304a,#3b2d4d)}
+.uranai-feat h2{font-family:"Noto Serif JP",serif;font-size:clamp(22px,5vw,30px);margin:4px 0 10px;line-height:1.4}
+.uranai-feat .kick{font-size:12px;letter-spacing:.2em;color:#f0d9a0}
+.uranai-feat p{margin:0 0 12px;color:#efe8f5}
+.uranai-feat .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:14px 0 18px}
+.uranai-feat .steps div{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.18);border-radius:12px;padding:8px 10px;font-size:13px;line-height:1.5}
+.uranai-feat .steps b{display:block;color:#f0d9a0;font-size:12px;letter-spacing:.1em}
+.uranai-feat .go{display:inline-block;background:#f0d9a0;color:#2a2238;font-weight:700;padding:12px 22px;border-radius:999px;text-decoration:none}
+.uranai-feat .ban9{position:absolute;right:-30px;top:-30px;width:170px;opacity:.13;font-size:40px;line-height:1.3;font-family:"Noto Serif JP",serif;text-align:center;pointer-events:none}
+.explain{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px;margin:16px 0 22px}
+.explain div{background:var(--card);border:1px solid var(--line);border-top:4px solid var(--c);border-radius:14px;padding:14px 16px;font-size:14px}
+.explain h3{font-family:"Noto Serif JP",serif;font-size:17px;margin:0 0 6px;color:var(--c)}
+.explain p{margin:0}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:18px}
-.card{background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden;text-decoration:none;color:var(--ink);
-display:flex;flex-direction:column;transition:transform .15s}
-.card:hover{transform:translateY(-2px)}
+.card{background:var(--card);border:1px solid var(--line);border-bottom:4px solid var(--c,var(--line));border-radius:16px;overflow:hidden;text-decoration:none;color:var(--ink);
+display:flex;flex-direction:column;transition:transform .15s,box-shadow .15s}
+.card:hover{transform:translateY(-2px);box-shadow:0 10px 24px rgba(60,40,10,.12)}
+.ph .rg{position:absolute;bottom:0;left:0;right:0;height:0}
+.pf .dot{display:inline-block;padding:1px 8px;border-radius:999px;background:var(--c);margin-right:6px;font-size:11px}
 .ph{position:relative;aspect-ratio:16/10;display:flex;align-items:flex-end;padding:14px;color:#fff}
 .ph .nm{font-family:"Noto Serif JP",serif;font-size:22px;font-weight:700;text-shadow:0 1px 8px rgba(0,0,0,.35);line-height:1.4}
 .ph .pf{position:absolute;top:12px;left:14px;font-size:12px;letter-spacing:.1em;opacity:.9}
@@ -81,8 +114,9 @@ display:flex;flex-direction:column;transition:transform .15s}
 .badge.v{background:var(--accent);color:#fff}
 .card .bd{padding:14px 16px 16px;font-size:14px;color:var(--ink2);flex:1}
 .tags{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}
-.tag{font-size:11px;border:1px solid var(--line);border-radius:4px;padding:1px 7px;color:var(--ink2)}
-.tag.ki{border-color:var(--gold);color:var(--gold)}
+.tag{font-size:11px;border:1px solid #b9c3d6;background:#eef1f7;border-radius:4px;padding:1px 7px;color:var(--indigo)}
+.tag.ki{border-color:#dcc89c;background:#f7efdc;color:#7d6227}
+.tag.kg{border-color:#e3b9ae;background:#fbeee9;color:var(--accent)}
 .spot-hero{margin:0 -16px;padding:72px 16px 28px;color:#fff;position:relative}
 .spot-hero .in{max-width:1080px;margin:0 auto}
 .spot-hero h1{font-family:"Noto Serif JP",serif;font-size:clamp(28px,6vw,44px);margin:6px 0 4px;line-height:1.3}
@@ -98,6 +132,9 @@ font-weight:700;font-size:15px;border:1px solid var(--ink);color:var(--ink);back
 @media(min-width:900px){.cols{grid-template-columns:1.6fr 1fr}}
 section.blk{margin:0 0 30px}
 section.blk h2{font-family:"Noto Serif JP",serif;font-size:20px;margin:0 0 10px;padding-bottom:6px;border-bottom:1px solid var(--line)}
+section.blk h2::before{content:"";display:inline-block;width:6px;height:18px;border-radius:3px;background:var(--c,var(--accent));margin-right:8px;vertical-align:-2px}
+.park{display:inline-block;font-size:12px;font-weight:700;padding:2px 10px;border-radius:999px;margin:0 6px 6px 0}
+.park.ok{background:#e3f0e3;color:#2f6b3a}.park.ng{background:#f7e3df;color:#9a3a2a}.park.mid{background:#f5ecd6;color:#7d6227}.park.un{background:#eee;color:#777}
 section.blk p{margin:0 0 12px}
 .ki-box{background:linear-gradient(135deg,#efe6d3,#f8f3e8);border:1px solid #e0d2b4;border-radius:14px;padding:18px 18px 8px}
 .ki-box h2{border:0!important;color:var(--gold)}
@@ -151,7 +188,7 @@ def page(title: str, body: str, *, path: str, desc: str, nav: str = "", extra_he
 {FONTS}<style>{CSS}</style>{extra_head}</head><body>
 <header class="site"><div class="in"><a class="logo" href="{base}">{SITE_NAME}<small>{TAGLINE}</small></a><nav class="main">{navh}</nav></div></header>
 <main>{body}</main>
-<footer>{SITE_NAME}　選定・監修 宗像朱利（仙道気功家・HULALI）<br>
+<footer>{SITE_NAME}　運営：気場めぐり編集部（運営協力：HULALI）<br>
 掲載情報は確認日時点のものです。参拝時間や御朱印の受付は変わることがあるので、出かける前に電話か公式で確かめてください。<br>
 <a href="{MIENAI_URL}">姉妹サイト ミエナイ健康アーカイブ</a></footer>
 </body></html>"""
@@ -167,54 +204,107 @@ def ph_style(s: dict) -> str:
 
 def status_label(s: dict) -> tuple[str, str]:
     if s.get("visited"):
-        return ("朱利が訪れた", "v")
+        return ("現地を訪ねた", "v")
     return ("調べて紹介", "")
+
+
+def large_badge(s: dict) -> str:
+    v = s.get("large") or ""
+    cls = {"可": "ok", "不可": "ng", "条件付き": "mid"}.get(v, "un")
+    lab = {"可": "大型車OK", "不可": "大型車は不可", "条件付き": "大型車は条件付き"}.get(v, "大型車は確認中")
+    return f'<span class="park {cls}">{lab}</span>'
 
 
 def card(s: dict, base: str) -> str:
     lab, cls = status_label(s)
+    c = REGION_ACCENT.get(s["region"], "#888")
     tags = "".join(f'<span class="tag">{e(t)}</span>' for t in s["origin_tags"])
+    tags += "".join(f'<span class="tag kg">{e(t)}</span>' for t in s["kigan"][:2])
     tags += "".join(f'<span class="tag ki">{e(t)}</span>' for t in s["ki_tags"])
+    if s.get("large") == "可":
+        tags += '<span class="tag" style="background:#e3f0e3;border-color:#b7d3b7;color:#2f6b3a">大型車OK</span>'
     data = {
-        "region": s["region"], "origin": s["origin_tags"], "kigan": s["kigan"], "ki": s["ki_tags"],
+        "region": s["region"], "pref": s["pref"], "origin": s["origin_tags"], "kigan": s["kigan"], "ki": s["ki_tags"],
+        "large": "可" if s.get("large") == "可" else "",
     }
-    return f"""<a class="card" href="{base}spots/{s['id']}/" data-f='{e(json.dumps(data, ensure_ascii=False))}'>
-<div class="ph" style="{ph_style(s)}"><span class="pf">{e(s['pref'])}・{e(s['city'])}</span><span class="badge {cls}">{lab}</span>
+    return f"""<a class="card" style="--c:{c}" href="{base}spots/{s['id']}/" data-f='{e(json.dumps(data, ensure_ascii=False))}'>
+<div class="ph" style="{ph_style(s)}"><span class="pf"><span class="dot">{e(s['region'])}</span>{e(s['pref'])}・{e(s['city'])}</span><span class="badge {cls}">{lab}</span>
 <span class="nm">{e(s['name'])}</span></div>
 <div class="bd">{e(s['lead'])}<div class="tags">{tags}</div></div></a>"""
 
 
+PREF_ORDER = ["北海道", "青森県", "岩手県", "宮城県", "秋田県", "山形県", "福島県", "茨城県", "栃木県", "群馬県", "埼玉県", "千葉県",
+              "東京都", "神奈川県", "新潟県", "富山県", "石川県", "福井県", "山梨県", "長野県", "岐阜県", "静岡県", "愛知県", "三重県",
+              "滋賀県", "京都府", "大阪府", "兵庫県", "奈良県", "和歌山県", "鳥取県", "島根県", "岡山県", "広島県", "山口県", "徳島県",
+              "香川県", "愛媛県", "高知県", "福岡県", "佐賀県", "長崎県", "熊本県", "大分県", "宮崎県", "鹿児島県", "沖縄県"]
+
+URANAI_FEAT = """<section class="uranai-feat"><div class="ban9">四九二<br>三五七<br>八一六</div>
+<div class="kick">九星気学 × 気場</div>
+<h2>今月、どの方角へ行くか。<br>生年月日で決める。</h2>
+<p>九星気学は、生まれた年と月の星から、その月に動くとよい方角（吉方位）を読む日本の暦の知恵。昔の人は大事な旅や引っ越しの前に、方角と日取りを選んできた。その考え方で、今のあなたにとっての吉方位を出し、その方角にある気場を近い順に並べる。</p>
+<div class="steps"><div><b>1</b>生年月日を入れる</div><div><b>2</b>出発地を選ぶ</div><div><b>3</b>吉方位の気場と吉日が出る</div></div>
+<a class="go" href="{base}uranai/">今行くならここ、を占う</a>
+<p style="font-size:12px;margin:12px 0 0;opacity:.8">無料。生年月日は端末の中で計算し、どこにも送らない。</p></section>"""
+
+
 def build_index(spots: list[dict]) -> str:
     regions = [r for r in REGIONS if any(s["region"] == r for s in spots)]
-    origins = sorted({t for s in spots for t in s["origin_tags"]}, key=lambda t: ["龍", "水", "山", "巨石", "御神木", "海", "神話", "古代祭祀"].index(t) if t in ["龍", "水", "山", "巨石", "御神木", "海", "神話", "古代祭祀"] else 99)
+    order = ["龍", "水", "山", "巨石", "御神木", "海", "神話", "古代祭祀"]
+    origins = sorted({t for s in spots for t in s["origin_tags"]}, key=lambda t: order.index(t) if t in order else 99)
     kigans = sorted({t for s in spots for t in s["kigan"]})
     kis = ["澄む", "満ちる", "鎮まる", "立ち上がる", "流れる"]
     kis = [k for k in kis if any(k in s["ki_tags"] for s in spots)]
+    prefs = sorted({s["pref"] for s in spots}, key=lambda x: PREF_ORDER.index(x) if x in PREF_ORDER else 99)
+    pref_region = {s["pref"]: s["region"] for s in spots}
+    pref_n = {x: sum(1 for s in spots if s["pref"] == x) for x in prefs}
 
-    def row(label, key, vals):
-        c = "".join(f'<button class="chip" data-k="{key}" data-v="{e(v)}">{e(v)}</button>' for v in vals)
+    def row(label, key, vals, cls):
+        c = "".join(f'<button class="chip {cls}" data-k="{key}" data-v="{e(v)}">{e(v)}</button>' for v in vals)
         return f'<div class="lab">{label}</div><div class="chips">{c}</div>'
 
+    rg = "".join(f'<button class="chip rg" style="--c:{REGION_ACCENT[r]}" data-k="region" data-v="{e(r)}">{e(r)}</button>' for r in regions)
+    pf = "".join(f'<button class="chip pf" style="--c:{REGION_ACCENT.get(pref_region[x], "#555")}" data-k="pref" data-v="{e(x)}" data-r="{e(pref_region[x])}">{e(x)}<small style="opacity:.6"> {pref_n[x]}</small></button>' for x in prefs)
+    prefopts = '<option value="">県から選ぶ（全国）</option>' + "".join(f'<option value="{e(x)}">{e(x)}（{pref_n[x]}）</option>' for x in prefs)
     cards = "".join(card(s, "") for s in spots)
     hero_ph = next((s["photos"][0]["src"] for sid in ("togakushi", "nachi", "kumano-hongu") for s in spots if s["id"] == sid and s.get("photos")), None)
     hero_bg = f"background:linear-gradient(180deg,rgba(20,16,10,.35),rgba(20,16,10,.78)),url('/{hero_ph}') center/cover;color:#fff;margin:0 -16px;padding:90px 16px 40px" if hero_ph else ""
-    body = f"""<div class="hero" style="{hero_bg}"><h1>立って、確かめに行く場所。</h1>
-<p>仙道気功家・宗像朱利の目で選んだ、全国の気場（イヤシロチ）。龍と水、山と岩。由来がはっきりしていて、静かに立てる場所だけを集めた。御朱印、参拝時間、電話、Googleマップ、車で行く人のための情報まで、出かけるのに必要なことを一枚に。いま全国{len(spots)}か所。</p></div>
-<details class="filters"><summary style="cursor:pointer;font-weight:700">地方・由来・祈願・気の質で絞り込む</summary>{row("地方", "region", regions)}{row("由来", "origin", origins)}{row("祈願（伝わるご利益）", "kigan", kigans)}{row("気の質（朱利の見立て）", "ki", kis)}</details>
+    body = f"""<div class="hero dark" style="{hero_bg}"><h1>立って、確かめに行く場所。</h1>
+<p>全国の気場（イヤシロチ）を、気の流れという目で選んで集めた。龍と水、山と岩。由来がはっきりしていて、静かに立てる場所ばかり。御朱印、参拝時間、電話、Googleマップ、駐車場と大型車の可否まで、出かけるのに要ることを一枚に。いま全国{len(spots)}か所。</p></div>
+{URANAI_FEAT.replace("{base}", "")}
+<div class="filters">
+<div class="lab">地方</div><div class="chips">{rg}</div>
+<div class="lab">都道府県</div><div class="chips" id="prefs"><select id="prefsel" style="padding:7px 10px;border-radius:999px;border:1px solid var(--line);font-size:14px;font-family:inherit;background:#fff">{prefopts}</select>{pf}</div>
+{row("由来", "origin", origins, "or")}{row("祈願（伝わるご利益）", "kigan", kigans, "kg")}{row("気の質（見立て）", "ki", kis, "kk")}
+<div class="lab">車</div><div class="chips"><button class="chip" data-k="large" data-v="可">大型車で停められる</button></div>
+</div>
+<p class="count"><b id="n">{len(spots)}</b> か所<button class="reset" id="reset" style="display:none">条件をすべて外す</button></p>
 <div class="grid" id="grid">{cards}</div>
 <p class="note" id="none" style="display:none">この組み合わせに合う場所はまだない。条件を一つ外してみてほしい。</p>
 <script>
 const sel={{}};
-document.querySelectorAll('.chip').forEach(b=>b.addEventListener('click',()=>{{
- const k=b.dataset.k,v=b.dataset.v;
- if(sel[k]===v){{delete sel[k];b.classList.remove('on')}}else{{document.querySelectorAll('.chip[data-k="'+k+'"]').forEach(x=>x.classList.remove('on'));sel[k]=v;b.classList.add('on')}}
+function apply(){{
+ document.querySelectorAll('#prefs .chip').forEach(p=>{{p.style.display=(sel.region&&p.dataset.r===sel.region)?'':'none'}});
+ const ps=document.getElementById('prefsel');ps.style.display=sel.region?'none':'';ps.value=sel.region?'':(sel.pref||'');
  let n=0;document.querySelectorAll('#grid .card').forEach(c=>{{const f=JSON.parse(c.dataset.f);
   const ok=Object.entries(sel).every(([k,v])=>Array.isArray(f[k])?f[k].includes(v):f[k]===v);
   c.style.display=ok?'':'none';if(ok)n++}});
+ document.getElementById('n').textContent=n;
  document.getElementById('none').style.display=n?'none':'';
+ document.getElementById('reset').style.display=Object.keys(sel).length?'':'none';
+}}
+document.querySelectorAll('.filters .chip').forEach(b=>b.addEventListener('click',()=>{{
+ const k=b.dataset.k,v=b.dataset.v;
+ if(sel[k]===v){{delete sel[k];b.classList.remove('on')}}else{{document.querySelectorAll('.chip[data-k="'+k+'"]').forEach(x=>x.classList.remove('on'));sel[k]=v;b.classList.add('on')}}
+ if(k==='region'&&sel.pref){{const pc=document.querySelector('.chip[data-k="pref"].on');if(pc&&sel.region&&pc.dataset.r!==sel.region){{pc.classList.remove('on');delete sel.pref}}}}
+ if(k==='pref'&&sel.pref){{const r=b.dataset.r;if(sel.region!==r){{document.querySelectorAll('.chip[data-k="region"]').forEach(x=>x.classList.toggle('on',x.dataset.v===r));sel.region=r}}}}
+ apply();
 }}));
+document.getElementById('prefsel').onchange=ev=>{{const v=ev.target.value;document.querySelectorAll('.filters .chip.on').forEach(x=>x.classList.remove('on'));for(const k in sel)delete sel[k];
+ if(v){{sel.pref=v;document.querySelectorAll('.chip[data-k="pref"]').forEach(x=>x.classList.toggle('on',x.dataset.v===v))}}apply();ev.target.value=v}};
+apply();
+document.getElementById('reset').onclick=()=>{{for(const k in sel)delete sel[k];document.querySelectorAll('.filters .chip.on').forEach(x=>x.classList.remove('on'));apply()}};
 </script>"""
-    return page(SITE_NAME, body, path="", desc=f"{TAGLINE}。龍・水・山・岩の由来がはっきりした全国の気場を、御朱印・参拝時間・アクセス・車中泊情報つきで紹介。", nav="top")
+    return page(SITE_NAME, body, path="", desc=f"{TAGLINE}。龍・水・山・岩の由来がはっきりした全国の気場を、御朱印・参拝時間・駐車場（大型車の可否）・九星気学の吉方位占いつきで紹介。", nav="top")
 
 
 def build_spot(s: dict) -> str:
@@ -222,7 +312,7 @@ def build_spot(s: dict) -> str:
     story = "".join(f"<p>{e(p)}</p>" for p in s["story"])
     imp = ""
     if s.get("impression"):
-        imp = f'<section class="blk"><h2>朱利がここで感じたこと（{e(s["visited"])}）</h2>' + "".join(f"<p>{e(p)}</p>" for p in s["impression"]) + "</section>"
+        imp = f'<section class="blk"><h2>現地で感じたこと（{e(s["visited"])}）</h2>' + "".join(f"<p>{e(p)}</p>" for p in s["impression"]) + "</section>"
     health = f'<p class="note">{e(s["health_note"])}</p>' if s.get("health_note") else ""
     stay = "".join(f"<li><b>{e(x['name'])}</b>　<span class='note'>{e(x['note'])}</span></li>" for x in s["stay"]) or "<li class='note'>確認中</li>"
     food = "".join(f"<li><b>{e(x['name'])}</b>　<span class='note'>{e(x['note'])}</span></li>" for x in s["food"]) or "<li class='note'>確認中</li>"
@@ -259,15 +349,16 @@ def build_spot(s: dict) -> str:
 <a class="btn" href="{gmap_search(s)}" target="_blank" rel="noopener">Googleマップで見る</a>
 {official}</div>
 {telnote}
-<div class="cols"><div>
-<section class="blk ki-box"><h2>気功家の目で見るところ</h2><p>{e(s['why'])}</p>
+<div class="cols" style="--c:{REGION_ACCENT.get(s['region'], '#a8432f')}"><div>
+<section class="blk ki-box"><h2>気の見どころ</h2><p>{e(s['why'])}</p>
 <p><b>向いている人</b>　{e(s['suits'])}</p><p><b>過ごし方</b>　{e(s['howto'])}</p>{health}</section>
 {imp}
 {gallery}
 <section class="blk"><h2>由来と神々</h2>{story}<p class="note">祀られている神：{e(kami)}</p></section>
 <section class="blk"><h2>地図（Googleマップ）</h2><iframe class="gmap" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://maps.google.com/maps?q={s['lat']},{s['lng']}&z=15&output=embed" title="{e(s['name'])}の地図"></iframe>
 <p class="note"><a href="{gmap_search(s)}" target="_blank" rel="noopener">Googleマップのアプリで開く</a></p></section>
-<section class="blk"><h2>車で行く人へ</h2>{f"<p>{e(s['car'])}</p>" if s['car'] else ""}<p><b>駐車場</b>　{e(s['parking'])}</p>
+<section class="blk"><h2>車で行く人へ</h2><div>{large_badge(s)}</div>{f"<p>{e(s['car'])}</p>" if s['car'] else ""}<p><b>駐車場</b>　{e(s['parking'])}</p>
+{f'<p class="note">{e(s["large_note"])}</p>' if s.get("large_note") else ""}
 <p><b>近くで泊まる・停める</b></p><ul class="plain">{stay}</ul></section>
 <section class="blk"><h2>近くで食べる・買う</h2><ul class="plain">{food}</ul>{f'<p style="margin-top:10px"><b>あわせて</b>　{e(s["local"])}</p>' if s['local'] else ""}</section>
 <section class="blk sources"><h2>出典と確認日</h2><ul class="plain">{src}{wiki}</ul>{checked}</section>
@@ -276,11 +367,12 @@ def build_spot(s: dict) -> str:
 <dt>御朱印</dt><dd>{e(s['goshuin'])}</dd>
 <dt>参拝・授与の時間</dt><dd>{e(s['hours'])}</dd>
 <dt>料金</dt><dd>{e(s['fee'])}</dd>
+<dt>駐車場</dt><dd>{large_badge(s)}<br>{e(s.get('parking_short') or s['parking'])}</dd>
 <dt>よい時期</dt><dd>{e(s['best'])}</dd>
 <dt>住所</dt><dd>{e(s['address'])}</dd>
 <dt>由来</dt><dd>{tags}</dd>
 <dt>伝わるご利益</dt><dd>{kigan}</dd>
-<dt>気の質（朱利の見立て）</dt><dd>{kis}</dd>
+<dt>気の質（見立て）</dt><dd>{kis}</dd>
 </dl>
 <a class="mienai" href="{MIENAI_URL}"><small>姉妹サイト</small><br>ミエナイ健康アーカイブで、気と体の話を読む</a>
 </aside></div>"""
@@ -321,7 +413,8 @@ def build_uranai(spots: list[dict]) -> str:
     pts = [{"id": s["id"], "name": s["name"], "pref": s["pref"], "lat": s["lat"], "lng": s["lng"], "ki": s["ki_tags"], "kigan": s["kigan"]} for s in spots]
     js = (ROOT / "site" / "kyusei.js").read_text(encoding="utf-8")
     body = f"""<div class="hero" style="padding-bottom:16px"><h1>今行くなら、ここ。</h1>
-<p>九星気学の吉方位で、今月のあなたに合う方角を出し、その方角にある気場を選ぶ。九星は陰陽道とともに日本で長く使われてきた暦と方位の考え方で、九星気学はそれを大正期にまとめたもの。行き先を決めるきっかけとして使ってほしい。</p></div>
+<p>生年月日を入れるだけで、今月あなたが動くとよい方角を出し、その方角にある気場を近い順に選ぶ。迷ったら、方角に決めてもらえばいい。</p></div>
+
 <div class="form">
 <label for="bd">生年月日</label><input type="date" id="bd" value="1970-01-01">
 <label for="from">出発地</label>
@@ -332,6 +425,11 @@ def build_uranai(spots: list[dict]) -> str:
 <p class="note" style="margin-top:12px">生年月日はこの端末の中だけで計算し、どこにも送らない。</p>
 </div>
 <div class="res" id="res"></div>
+<div class="explain">
+<div style="--c:#7a5aa6"><h3>九星気学とは</h3><p>一白から九紫まで九つの星が、年ごと月ごとに方位盤の上を巡っていく。生まれた年の星（本命星）と月の星（月命星）を軸に、その月の方角のよしあしを読む。陰陽道とともに日本で長く使われてきた暦と方位の考え方を、大正期に園田真次郎がまとめたもの。</p></div>
+<div style="--c:#c0603a"><h3>吉方位とは</h3><p>あなたの星と相性のよい星が回ってきている方角。昔の人は旅立ちや引っ越しの前に方角を選び、悪い方角を避けて「方違え」をした。五黄殺・暗剣殺など、避けるべき方角も同時に出る。</p></div>
+<div style="--c:#2f8c84"><h3>このページでわかること</h3><p>今月の方位盤（あなたにとっての吉と凶）、吉方位にある気場のおすすめ（年の吉方位とも重なる場所を上に）、これから60日の天赦日・一粒万倍日。求めているもの（澄む・鎮まる…）を選ぶと、その気の質の場所を優先する。</p></div>
+</div>
 <p class="note">節入り（月の変わり目）の日に生まれた人は、星が前後で変わることがある。暦の吉日（天赦日・一粒万倍日）は計算で出した目安。占いは行き先を選ぶきっかけで、結果を約束するものではない。</p>
 <script>const SPOTS={json.dumps(pts, ensure_ascii=False)};</script>
 <script>{js}</script>"""
@@ -340,18 +438,19 @@ def build_uranai(spots: list[dict]) -> str:
 
 def build_about() -> str:
     body = """<div class="hero" style="padding-bottom:8px"><h1>選び方</h1></div>
-<section class="blk"><p>人気ランキングでも口コミの数でもなく、気功家の目で選ぶ。基準は四つ。</p>
+<section class="blk"><p>人気ランキングでも口コミの数でもなく、気の流れという目で選ぶ。基準は四つ。</p>
 <ul class="plain"><li>山・岩・滝・湧水・巨木など、自然そのものがご神体か、信仰の起点になっている</li>
 <li>龍・水・天岩戸など、土地に根ざした伝承が古くから続いている</li>
 <li>人が少なく、静かに立てる時間帯や場所がある</li>
 <li>車で行ける。または近くに停めて歩ける</li></ul></section>
-<section class="blk"><h2>二つの印</h2><p>最初はすべて「調べて紹介」。宗像朱利が実際に訪れた場所は「朱利が訪れた」に変わり、その場で感じたことと写真が加わる。このサイトは、朱利自身の旅の行き先リストでもある。</p></section>
+<section class="blk"><h2>二つの印</h2><p>最初はすべて「調べて紹介」。運営の者が実際に訪ねた場所は「現地を訪ねた」に変わり、その場で感じたことと写真が加わる。キャンピングカーで順に回っていくので、印は少しずつ増えていく。</p></section>
 <section class="blk"><h2>イヤシロチと気場</h2><p>イヤシロチは、楢崎皐月が使った言葉で、人や作物がよく育つ土地を指す。このサイトでは、梁蔭全メソッドを根に持つ現代新気功の見方で、気が澄む・満ちる・鎮まる・立ち上がる・流れる場所を「気場」と呼んでいる。</p>
 <p>場所で何を感じるかは、人によって本当に違う。同じ人でも、その日の体と心で受け取り方が変わる。ここに書いた見立ては、行き先を選ぶ手がかりとして読んでほしい。</p></section>
+<section class="blk"><h2>駐車場と大型車</h2><p>キャンピングカーやマイクロバスで行く人のために、駐車場に大型車が停められるかを印で示している。「大型車OK」は公式や自治体の案内で大型・バスの区画が確かめられた場所。「条件付き」は台数が少ない、時期で規制がかかる、手前の駐車場から歩くなどの場合。印のない場所は確認中。</p></section>
 <section class="blk"><h2>参拝について</h2><p>参拝の作法は、それぞれの寺社の決まりに従ってほしい。撮影禁止の場所では撮らない。積み石や御神木には触れない。</p></section>
-<section class="blk"><h2>選定・監修</h2><p>宗像朱利。梁蔭全メソッド認定の仙道気功家。HULALI主宰。著書『あなたが「気」で変われば、世界は癒やされる。現代新氣功』。</p>
-<p><a href="https://lin.ee/RR93wuL">公式LINE</a>　<a href="https://note.com/qigongforest">Note</a>　<a href="https://mienai-health.pages.dev">ミエナイ健康アーカイブ</a></p></section>"""
-    return page("選び方", body, path="about/", desc="気場めぐりの選び方と、選定・監修の宗像朱利について。", nav="about", depth=1)
+<section class="blk"><h2>運営について</h2><p>気場めぐり編集部が運営している。気の見立てには、仙道気功家・宗像朱利（HULALI）が協力している。</p>
+<p><a href="https://lin.ee/RR93wuL">HULALI 公式LINE</a>　<a href="https://note.com/qigongforest">Note</a>　<a href="https://mienai-health.pages.dev">姉妹サイト ミエナイ健康アーカイブ</a></p></section>"""
+    return page("選び方", body, path="about/", desc="気場めぐりの選び方、駐車場の印、運営について。", nav="about", depth=1)
 
 
 def main() -> None:
