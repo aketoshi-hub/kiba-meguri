@@ -37,7 +37,7 @@ UA = "kiba-meguri-photo-bot/0.1 (license-checked photo lookup for a shrine guide
 WD = "https://www.wikidata.org/w/api.php"
 CM = "https://commons.wikimedia.org/w/api.php"
 MAX_PHOTOS = 6
-SKIP_WORDS = ["map", "地図", "logo", "ロゴ", "plan", "案内図", "sign", "stamp", "goshuin", "御朱印", "diagram", "seal"]
+SKIP_WORDS = ["map", "地図", "logo", "ロゴ", "plan", "案内図", "sign", "stamp", "goshuin", "御朱印", "diagram", "seal", "hiroshige", "utagawa", "hokusai", "ukiyo", "浮世絵"]
 
 _last = [0.0]
 
