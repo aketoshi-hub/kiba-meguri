@@ -591,7 +591,8 @@
   "visited": null,
   "impression": null,
   "photos": [],
-  "health_note": null
+  "health_note": null,
+  "wd_name": "早池峰神社"
  },
  {
   "id": "haguro-san",
@@ -977,7 +978,8 @@
   "visited": null,
   "impression": null,
   "photos": [],
-  "health_note": null
+  "health_note": null,
+  "wd_name": "二荒山神社中宮祠"
  },
  {
   "id": "oiwa-jinja",
@@ -2031,7 +2033,8 @@
   "visited": null,
   "impression": null,
   "photos": [],
-  "health_note": null
+  "health_note": null,
+  "wd_name": "弥彦神社"
  },
  {
   "id": "keta-taisha",
@@ -2213,7 +2216,8 @@
   "visited": null,
   "impression": null,
   "photos": [],
-  "health_note": null
+  "health_note": null,
+  "wd_name": "雄山神社"
  },
  {
   "id": "shirayama-hime",
@@ -2486,7 +2490,8 @@
   "visited": null,
   "impression": null,
   "photos": [],
-  "health_note": null
+  "health_note": null,
+  "wd_name": "諏訪大社上社"
  },
  {
   "id": "bunkui-toge",
@@ -3020,7 +3025,8 @@
   "visited": null,
   "impression": null,
   "photos": [],
-  "health_note": null
+  "health_note": null,
+  "wd_name": "竹生島"
  },
  {
   "id": "taga-taisha",
@@ -3234,7 +3240,8 @@
   "visited": null,
   "impression": null,
   "photos": [],
-  "health_note": null
+  "health_note": null,
+  "wd_name": "賀茂別雷神社"
  },
  {
   "id": "shimogamo-tadasu",
@@ -3392,7 +3399,8 @@
   "visited": null,
   "impression": null,
   "photos": [],
-  "health_note": null
+  "health_note": null,
+  "wd_name": "椿大神社"
  },
  {
   "id": "isonokami-jingu",
@@ -4710,7 +4718,8 @@
   "visited": null,
   "impression": null,
   "photos": [],
-  "health_note": null
+  "health_note": null,
+  "wd_name": "剣山"
  },
  {
   "id": "tosa-jinja",
@@ -5396,7 +5405,8 @@
   "visited": null,
   "impression": null,
   "photos": [],
-  "health_note": null
+  "health_note": null,
+  "wd_name": "幣立神宮"
  },
  {
   "id": "ogami-jinja-hyuga",
