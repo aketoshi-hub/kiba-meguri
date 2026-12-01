@@ -1,0 +1,46 @@
+{
+ "term.html": [
+  "https://www.michi-no-eki.jp/about/term",
+  200,
+  15855
+ ],
+ "rv_terms.html": [
+  "https://rv-park.jp/terms/",
+  200,
+  287369
+ ],
+ "jrva_rvpark.html": [
+  "https://www.jrva.com/activity/rvpark/",
+  200,
+  28609
+ ],
+ "ls_map.html": [
+  "https://www.locationsmart.org/map.html?id=collabo/kurumatabi/all",
+  200,
+  20903
+ ],
+ "rv_robots.txt": [
+  "https://rv-park.jp/robots.txt",
+  200,
+  111
+ ],
+ "rv_sitemap.xml": [
+  "https://rv-park.jp/sitemap.xml",
+  "<HTTPError 404: 'Not Found'>"
+ ],
+ "mne_robots.txt": [
+  "https://www.michi-no-eki.jp/robots.txt",
+  200,
+  2189
+ ],
+ "kt_park.html": [
+  "https://www.kurumatabi.com/park/rvpark/1850.html",
+  200,
+  48315
+ ],
+ "kt_robots.txt": [
+  "https://www.kurumatabi.com/robots.txt",
+  200,
+  596
+ ]
+}

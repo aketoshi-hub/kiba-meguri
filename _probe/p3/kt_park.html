@@ -1,0 +1,1122 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<!-- meta -->
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width,initial-scale=1.0,user-scalable=no">
+	<meta name="format-detection" content="telephone=no">
+	<meta http-equiv="X-UA-Compatible" content="IE=edge">
+	<meta name="Description" content="日本RV協会とくるま旅クラブがおすすめするRVパーク施設。RVパーク K2ランド　オートキャンプ場（徳島県）のご案内です。">
+	<meta name="keywords" content="くるま旅,車中泊,車旅,RVパーク,RVパーク K2ランド　オートキャンプ場,徳島県">
+	<meta property="og:site_name" content="くるま旅">
+	<meta property="og:type" content="article">
+	<meta property="og:image" content="https://www.kurumatabi.com/sys_img/member_img/1850_1.jpg">
+	<meta property="og:title" content="RVパーク施設情報｜RVパーク K2ランド　オートキャンプ場（徳島県）｜くるま旅サイト">
+	<meta property="og:description" content="日本RV協会とくるま旅クラブがおすすめする車中泊施設。RVパーク K2ランド　オートキャンプ場（徳島県）のご案内です。">
+<!-- title -->
+	<title>RVパーク K2ランド　オートキャンプ場（徳島県）の情報｜くるま旅公式WEBサイト</title>
+<!-- css -->
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-GC37D5QPJX"></script>
+
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+
+  gtag('config', 'G-GC37D5QPJX');
+</script>
+
+<link rel="SHORTCUT ICON" href="/images/navi/favicon.ico" />
+<link href="https://fonts.googleapis.com/css?family=M+PLUS+Rounded+1c:400,500|Noto+Sans+JP:400,500,700&display=swap&subset=japanese" rel="stylesheet">
+<link rel="stylesheet" href="https://use.fontawesome.com/releases/v5.6.3/css/all.css">
+<link rel="stylesheet" media="all" href="/js/vendors/slick/slick.css">
+<link rel="stylesheet" media="all" href="/css/common/common.css?ver=1.1.5">
+<link rel="stylesheet" media="all" href="../../css/pages/park_new.css?date=202411281059">
+
+<!-- googe custom search -->
+	
+	<script async src="https://cse.google.com/cse.js?cx=009978722488317619744:djverzmfc5o"></script>
+
+
+<script type="text/javascript">
+/* ページ読み込み時に地図を初期化 */
+
+var geocoder;
+var latlng;
+var map;
+var lat='34.125022';
+var lon='134.404430';
+
+// 情報ウィンドウ
+var contentString = '<div style="font-size: 110%;font-weight:bold;">徳島県板野郡上板町七條字大道ノ上17</div>';
+
+
+$(function(){
+
+	$.when(
+		initialize()
+	).done(function() {
+		if(
+			(lat=='' && lon=='')
+			||
+			(lat=='0.000000' && lon=='0.000000')
+		){
+			codeAddress();
+		}
+		else{
+			var infowindow=new google.maps.InfoWindow({
+				content: contentString
+			});
+			var marker=new google.maps.Marker({
+				position:latlng,
+				map: map,
+				title:"RVパーク K2ランド　オートキャンプ場"
+			});
+			// マーカーがクリックされた時に情報ウィンドウ表示 
+			google.maps.event.addListener(marker, 'click', function() {
+				infowindow.open(map,marker);
+			});
+			infowindow.open(map,marker);
+		}
+	});
+});
+
+function codeAddress() { 
+	var Address = '徳島県板野郡上板町七條字大道ノ上17';
+  geocoder.geocode( { 'address': Address}, function(results, status) {
+
+    if (status == google.maps.GeocoderStatus.OK) {
+      map.setCenter(results[0].geometry.location);
+      var marker = new google.maps.Marker({
+          map: map,
+          position: results[0].geometry.location
+      });
+			latlng= results[0].geometry.location;
+			var href_lat=latlng.lat();
+			var  href_lon=latlng.lng();
+			//大きい地図のhrefを変更
+			$('#map_anchor').attr('href','https://maps.google.co.jp/maps?q='+ href_lat+','+ href_lon+'+(RV%E3%83%91%E3%83%BC%E3%82%AF+K2%E3%83%A9%E3%83%B3%E3%83%89%E3%80%80%E3%82%AA%E3%83%BC%E3%83%88%E3%82%AD%E3%83%A3%E3%83%B3%E3%83%97%E5%A0%B4)&iwloc=A');
+
+			var infowindow=new google.maps.InfoWindow({
+				content: contentString
+			});
+			var marker=new google.maps.Marker({
+				position:latlng,
+				map: map,
+				title:"RVパーク K2ランド　オートキャンプ場"
+			});
+			// マーカーがクリックされた時に情報ウィンドウ表示 
+			google.maps.event.addListener(marker, 'click', function() {
+				infowindow.open(map,marker);
+			});
+			infowindow.open(map,marker);
+
+    }
+		else {
+      //alert("Geocode was not successful for the following reason: " + status);
+    }
+
+  });
+}
+
+function initialize() {
+  geocoder = new google.maps.Geocoder();
+  latlng = new google.maps.LatLng(lat, lon);
+  var mapOptions = {
+    zoom: 15,
+    center: latlng,
+    mapTypeId: google.maps.MapTypeId.ROADMAP,
+		streetViewControl: true,
+		mapTypeControl:    true
+  }
+  map = new google.maps.Map(document.getElementById("map_canvas"), mapOptions);
+}
+</script>
+
+</head>
+
+<body>
+
+
+<script type="text/javascript">
+
+  var _gaq = _gaq || [];
+  _gaq.push(['_setAccount', 'UA-64352645-1']);
+  _gaq.push(['_trackPageview']);
+
+  (function() {
+    var ga = document.createElement('script'); ga.type = 'text/javascript'; ga.async = true;
+    ga.src = ('https:' == document.location.protocol ? 'https://ssl' : 'http://www') + '.google-analytics.com/ga.js';
+    var s = document.getElementsByTagName('script')[0]; s.parentNode.insertBefore(ga, s);
+  })();
+
+</script>
+
+<noscript>
+	<div id="noscript">当サイトを最適な状態で閲覧していただくにはブラウザの<span>JavaScriptを有効</span>にしてご利用下さい。<br>
+		JavaScriptを無効のままご覧いただいた場合、正しい情報を取得できない場合がございます。</div>
+</noscript>
+
+<div id="wrapper">
+<!-- /////////////////////////////////////////////////////////////////// -->
+<header id="header">
+	<div class="inner">
+		<p class="siteLogo"><a href="/">くるま旅クラブ</a><span>車中泊サポート<br>会員制クラブ</span></p>
+		<div class="hFaceBook"><a href="https://www.facebook.com/kurumatabiclub/" target="_blank" class="fade">Instagram</a></div>
+		<div class="hInstagram"><a href="https://www.instagram.com/kurumatabi_club/" target="_blank" class="fade">faceBook</a></div>
+		<div id="spMenu"><span></span><p>MENU</p></div>
+		<div class="accordionArea">
+			<div class="accordionPos">
+				<div class="accordionInner">
+					<div class="inTop">
+						<!--<div class="googleSerch"><div class="gcse-searchbox-only"></div></div>-->
+						<div class="jrva"><a href="https://www.jrva.com/" target="_blank" class="fade"></a>
+      
+    <p>ゲストさん　こんにちは！<br class="pc"><a href="/mp/login.php" class="textBdr">ログインはこちら</a></p>
+      	</div>					
+					</div>
+					<div class="parkboshu"><a href="/about/parkentry.html" class="fade">車中泊施設<br class="pc">募集中</a><p class="kurumaMA"><a href="/shop/shop.php">マーケット</a></p></div>
+					
+					<ul class="hList sp">
+						<li>
+							<a href="/faq/" class="inChild">よくあるご質問<span class="arw"></span></a>
+							<ul>
+								<li><a href="/faq/club.html">くるま旅クラブに関するお問い合わせ</a></li>
+								<li><a href="/faq/tsuwamono.html">つわものツアーお問い合わせ</a></li>
+								<li><a href="/faq/site.html">当サイトに関するお問い合わせ</a></li>
+							</ul>
+						</li>
+						<li><a href="/tsuwamono/">つわものツアー</a></li>
+						<li><a href="/inquiry/">お問い合わせ</a></li>
+					</ul>
+				</div>
+			</div>
+		</div>
+	</div><!-- /.inner -->
+</header><!-- /#header -->
+<div id="gNav">
+	<nav>
+		<ul>
+			<li><a href="/"><span><span class="ico"></span><span class="txt">TOP・<br class="sp">施設検索</span></span></a></li>
+			<li><a href="/club/"><span><span class="ico"></span><span class="txt">くるま旅<br class="sp">クラブとは</span></span></a></li>
+			<li><a href="/about/"><span><span class="ico"></span><span class="txt">くるま旅<br class="sp">とは</span></span></a></li>
+			<li><a href="/club/ticket.html"><span><span class="ico"></span><span class="txt">特典対象<br class="sp">イベント</span></span></a></li>
+			<li><a href="/club/admission.html"><span><span class="ico"></span><span class="txt">くるま旅<br class="sp">クラブ入会</span></span></a></li>
+			<li><a href="/mp/"><span><span class="ico"></span><span class="txt">マイページ</span></span></a></li>
+		</ul>
+	</nav>
+</div>
+<!-- /#gNav -->
+<!--<div class="commonnotice">
+	<p><strong><a href="#col2Aera">夏季休暇のお知らせ</a><br />
+	期間：2026年8月8日（土）～2026年8月16日（日）※8月17日（月）10：00より電話対応開始となります。</strong></p>
+</div>-->
+
+<div class="commonnotice">
+	<p><strong><a href="https://www.kurumatabi.com/about/manner.html">くるま旅施設は、車中泊可能な駐車場です。キャンプ行為はできません。マナーを守ってご利用ください。</a>
+		<br>休業中のくるま旅施設がございます。ご利用の前に各施設へお電話等での確認をお願いします。</strong></p>
+</div>
+
+
+<main id="container">
+
+	<div id="breadcrumb" class="wrap">
+		<ul class="clearfix textBdrList">
+			<li><a href="/">HOME</a></li>
+			<li><a href="/park/shikoku/">四国地方のくるま旅施設一覧</a></li>
+            <li>RVパーク K2ランド　オートキャンプ場（徳島県）の詳細情報</li>
+		</ul>
+	</div>
+	<div class="searchIndexNav">
+		<div class="inner clearfix">
+			<div class="btn"><div><div>くるま旅施設</div></div></div>
+			<ul>
+				<li><a href="/park/hokkaidou/"><span><span>北海道</span></span></a></li>
+				<li><a href="/park/tohoku/"><span><span>東北</span></span></a></li>
+				<li><a href="/park/kantou/"><span><span>関東</span></span></a></li>
+				<li><a href="/park/hokuriku/"><span><span>北信越</span></span></a></li>
+				<li><a href="/park/toukai/"><span><span>東海</span></span></a></li>
+				<li><a href="/park/kansai/"><span><span>関西</span></span></a></li>
+				<li><a href="/park/chugoku/"><span><span>中国</span></span></a></li>
+				<li><a href="/park/shikoku/"><span><span>四国</span></span></a></li>
+				<li class="wide"><a href="/park/kyushu/"><span><span>九州・沖縄</span></span></a></li>
+			</ul>
+		</div>
+	</div><!-- /.searchIndexNav -->
+
+<div id="parkDetail">
+
+		<div id="parkSearchMain" class="wrap">
+
+
+
+	<section class="facilityDetail">
+	<h3 class="commonIcoTitle"><span class="ico"><img src="../../images/common/ico_facility.png" alt=""></span><span>RVパーク K2ランド　オートキャンプ場</span><span class="label">RVパーク</span></h3>
+		<div class="mapArea">
+			<ul class="tabBtn">
+				<li><a href="#" class="on"><span>施設詳細情報</span></a></li>
+				<li><a href="/park/rvpark/1850_report.html"><span>車中泊レポート(車楽レポ)</span></a></li>
+			</ul>
+		</div>
+			<div class="tabBody">
+				<div class="inBody">
+							<!--新-->
+					<div class="titlecatch">区画サイズ幅7m×長さ8m～12mと広く、キャンプ行為が可能なRVパーク です</div>
+					
+					<div class="inDetailBox clearfix">
+						<div class="date"><span>※</span>掲載内容は2026年11月19日現在の情報です</div>
+						
+						<!--新旧　※photo_data.photo_genre新のみ-->
+						<div class="right">
+							<div class="slide">											
+																										<div class="item">
+										<figure><img src="/sys_img/member_img/1850_1.jpg?2026120207" alt="トイレ"></figure>
+												<p class="title">トイレ</p>
+												<p>トイレ外観</p>
+									</div>
+																																			<div class="item">
+										<figure><img src="/sys_img/member_img/1850_2.jpg?2026120207" alt="トイレ"></figure>
+												<p class="title">トイレ</p>
+												<p>トイレ内部　洋式　温水ウォシュレット付</p>
+									</div>
+																																			<div class="item">
+										<figure><img src="/sys_img/member_img/1850_3.jpg?2026120207" alt="お風呂（屋外）"></figure>
+												<p class="title">お風呂（屋外）</p>
+												<p>シャワー室外観</p>
+									</div>
+																																			<div class="item">
+										<figure><img src="/sys_img/member_img/1850_4.jpg?2026120207" alt="お風呂（屋外）"></figure>
+												<p class="title">お風呂（屋外）</p>
+												<p>シャワー室内部　サーモスタット付温水シャワー</p>
+									</div>
+																																			<div class="item">
+										<figure><img src="/sys_img/member_img/1850_5.jpg?2026120207" alt="電源"></figure>
+												<p class="title">電源</p>
+												<p>電源20A</p>
+									</div>
+																																			<div class="item">
+										<figure><img src="/sys_img/member_img/1850_6.jpg?2026120207" alt="ダンプステーション"></figure>
+												<p class="title">ダンプステーション</p>
+												<p>ダンプ　black＆gray</p>
+									</div>
+																																			<div class="item">
+										<figure><img src="/sys_img/member_img/1850_7.jpg?2026120207" alt="駐車場"></figure>
+												<p class="title">駐車場</p>
+												<p>区画ABC 各幅7m×長さ8m</p>
+									</div>
+																																			<div class="item">
+										<figure><img src="/sys_img/member_img/1850_8.jpg?2026120207" alt="駐車場"></figure>
+												<p class="title">駐車場</p>
+												<p>区画DEF    F幅7m×長さ8m  D幅7m×長さ10m  E幅7m×長さ12m</p>
+									</div>
+																																			<div class="item">
+										<figure><img src="/sys_img/member_img/1850_9.jpg?2026120207" alt="水道"></figure>
+												<p class="title">水道</p>
+												<p>水場　ゴミ箱</p>
+									</div>
+																								</div>
+						</div><!-- /.right -->
+						<div class="left">
+							<!--新旧-->
+							<p class="lead">
+								四国八十八ヶ所お寺参り、1番札所・霊山寺と10番札所・切幡寺との中間にあり四国八十八ヶ所廻出発起点に最適です。<br />
+また四国高松自動車道の板野Ｉ・Ｃから7kmにあり関西から神戸淡路ルート経由及び瀬戸内自動車道経由でアクセスが良いので四国一周拠点にも便利です。<br />
+<br />
+RVパークK2ランドは区画サイズ幅7m×長さ8,10,12mと広く、大型車両にも対応しています。<br />
+<br />
+また区画内ではキャンプ行為が可能なので<br />
+椅子テーブル展開OK、サイドオーニング展開OK、宿泊テント設営及びターフ設営OK、屋外調理OK、焚火(焚き火台・焚き火シート使用・その他条件付き)OKと長期滞在にも適しています。<br />
+<br />
+ペット同伴の場合は、車で3分の場所に町営無料ドックラン(中型犬・小型犬)が在り愛犬のストレス解消ができます。
+							</p>
+							<div class="table">
+								<!--新旧-->
+																
+								<dl>
+									<dt>施設の特徴</dt>
+									<dd>
+											<div class="meta2 clearfix">
+								<!--新-->
+																	<div class="labelclub"><i class="fas fa-bus"></i> スタンダード会員特典</div>
+																<!--新-->
+																	<div class="labelpre"><i class="fas fa-award"></i> プレミアム会員特典</div>
+																</div>
+										<!--新旧データ異なる-->
+								<ul class="icons clearfix">
+									<li class="twoset1"><img src="/images/ico/toilet_24.png" width="100" alt="24時間利用OK"></li>
+<li class="twoset2"><img src="/images/ico/toilet_danboubenza.png" width="100" alt="温水洗浄便座あり"></li>
+<li class="twoset1"><img src="/images/ico/bath_shisetunai.png" width="100" alt="入浴施設あり（施設内）"></li>
+<li class="twoset2"><img src="/images/ico/bath_shawer.png" width="100" alt="シャワーあり"></li>
+<li class="oneonly"><img src="/images/ico/facility_dump_blackglay.png" width="100" alt="ブラック・グレーOK"></li>
+<li class="oneonly"><img src="/images/ico/facility_refuse1.png" width="100" alt="ごみ処理対応可（有料）"></li>
+<li class="oneonly"><img src="/images/ico/facility_ac.png" width="100" alt="電源あり（有料）"></li>
+<li class="oneonly"><img src="/images/ico/facility_generator_off.png" width="100" alt="発電機・不可"></li>
+<li class="oneonly"><img src="/images/ico/facility_waterfree.png" width="100" alt="水道あり（無料）"></li>
+<li class="oneonly"><img src="/images/ico/facility_kitchen_off.png" width="100" alt="炊事場なし"></li>
+<li class="oneonly"><img src="/images/ico/facility_coinrandory_off.png" width="100" alt="コインランドリー・なし"></li>
+<li class="oneonly"><img src="/images/ico/facility_pet.png" width="100" alt="ペットOK"></li>
+<li class="oneonly"><img src="/images/ico/facility_dogrun_off.png" width="100" alt="ドッグランなし"></li>
+<li class="oneonly"><img src="/images/ico/facility_wifi_off.png" width="100" alt="WI-FIの利用・なし"></li>
+<li class="oneonly"><img src="/images/ico/facility_morning_off.png" width="100" alt="旅館・ホテルの食事：朝食・不可"></li>
+<li class="oneonly"><img src="/images/ico/facility_dinner_off.png" width="100" alt="旅館・ホテルの食事：夕食・不可"></li>
+<li class="oneonly"><img src="/images/ico/facility_bed_off.png" width="100" alt="旅館・ホテルの宿泊予約・不可"></li>
+								</ul>
+
+									</dd>
+								</dl>
+								<!--新旧-->
+								<dl>
+									<dt>所在地</dt>
+									<dd>〒771-1302　徳島県板野郡上板町七條字大道ノ上17</dd>
+								</dl>
+								<!--新旧-->
+								<dl>
+									<dt>アクセス</dt>
+									<dd>
+										<p class="access">四国高松自動車道の板野Ｉ・Ｃから西へ7kmにあり関西から神戸淡路ルート経由及び瀬戸内自動車道経由でアクセスが良いので四国一周拠点にも便利です。<br />
+<a href="https://maps.google.co.jp/maps?q=34.125022,134.404430+(RV%E3%83%91%E3%83%BC%E3%82%AF+K2%E3%83%A9%E3%83%B3%E3%83%89%E3%80%80%E3%82%AA%E3%83%BC%E3%83%88%E3%82%AD%E3%83%A3%E3%83%B3%E3%83%97%E5%A0%B4)&iwloc=A" target="_blank" id="map_anchor" class="fade"><img src="/images/common/btn_map.png" alt="所在地MAPを見る"></a></p>
+									</dd>
+								</dl>
+								<!--新旧-->
+								<dl>
+									<dt>電話番号</dt>
+									<dd><a href="tel:088-652-6512" class="tel">088-652-6512</a>
+																		<p class="parkbikou">上記電話が不通の場合は　090-8695-8980　へかけ直してください。<br />
+<br />
+又、メールでのお問い合わせ及び予約もOKです。<br />
+</p>
+																		</dd>
+								</dl>
+								
+								<!--新旧-->
+																
+								<!--新旧-->
+																		<!--新-->
+														
+								<!--新-->
+																<dl>
+									<dt>メールアドレス</dt>
+									<dd><a href="/cdn-cgi/l/email-protection#1972602c282b2f597a6c7b7c37767a7737777c377369"><span class="__cf_email__" data-cfemail="1f74662a2e2d295f7c6a7d7a31707c7131717a31756f">[email&#160;protected]</span></a></dd>
+								</dl>
+										
+
+								<!--新旧-->
+															</div>
+						</div><!-- /.left -->
+					</div><!-- /.inDetailBox -->
+				</div>
+				<!--<div class="inBody"><img src="../../images/common/_dummy.jpg" alt=""></div>-->
+
+
+			<section class="detailStay">
+				<h3 class="commonIcoTitle"><span class="ico"><img src="../../images/common/ico_bed.png" alt=""></span><span>車中泊</span></h3>
+				<div class="table">
+							<!--新-->
+												
+					<!--新旧-->
+					<dl>
+						<dt>利用条件</dt>
+						<dd><p>特になし</p>
+												<p class="parkbikou">一般の方も利用いただけます<br />
+<br />
+スタンダード会員特典　ダンプ設備利用料金1回に付500円引き<br />
+プレミアム会員特典　　ダンプ設備利用料金1回に付無料</p>
+												</dd>
+					</dl>
+					
+					<!--新旧　※旧は備考のみ-->
+					<dl>
+						<dt>利用料金</dt>
+						<dd>
+
+
+									<!--新-->
+							<!--<p>幅7m×長さ8m区画4箇所　　幅7m×長さ10m区画1箇所　　幅7m×長さ12m区画1箇所<br />
+<br />
+※利用料金は車両長により決まります※<br />
+<br />
+軽四輪サイズ　　　　　　1台1泊　1,500円／1台<br />
+車両長6m未満(トレーラー含む)　1台1泊　2,000円／1台<br />
+車両長6m～8m未満(トレーラー含む)　1台1泊　3,000円／1台<br />
+車両長8m～10m未満(トレーラー含む)　1台1泊　3,500円／1台<br />
+車両長10m～12m未満(トレーラー含む)　1台1泊　4,000円／1台<br />
+施設利用料1泊1名500円(温水シャワー利用含む)<br />
+オプション 　　 電源￥1,000又は￥500 ／1台1泊(持込機器による)<br />
+　　　　　　　　ゴミ処理￥500／1回(持ち帰り推奨無料)  <br />
+　　　　　　　　ダンプ(grayのみ)￥500／1回  ダンプ(black&gray)￥1,000／1回<br />
+<br />
+2泊目以降は1台のみ1,000円引き　　同一区画内に車両追加は各サイズ1台のみ1,000円引き<br />
+</p>-->
+							<ul class="fee clearfix">
+																																																																																																																																															
+																									
+																									
+															</ul>
+		
+
+							<!--新旧-->
+							<p>幅7m×長さ8m区画4箇所　　幅7m×長さ10m区画1箇所　　幅7m×長さ12m区画1箇所<br />
+<br />
+※利用料金は車両長により決まります※<br />
+<br />
+軽四輪サイズ　　　　　　1台1泊　1,500円／1台<br />
+車両長6m未満(トレーラー含む)　1台1泊　2,000円／1台<br />
+車両長6m～8m未満(トレーラー含む)　1台1泊　3,000円／1台<br />
+車両長8m～10m未満(トレーラー含む)　1台1泊　3,500円／1台<br />
+車両長10m～12m未満(トレーラー含む)　1台1泊　4,000円／1台<br />
+施設利用料1泊1名500円(温水シャワー利用含む)<br />
+オプション 　　 電源￥1,000又は￥500 ／1台1泊(持込機器による)<br />
+　　　　　　　　ゴミ処理￥500／1回(持ち帰り推奨無料)  <br />
+　　　　　　　　ダンプ(grayのみ)￥500／1回  ダンプ(black&gray)￥1,000／1回<br />
+<br />
+2泊目以降は1台のみ1,000円引き　　同一区画内に車両追加は各サイズ1台のみ1,000円引き<br />
+</p>
+							<ul class="caps">
+								<li>電源利用料については、<a href="#ac">電源の有無</a>の項目をご確認ください。</li>
+								<li>最新の料金は直接施設へ事前確認をお願いします。</li>
+							</ul>
+							
+						</dd>
+					</dl>
+							<!--新-->
+										<dl>
+						<dt>くるま旅クラブ会員特典内容</dt>
+						<dd><p>スタンダード会員特典　　プレミアム会員特典<br />
+ダンプ設備利用料金1回に付500円引き</p>
+						</dd>
+					</dl>
+												<!--新旧-->
+										<dl>
+						<dt>利用可能期間</dt>
+						<dd>
+							<ul class="availableperiod">
+																<li>通年</li>
+															</ul>
+														<div class="parkbikou">
+							施設により不定期のお休み・休業を設定している場合があります。ご利用可能日は事前に各施設にお問い合わせください。
+							</div>
+						</dd>
+					</dl>
+										
+					<!--新旧-->
+					<dl>
+						<dt>チェックイン・チェックアウト</dt>
+						<dd>
+							<ul class="inOut clearfix">
+								<li><span>チェックイン</span><span> 15:00 ～ 18:00</span></li>
+																<li><span>チェックアウト</span><span> 6:00 ～ 10:00</span></li>
+															</ul>
+															<div class="parkbikou">チェックインアウト時間変更の場合は事前連絡ください。</div>
+													</dd>
+					</dl>
+					<!--新旧　※一部新のみ-->
+					<dl>
+						<dt>予約</dt>
+						<dd>
+							<div class="parkbikou2">
+								予約方法、キャンセルなど予約全般に関するお問い合わせは、施設様へ直接お問い合わせをお願い致します。当サイトは情報提供のみで予約については一切関係ございません。
+							</div>
+							<ul class="reserve clearfix">
+								<li><span>予約期限</span>
+									<span>1日前 13:00までに予約
+												<!--新-->
+																		<span class="touzitsu1">当日空き予約可</span>
+																															</span></li>
+								
+			<!--新-->
+								<li><span>電話予約</span>
+									<span>
+																											可　088-652-6512
+																		</span>
+								</li>
+								<!--新-->
+								<li><span>WEB予約</span>
+									<span>
+																		不可
+																											</span>
+									</span>
+								</li>
+								<!--新-->
+																
+								<!--新-->
+																		</ul>
+							<!--新旧-->
+														</dd>
+					</dl>
+
+
+					<!--新旧-->
+					<dl>
+						<dt>駐車可能車両サイズ</dt>
+						<dd>
+							<ul class="cartypedetail">
+																<li>フルコン</li>
+																<li>セミフルコン</li>
+																<li>バスコン</li>
+																<li>キャブコン</li>
+																<li>バンコン</li>
+																<li>トレーラー</li>
+																<li>軽キャン</li>
+																<li>一般車</li>
+																<li>その他</li>
+															</ul>
+															<ul class="caps">
+									<!--<li>「一般車」の表示がなくても、同等サイズの車種の表示があれば利用可能な場合もございます。ご利用可能かどうかは施設へお問い合わせください。</li>-->
+									<li>下記駐車場サイズもご確認ください。</li>
+									<li>利用可能かどうか判断がつかない場合は、施設までお問い合わせください。</li>
+								</ul>
+													</dd>
+					</dl>
+							<!--新-->
+										<dl>
+						<dt>駐車場</dt>
+						<dd>
+							<ul class="parking clearfix">
+																<li><span>駐車場サイズ</span>長さ 8m　幅 7m　高さ 3.8m</li>
+								
+
+																<li><span>利用可能台数</span>
+																		6台<br>
+																		駐車場サイズ長さ 8m　幅 7m　高さ 3.8m　4区画<br />
+駐車場サイズ長さ 10m　幅 7m　高さ 3.8m　1区画<br />
+駐車場サイズ長さ 12m　幅 7m　高さ 3.8m　1区画<br />
+<br />
+幅が広いので同一区画内に車両追加可能です
+								</li>
+																								<li><span>区画より大きい車の<br>複数区画利用</span>
+									可<br>
+								</li>
+																								<li><span>トレーラー留置き利用<br>（複数日連続利用時）</span>
+									可
+								</li>
+																								<li><span>サイドオーニング展開</span>
+									可<br>
+										区画内ならテント、タープ等設営もできます
+								</li>
+																								<li><span>車外での<br>椅子・テーブル展開</span>
+									可<br>
+										区画内では次のキャンプ行為が可能<br />
+宿泊テント設営及びターフ設営OK、屋外調理OK、焚火(焚き火台・焚き火シート使用・その他条件付き)OK　ただし周囲に迷惑をかけないように願います
+								</li>
+															</ul>
+						</dd>
+					</dl>
+												<!--新旧-->
+					<dl>
+						<dt>ペット連れ</dt>
+						<dd>
+							<p>可</p>
+												        <div class="parkbikou">
+								<p>・狂犬病とウイルス性伝染病の予防接種（５種類以上の混合ワクチン）を受けて２週間以上１年未満であること。<br />
+・ワクチン等の接種を済ませていないペットはご利用いただけません。<br />
+・場内やサイト内では放し飼いにせず、必ずリードを着用してください。<br />
+・ペットに関する事故やトラブルが発生した場合、当事者間での解決をお願いしています。当方においては、<br />
+　一切の責任を負いかねます。<br />
+・施設内でのペットの糞尿排泄は禁止です。マナーパンツあるいは処理シート等をお使いください。<br />
+　処理シート等が無ければペットペット同伴は出来ません。<br />
+・処理シート等は燃えるゴミとして密閉して、お出しください。ゴミ処理費￥500に含みます。<br />
+・ 鳴き声等、他のお客様や近隣のご迷惑になることはおやめください。<br />
+・ペットで他のお客様に迷惑となる場合は、サイトのご移動またはご退場いただく場合があります。</p>
+							</div>
+														<ul class="caps">
+								<li>「<a href="/about/manner.html" target="_blank">ペットをお連れの場合のルール</a>」をお守りください。</li>
+							</ul>
+						</dd>
+					</dl>
+					
+					<!--新旧-->
+					<dl>
+						<dt>ご利用に関する注意事項</dt>
+						<dd>
+							■ 注意事項について<br />
+<br />
+≪屋外調理OK≫<br />
+・屋外調理は21時迄ご利用区画内で可能です。カセットコンロ、電気調理器、炭火焚き火等。<br />
+　炭火焚き火は、必ず焚き火台と焚き火シートを使用してください。直火は不可です。 <br />
+  燃え残りの炭薪及び灰はご自身で処理し、お持ち帰りください。できない場合は不可です。<br />
+<br />
+・消灯時間は22時です。車内及びテント内は省きますが周りに迷惑をかけないようお願い致します。<br />
+　翌朝の6時までは静かにお過ごし下さい。<br />
+<br />
+・火気の取扱いは十分ご注意ください。注意報以上の強風時は焚き火やバーベキューはご遠慮くだ  さい。<br />
+　花火は　禁止です。<br />
+<br />
+・駐車中は必ずヘッドライトを消してエンジンは停止してください。<br />
+  迷惑行為は禁止です。<br />
+<br />
+・場内でのお客様同士の事故やトラブル、ケガ、盗難、紛失等に対して、当施設は一切責任を負いかねます。<br />
+<br />
+・シャワーは滞在期間中複数回利用可能ですが、1回15分程度の利用でお願いします。<br />
+<br />
+・トレーラー(長さによりますが)の留置き及び宿泊設置にはムーバー付きを推奨いたします。<br />
+<br />
+・ビン、カン、ペットボトルは中身を洗浄してください。<br />
+　容器プラスチック、燃えるゴミ、金属を分別してください。<br />
+<br />
+・トイレは男女共有となります。男性の小用は必ず着座でご使用ください。<br />
+<br />
+・危険物の持ち込みは、固くお断りします。<br />
+<br />
+・ゴミは基本的にお持ち帰りください。<br />
+<br />
+・お客様過失による、施設及び施設設備の破損については、お客様の負担による賠償となります。<br />
+<br />
+・騒音、泥酔など他のお客様への迷惑行為は固く禁止いたします。<br />
+<br />
+・施設内での盗難、破損、人身事故に関しては、当施設では一切その責務を負いません。<br />
+<br />
+・場内での盗難や事故、トラブル、怪我、その他の事由など施設内で発生した使用者側過失の損害に関しては、　当施設では一切の責任を負いません。<br />
+
+						</dd>
+					</dl>
+
+					
+				</div>
+			</section><!-- /.detailStay -->
+
+			<section class="detailStay">
+				<h3 class="commonIcoTitle"><span class="ico"><img src="../../images/common/ico_bed.png" alt=""></span><span>施設の設備</span></h3>
+				<div class="table">
+					
+					<!--新旧　※旧は備考のみ-->
+					<dl>
+						<dt>トイレ</dt>
+						<dd>
+									<!--新-->
+							<ul class="toilet clearfix">
+																																					<li><span>屋外<br><span class="wc24">24時間利用可</span></span>
+											<span>
+												洋式 																								/ 水洗式 																								/ 2個																								(温水洗浄便座あり)											</span></li>
+																																																																																																																																																																																		</ul>
+									<!--新旧-->
+																<div class="parkbikou">ウォシュレット付</div>
+														</dd>
+						
+					</dl>
+
+
+
+
+							<!--新-->
+										<dl>
+						<dt>ダンプステーション</dt>
+						<dd>
+							<p>ブラック・グレーOK</p>
+														<div class="parkbikou">ダンプ(grayのみ)￥500／1回  　　ダンプ(black&gray)￥1,000／1回<br />
+<br />
+くるま旅クラブ特典 　<br />
+ダンプ(grayのみ)￥500／1回が無料  　　ダンプ(black&gray)￥1,000／1回が￥500引き<br />
+<br />
+プレミアム会員特典<br />
+ダンプ(black&gray)￥1,000／1回が無料</div>
+													</dd>
+					</dl>
+												<!--新旧-->
+										<dl>
+						<dt><a name="ac" id="ac"></a>ゴミ処理対応</dt>
+						<dd>
+							<p>可(有料)</p>
+							        					<p class="parkbikou">ゴミ処理500円／1回</p>
+													</dd>
+					</dl>
+										
+					<!--新旧　※新は選択肢が増-->
+
+					<dl>
+						<dt>電源の有無</dt>
+						<dd>
+							<p>あり（有料）</p>
+							       						 <div class="parkbikou">100V20A<br />
+電源￥1,000又は￥500 ／1台1泊(持込機器による)</div>
+													</dd>
+					</dl>
+
+					
+					<!--新旧-->
+										<dl>
+						<dt>発電機の使用</dt>
+						<dd>
+							<p>不可</p>
+													</dd>
+					</dl>
+												<!--新-->
+										<dl>
+						<dt>水道</dt>
+						<dd><p>あり（無料）</p>
+														<div class="parkbikou">シンク付　　手洗い、洗顔、食器洗い、飲料可<br />
+油脂、固形物は流さないでください。</div>
+													</dd>
+					</dl>
+										
+					<!--新-->
+										<dl>
+						<dt>炊事場</dt>
+						<dd><p>なし</p></dd>
+					</dl>
+										
+					<!--新-->
+										<dl>
+						<dt>ドッグランの利用</dt>
+						<dd><p>なし</p>
+													<div class="parkbikou">ペット同伴の場合は、車で3分の場所に町営無料ドックラン(中型犬・小型犬)が在り愛犬のストレス解消ができます。</div>
+												</dd>
+					</dl>
+					
+					<!--新-->
+										<dl>
+						<dt>Wi-Fiの利用</dt>
+						<dd><p>なし</p>
+												</dd>
+					</dl>
+										
+					<!--新-->
+										<dl>
+						<dt>コインランドリー</dt>
+						<dd><p>なし</p>
+												</dd>
+					</dl>
+									
+					
+					
+							<!--新旧-->
+										<dl>
+						<dt>旅館・ホテルの食事【朝食】</dt>
+						<dd><p>不可</p>
+												</dd>
+					</dl>
+												
+							<!--新-->
+										<dl>
+						<dt>旅館・ホテルの食事【夕食】</dt>
+						<dd><p>不可</p>
+												</dd>
+					</dl>
+								
+					<!--新旧-->
+										<dl>
+						<dt>旅館・ホテルの宿泊予約について</dt>
+						<dd>
+														<p>不可</p>
+																			</dd>
+					</dl>
+							
+
+
+
+					<!--新旧-->
+										<dl>
+						<dt>旅館・ホテル館内の利用可能設備</dt>
+						<dd>
+																		<div class="parkbikou">温水シャワー2室・無料　施設利用料1名1泊500円に含む</div>
+												</dd>
+					</dl>
+										
+					
+				</div>
+			</section><!-- /.detailStay -->
+									<section class="detailStay">
+					<h3 class="commonIcoTitle"><span class="ico"><img src="../../images/common/ico_facility.png" alt=""></span><span>最寄の入浴施設</span></h3>
+					<div class="tabs">
+												    <input id="bath1" type="radio" name="tab_item" checked>
+						    <label class="tab_item" for="bath1"><br><span>（施設内）</span></label>
+																		    <input id="bath2" type="radio" name="tab_item">
+						    <label class="tab_item" for="bath2"><br><span>（車移動）</span></label>
+												
+											    <div class="tab_content" id="bath1_content">
+							<div class="table">
+										<dl>
+											<dt>入浴施設名</dt>
+											<dd>（施設内）【シャワー】
+											</dd>
+										</dl>
+										<dl>
+											<dt>距離・アクセス</dt>
+											<dd>
+												<p>【距離】m</p>
+												<p>【アクセス】</p>
+											</dd>
+										</dl>
+										<dl>
+											<dt>入浴施設の公式サイト</dt>
+											<dd>
+												<a href="" target="_blank"></a>
+											</dd>
+										</dl>
+										<dl>
+											<dt>温泉名</dt>
+											<dd>
+												
+											</dd>
+										</dl>
+										<dl>
+											<dt>温泉の特徴</dt>
+											<dd>
+												
+											</dd>
+										</dl>
+										<dl>
+											<dt>入浴料金</dt>
+											<dd>
+												<p>無料</p>
+					        <p class="text90_gray">&nbsp;</p>
+					        <p class="text90_gray">※最新の料金は直接施設へ事前確認をお願いします。</p>
+											</dd>
+										</dl>
+										<dl>
+											<dt>営業日時</dt>
+											<dd>
+												
+											</dd>
+										</dl>
+										<dl>
+											<dt>補足事項</dt>
+											<dd></dd>
+										</dl>
+									</div>
+					    </div>
+																		    <div class="tab_content" id="bath2_content">
+							<div class="table">
+										<dl>
+											<dt>入浴施設名</dt>
+											<dd>（車移動）【浴槽あり（温泉）】
+											</dd>
+										</dl>
+										<dl>
+											<dt>距離・アクセス</dt>
+											<dd>
+												<p>【距離】m</p>
+												<p>【アクセス】3.4km　　 6分    スーパー銭湯・吉野川温泉  150台　088-694-2242 上板町椎本四宮西388<br />
+6.2km     10分   天然温泉・御所の郷  200台　088-695-4615　土成町吉田字梨木原１番地<br />
+8.1km     12分   あせび温泉・やすらぎの郷  088-672-1126  板野町大坂椋木原30-1</p>
+											</dd>
+										</dl>
+										<dl>
+											<dt>入浴施設の公式サイト</dt>
+											<dd>
+												<a href="" target="_blank"></a>
+											</dd>
+										</dl>
+										<dl>
+											<dt>温泉名</dt>
+											<dd>
+												
+											</dd>
+										</dl>
+										<dl>
+											<dt>温泉の特徴</dt>
+											<dd>
+												
+											</dd>
+										</dl>
+										<dl>
+											<dt>入浴料金</dt>
+											<dd>
+												<p></p>
+					        <p class="text90_gray">&nbsp;</p>
+					        <p class="text90_gray">※最新の料金は直接施設へ事前確認をお願いします。</p>
+											</dd>
+										</dl>
+										<dl>
+											<dt>営業日時</dt>
+											<dd>
+												
+											</dd>
+										</dl>
+										<dl>
+											<dt>補足事項</dt>
+											<dd></dd>
+										</dl>
+									</div>
+							</div>
+																	</div>
+				</section><!-- /.detailStay -->
+					
+		<!--新-->
+					<section class="detailStay">
+				<h3 class="commonIcoTitle"><span class="ico"><img src="../../images/common/ico_check.png" alt=""></span><span>周辺施設について</span></h3>
+				
+			<div class="storelist">
+												<div class="storeBox clearfix">
+					<div class="images">
+					<figure><img src="/images/ico/around_convini.png" width="60"></figure>
+					</div>
+					<div class="texts">
+					<h3 class="storeTitle">セブン-イレブン 上板町神宅店
+										（1.4km）
+										</h3>
+					<div class="txt"></div>
+					</div>
+					</div>
+																<div class="storeBox clearfix">
+					<div class="images">
+					<figure><img src="/images/ico/around_convini.png" width="60"></figure>
+					</div>
+					<div class="texts">
+					<h3 class="storeTitle">ファミリーマート 上板七條店
+										（4.7km）
+										</h3>
+					<div class="txt"></div>
+					</div>
+					</div>
+																<div class="storeBox clearfix">
+					<div class="images">
+					<figure><img src="/images/ico/around_convini.png" width="60"></figure>
+					</div>
+					<div class="texts">
+					<h3 class="storeTitle">ローソン 上板町西分店
+										（2.9km）
+										</h3>
+					<div class="txt"></div>
+					</div>
+					</div>
+																								</div><!-- /.storelist -->
+							
+			<div class="storelist">
+												<div class="storeBox clearfix">
+					<div class="images">
+					<figure><img src="/images/ico/around_super.png" width="60"></figure>
+					</div>
+					<div class="texts">
+					<h3 class="storeTitle">イオンタウン　ザ・ビッグ上板店	088-694-8251
+										（5km）
+										</h3>
+					<div class="txt"></div>
+					</div>
+					</div>
+																<div class="storeBox clearfix">
+					<div class="images">
+					<figure><img src="/images/ico/around_super.png" width="60"></figure>
+					</div>
+					<div class="texts">
+					<h3 class="storeTitle">スーパーセンタートライアル板野店
+										（8km）
+										</h3>
+					<div class="txt"></div>
+					</div>
+					</div>
+																<div class="storeBox clearfix">
+					<div class="images">
+					<figure><img src="/images/ico/around_super.png" width="60"></figure>
+					</div>
+					<div class="texts">
+					<h3 class="storeTitle">ラ・ムー 上板店、 徳島県板野郡上板町椎本椎ノ宮２２２
+										（4.5km）
+										</h3>
+					<div class="txt"></div>
+					</div>
+					</div>
+																					
+
+			</div><!-- /.storelist -->
+							
+			<div class="storelist">
+																																									</div><!-- /.storelist -->
+
+			<div class="storelist">
+																																									</div><!-- /.storelist -->
+
+		</section><!-- /.detailStay -->
+		
+		<!--新-->
+		
+		<!--新項目だが、旧フォーマット時にも表示させたい-->
+							</div><!-- /.tabBody -->
+</section><!-- /.facilityDetail -->
+
+</div><!-- /#parkSearchMain -->
+
+	</div><!-- /#parkDetail -->
+
+</main><!-- /#container -->
+
+<footer id="footer">
+	<div id="pagetop"><div><a href="#wrapper" class="smooth"></a></div></div>
+	<div id="fLinks">
+		<div class="wrap textBdrList">
+			<div class="top"><a href="/">くるま旅トップ</a></div>
+			<div class="flexBox">
+				<div class="box">
+					<div class="ttl"><a href="/about/">くるま旅とは</a></div>
+					<ul>
+						<li><a href="/rvpark/">RVパーク</a></li>
+						<li><a href="/yypark/">湯YOUパーク</a></li>
+						<li><a href="/kurumatabipark/">くるま旅パーク</a></li>
+						<li><a href="/gourmet/">ぐるめパーク</a></li>
+						<li><a href="/train/">とれいんパーク</a></li>
+						<li><a href="/minpark/">民パーク</a></li>
+						<li><a href="/about/3000camp.html">特割3000キャンプ場</a></li>
+						<li><a href="/about/jrvacamp.html">JRVA提携キャンプ場</a></li>
+						<li><a href="/about/manner.html">くるま旅のマナー</a></li>
+						<li><a href="https://kurumatabi.info/contact/park" target="_blank">くるま旅施設パートナー募集中</a></li>
+					</ul>
+					<div class="ttl"><a href="/shop/shop.php">くるま旅マーケット</a></div>
+					<div class="ttl"><a href="/entry/">くるま旅クラブ入会手続き</a></div>
+					<div class="ttl"><a href="/mp/login.php">会員マイページログイン</a></div>
+				</div>
+				<div class="box">
+					<div class="ttl"><a href="/club/">くるま旅クラブ</a></div>
+					<ul>
+						<li><a href="/club/">くるま旅クラブのご案内</a></li>
+	<li><a href="/club/bs_privilege.html">スタンダード会員のご案内</a></li>
+	<li><a href="/club/st_privilege.html">スタンダード会員（JRVA特典付き）のご案内</a></li>
+	<li><a href="/club/pre_privilege.html">プレミアム会員（JRVA特典付き）のご案内</a></li>
+	<li><a href="/club/corporation.html">法人会員のご案内</a></li>
+	<li><a href="/club/admission.html">入会方法・支払方法</a></li>
+	<li><a href="/club/ticket.html">イベント入場・割引チケット引き換え</a></li>
+	<li><a href="cartouroku.html">お車の写真登録のお願い</a></li>
+	<li><a href="/faq/club.html">クラブに関する良くあるご質問</a></li>
+	<li><a href="https://www.kurumatabi.com/mp/index.php" target="_blank">会員専用マイページはこちら</a></li>
+					</ul>
+					<div class="ttl"><a href="/tsuwamono/">つわものツアー企画</a></div>
+					<ul>
+						<li><a href="/tsuwamono/outline.html">つわものツアー開催概要</a></li>
+						<li><a href="/tsuwamono/point.html">旅楽ポイントについて</a></li>
+						<li><a href="/tsuwamono/revision.html">レポート投稿基準</a></li>
+						<li><a href="/tsuwamono/index.html#area03">公式ゆるきゃら「旅ケロ」</a></li>
+						<li><a href="/tsuwamono/ranking/">つわものランキング</a></li>
+					</ul>
+				</div>
+				<div class="box">
+					<div class="spFlex">
+						<div class="inBox">
+							<div class="ttl"><a href="/faq/">よくあるご質問</a></div>
+							<div class="ttl"><a href="/inquiry/">お問い合わせ</a></div>
+						</div>
+						<div class="inBox">
+							<div class="ttl">その他</div>
+							<ul>
+								<li><a href="/ad/">広告のご案内</a></li>
+								<li><a href="/privacy.html">個人情報の取扱いについて</a></li>
+								<li><a href="/tokusho.html">特定商取引法に基づく表記</a></li>
+								<li><a href="/policy.html">サイト利用規約・環境について</a></li>
+								<li><a href="/link/">リンクについて</a></li>
+								<li><a href="/outline.html">会社案内</a></li>
+								<li><a href="/sitemap.html">サイトマップ</a></li>
+							</ul>
+						</div>
+					</div>
+				</div>
+			</div>
+		</div>
+	</div><!-- /#container -->
+	<div id="fIfos">
+		<div class="wrap">
+			<p class="official"><a href="/"><span>くるま旅クラブ公式サイト</span></a></p>
+			<p class="jrva"><a href="https://www.jrva.com/" target="_blank"><span>キャンピングカー総合情報サイト-一般社団法人<br class="sp">日本RV協会（JRVA-ジャルバ）</span></a></p>
+			<p><a href="https://jrva-event.com/" target="_blank">キャンピングカーイベント情報サイト-<br class="sp">JRVAイベントドットコム</a></p>
+			<p>Copyright (C)  JRVA  All Rights Reserved.</p>
+		</div>
+	</div><!-- /.wrap -->
+</footer><!-- /#footer -->
+
+<!-- /////////////////////////////////////////////////////////////////// -->
+</div><!-- /#wrapper -->
+<!-- js -->
+	<script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script><script src="../../js/common/library.js"></script>
+	<script src="../../js/vendors/slick/slick.min.js"></script>
+	<script src="../../js/common/common.js"></script>
+	<script src="../../js/pages/park.js"></script>
+<script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"28c652bfceeb472ebadb7a35d85d39ad","r":1,"spa":2}' crossorigin="anonymous"></script>
+</body>
+</html>
