@@ -171,12 +171,12 @@
   "distance_km": 0.2
  },
  "futarasan-chugushi": {
-  "qid": "Q135977418",
-  "lat": 36.741661,
-  "lng": 139.487929,
-  "official": "http://www.futarasan.jp/houmotsukan/",
+  "qid": "Q135194292",
+  "lat": 36.741432,
+  "lng": 139.486896,
+  "official": null,
   "jawiki": null,
-  "distance_km": 0.6
+  "distance_km": 0.7
  },
  "oiwa-jinja": {
   "qid": "Q30937600",
@@ -315,11 +315,11 @@
   "distance_km": 0.1
  },
  "yahiko-jinja": {
-  "qid": "Q11487793",
-  "lat": 37.70644,
-  "lng": 138.82661,
+  "qid": "Q135040462",
+  "lat": 37.706552,
+  "lng": 138.82635,
   "official": null,
-  "jawiki": "彌彦神社事件",
+  "jawiki": null,
   "distance_km": 0.1
  },
  "keta-taisha": {
@@ -371,12 +371,12 @@
   "distance_km": 0.2
  },
  "suwa-taisha": {
-  "qid": "Q3698846",
-  "lat": 36.075278,
-  "lng": 138.091389,
-  "official": "https://www.onbashira.jp/",
-  "jawiki": "御柱祭",
-  "distance_km": 8.9
+  "qid": "Q135194082",
+  "lat": 35.998372,
+  "lng": 138.11888,
+  "official": null,
+  "jawiki": null,
+  "distance_km": 0.0
  },
  "bunkui-toge": {
   "qid": "Q11396120",
@@ -451,7 +451,12 @@
   "distance_km": 1.2
  },
  "chikubushima": {
-  "qid": null
+  "qid": "Q2975401",
+  "lat": 35.423333,
+  "lng": 136.143611,
+  "official": null,
+  "jawiki": "竹生島",
+  "distance_km": 0.2
  },
  "taga-taisha": {
   "qid": "Q402091",
@@ -686,7 +691,12 @@
   "distance_km": 1.4
  },
  "tsurugisan": {
-  "qid": null
+  "qid": "Q3695995",
+  "lat": 33.853611,
+  "lng": 134.094167,
+  "official": "http://www.turugisan.com/",
+  "jawiki": "剣山",
+  "distance_km": 0.0
  },
  "tosa-jinja": {
   "qid": "Q704890",
