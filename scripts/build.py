@@ -325,6 +325,40 @@ document.getElementById('reset').onclick=()=>{{for(const k in sel)delete sel[k];
     return page(SITE_NAME, body, path="", desc=f"{TAGLINE}。滝・山・巨石・湖・森・社など全国のパワースポットを、気の目線の解説、時間・駐車場（大型車の可否）・近くの道の駅、九星気学の吉方位占いつきで紹介。", nav="top")
 
 
+def _load_points(name: str) -> list[dict]:
+    f = ROOT / "data" / f"{name}.json"
+    return json.loads(f.read_text(encoding="utf-8")) if f.exists() else []
+
+
+MICHI = _load_points("michinoeki")
+ONSEN = _load_points("onsen")
+
+
+def km(a_lat, a_lng, b_lat, b_lng) -> float:
+    import math
+    r = 6371.0
+    p1, p2 = math.radians(a_lat), math.radians(b_lat)
+    dp, dl = p2 - p1, math.radians(b_lng - a_lng)
+    h = math.sin(dp / 2) ** 2 + math.cos(p1) * math.cos(p2) * math.sin(dl / 2) ** 2
+    return 2 * r * math.asin(math.sqrt(h))
+
+
+def nearest(s: dict, pts: list[dict], n: int, limit: float) -> list[tuple[float, dict]]:
+    out = sorted(((km(s["lat"], s["lng"], p["lat"], p["lng"]), p) for p in pts), key=lambda x: x[0])
+    return [(d, p) for d, p in out if d <= limit][:n]
+
+
+def nearby_html(s: dict) -> str:
+    rows = []
+    for label, pts, n, lim in (("道の駅", MICHI, 2, 30), ("温泉", ONSEN, 2, 25)):
+        for d, p in nearest(s, pts, n, lim):
+            q = urllib.parse.quote(p["name"])
+            rows.append(f'<li><span class="pill">{label}</span><a href="https://www.google.com/maps/search/?api=1&query={q}" target="_blank" rel="noopener">{e(p["name"])}</a>　<span class="note">直線で約{d:.0f}km</span></li>')
+    if not rows:
+        return ""
+    return '<p><b>近くの道の駅・温泉</b>　<span class="note">位置はWikidataから。車中泊の可否や営業は各施設で確認を</span></p><ul class="plain">' + "".join(rows) + "</ul>"
+
+
 def build_spot(s: dict) -> str:
     lab, cls = status_label(s)
     story = "".join(f"<p>{e(p)}</p>" for p in s["story"])
@@ -333,7 +367,7 @@ def build_spot(s: dict) -> str:
         imp = f'<section class="blk"><h2>現地で感じたこと（{e(s["visited"])}）</h2>' + "".join(f"<p>{e(p)}</p>" for p in s["impression"]) + "</section>"
     health = f'<p class="note">{e(s["health_note"])}</p>' if s.get("health_note") else ""
     stay = "".join(f"<li><b>{e(x['name'])}</b>　<span class='note'>{e(x['note'])}</span></li>" for x in s["stay"]) or "<li class='note'>確認中</li>"
-    food = "".join(f"<li><b>{e(x['name'])}</b>　<span class='note'>{e(x['note'])}</span></li>" for x in s["food"]) or "<li class='note'>確認中</li>"
+    food = "".join((f"<li><a href='{e(x['url'])}' target='_blank' rel='noopener'><b>{e(x['name'])}</b></a>" if x.get("url") else f"<li><b>{e(x['name'])}</b>") + f"　<span class='note'>{e(x['note'])}</span></li>" for x in s["food"]) or "<li class='note'>確認中</li>"
     src = "".join(f'<li><a href="{e(x["url"])}" rel="noopener" target="_blank">{e(x["title"])}</a></li>' for x in s["sources"])
     kami = "、".join(s["kami"])
     tags = "".join(f'<span class="pill">{e(t)}</span>' for t in s["origin_tags"])
@@ -381,7 +415,7 @@ def build_spot(s: dict) -> str:
 <p class="note"><a href="{gmap_search(s)}" target="_blank" rel="noopener">Googleマップのアプリで開く</a></p></section>
 <section class="blk"><h2>車で行く人へ</h2><div>{large_badge(s)}</div>{f"<p>{e(s['car'])}</p>" if s['car'] else ""}<p><b>駐車場</b>　{e(s['parking'])}</p>
 {f'<p class="note">{e(s["large_note"])}</p>' if s.get("large_note") else ""}
-<p><b>近くで泊まる・停める</b></p><ul class="plain">{stay}</ul></section>
+{f'<p><b>近くで泊まる・停める</b></p><ul class="plain">{stay}</ul>' if s["stay"] or not nearby_html(s) else ""}{nearby_html(s)}</section>
 <section class="blk"><h2>近くで食べる・買う</h2><ul class="plain">{food}</ul>{f'<p style="margin-top:10px"><b>あわせて</b>　{e(s["local"])}</p>' if s['local'] else ""}</section>
 <section class="blk sources"><h2>出典と確認日</h2><ul class="plain">{src}{wiki}</ul>{checked}</section>
 </div>
