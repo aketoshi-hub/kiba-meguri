@@ -1169,23 +1169,31 @@
   "suits": "気持ちを引き締めたい人。",
   "howto": "参拝後、古峯園をゆっくり一周する。",
   "best": "通年。紅葉の時期の庭園。",
-  "goshuin": "確認中",
-  "hours": "確認中",
+  "goshuin": "天狗の絵が入った御朱印で知られる。直書きか、書き置きの絵柄から選べる",
+  "hours": "境内は自由（社務所の時間は公式で確認）",
   "fee": "確認中",
-  "tel": "",
-  "tel_label": "",
+  "tel": "0289-74-2111",
+  "tel_label": "古峯神社",
   "official": "",
-  "parking": "確認中",
+  "parking": "無料、普通車約300台・大型20台",
   "car": "",
   "stay": [],
   "food": [],
   "local": "",
-  "sources": [],
-  "checked": "",
+  "sources": [
+   {
+    "title": "とちぎ旅ネット",
+    "url": "https://www.tochigiji.or.jp/spot/s4837"
+   }
+  ],
+  "checked": "2026-12-01",
   "visited": null,
   "impression": null,
   "photos": [],
-  "health_note": null
+  "health_note": null,
+  "large": "可",
+  "large_note": "とちぎ旅ネットに大型車20台分の駐車場が載っている。",
+  "parking_short": "無料 普通300台・大型20台"
  },
  {
   "id": "haruna",
@@ -1597,23 +1605,31 @@
   "suits": "旅や転機の道しるべがほしい人。",
   "howto": "社殿の参拝のあと、川沿いの一の鳥居と忍潮井へ。",
   "best": "通年。",
-  "goshuin": "確認中",
-  "hours": "確認中",
-  "fee": "確認中",
-  "tel": "",
-  "tel_label": "",
+  "goshuin": "社務所で9時〜16時",
+  "hours": "社務所 8時30分〜16時（御朱印は9時〜16時）",
+  "fee": "無料",
+  "tel": "0299-92-2300",
+  "tel_label": "息栖神社 社務所",
   "official": "",
-  "parking": "確認中",
+  "parking": "普通車約50台、マイクロバス2台、大型バス2台",
   "car": "",
   "stay": [],
   "food": [],
   "local": "",
-  "sources": [],
-  "checked": "",
+  "sources": [
+   {
+    "title": "観光いばらき（英語版）",
+    "url": "https://visit.ibarakiguide.jp/en/sightseeing/46448/"
+   }
+  ],
+  "checked": "2026-12-01",
   "visited": null,
   "impression": null,
   "photos": [],
-  "health_note": null
+  "health_note": null,
+  "large": "可",
+  "large_note": "茨城県の観光公式サイトに大型バス2台分が載っている。",
+  "parking_short": "普通50台・大型2台"
  },
  {
   "id": "katori-jingu",
@@ -2320,7 +2336,7 @@
   "tel": "026-254-2001",
   "tel_label": "戸隠神社（中社）",
   "official": "",
-  "parking": "確認中",
+  "parking": "奥社入口の有料駐車場 約100台（大型可）、中社・西参道入口に無料駐車場 約100台、戸隠森林植物園に無料 約50台など",
   "car": "奥社・九頭龍社は冬期閉山。冬は中社・火之御子社のみ参拝できる。",
   "stay": [],
   "food": [
@@ -2342,13 +2358,20 @@
    {
     "title": "まっぷる 戸隠神社五社めぐり",
     "url": "https://www.mapple.net/article/59173/"
+   },
+   {
+    "title": "おでかけ7（戸隠神社の駐車場）",
+    "url": "https://odekake7.net/togakushi-7437/"
    }
   ],
   "checked": "2026-12-01",
   "visited": null,
   "impression": null,
   "photos": [],
-  "health_note": null
+  "health_note": null,
+  "large": "可",
+  "large_note": "奥社の有料駐車場は大型バスも停められる（1回2200円、2024年3月時点の案内）。",
+  "parking_short": "奥社 約100台（大型可）"
  },
  {
   "id": "oyama-jinja-tateyama",
@@ -2985,7 +3008,7 @@
   "tel": "052-671-4151",
   "tel_label": "熱田神宮",
   "official": "",
-  "parking": "約400台",
+  "parking": "普通車約400台、バス6台",
   "car": "",
   "stay": [],
   "food": [],
@@ -2994,13 +3017,20 @@
    {
     "title": "るるぶ&more.",
     "url": "https://rurubu.jp/andmore/spot/80023775"
+   },
+   {
+    "title": "Aichi Now（愛知県観光公式）",
+    "url": "https://aichinow.pref.aichi.jp/spots/detail/10/"
    }
   ],
   "checked": "2026-12-01",
   "visited": null,
   "impression": null,
   "photos": [],
-  "health_note": null
+  "health_note": null,
+  "large": "可",
+  "large_note": "愛知県の観光公式サイトにバス6台分の駐車枠が載っている。",
+  "parking_short": "普通400台・バス6台"
  },
  {
   "id": "mishima-taisha",
@@ -3947,7 +3977,7 @@
   "tel": "0596-24-1111",
   "tel_label": "神宮司庁",
   "official": "",
-  "parking": "伊勢市営の有料駐車場 約251台（内宮周辺）",
+  "parking": "内宮周辺に伊勢市営の有料駐車場が10か所以上（最初の1時間無料、以後時間制）",
   "car": "",
   "stay": [],
   "food": [],
@@ -3956,13 +3986,20 @@
    {
     "title": "るるぶ&more.",
     "url": "https://rurubu.jp/andmore/spot/80024641"
+   },
+   {
+    "title": "観光三重（伊勢神宮の駐車場）",
+    "url": "https://www.kankomie.or.jp/report/1495"
    }
   ],
   "checked": "2026-12-01",
   "visited": null,
   "impression": null,
   "photos": [],
-  "health_note": null
+  "health_note": null,
+  "large": "可",
+  "large_note": "伊勢市営の内宮A3駐車場が大型バス・マイクロバス専用（1回3000円）。",
+  "parking_short": "市営 多数。大型は内宮A3"
  },
  {
   "id": "tenkawa-benzaiten",
@@ -4597,7 +4634,7 @@
   "tel": "0853-53-3100",
   "tel_label": "出雲大社 社務所",
   "official": "",
-  "parking": "無料、約380台",
+  "parking": "無料の駐車場が周辺に複数（大駐車場 約385台、第2駐車場 約360台は混雑時のみ、古代出雲歴史博物館 約250台など）",
   "car": "",
   "stay": [],
   "food": [],
@@ -5498,7 +5535,7 @@
   "tel": "0978-37-0001",
   "tel_label": "宇佐神宮",
   "official": "",
-  "parking": "約500台、400円",
+  "parking": "有料の外苑駐車場（普通車約150台）、参拝者専用駐車場（無料、17時閉鎖）、宇佐八幡駐車場（大型車20台）など",
   "car": "",
   "stay": [],
   "food": [],
@@ -5507,13 +5544,20 @@
    {
     "title": "るるぶ&more.",
     "url": "https://rurubu.jp/andmore/spot/80040929"
+   },
+   {
+    "title": "宇佐神宮の駐車場ガイド",
+    "url": "https://banzokubiology.com/usa-jingu-parking-guide/"
    }
   ],
   "checked": "2026-12-01",
   "visited": null,
   "impression": null,
   "photos": [],
-  "health_note": null
+  "health_note": null,
+  "large": "可",
+  "large_note": "宇佐八幡駐車場に大型車20台分があり、大型・中型車は2000円（マイクロバス1300円）。",
+  "parking_short": "周辺に複数。宇佐八幡駐車場は大型20台"
  },
  {
   "id": "hikosan-jingu",
@@ -5978,7 +6022,7 @@
   "tel": "0995-57-0001",
   "tel_label": "霧島神宮",
   "official": "",
-  "parking": "約600台",
+  "parking": "無料、約500台（大型バスなど10台分を含む）",
   "car": "",
   "stay": [],
   "food": [],
@@ -5987,13 +6031,20 @@
    {
     "title": "るるぶ&more.",
     "url": "https://rurubu.jp/andmore/spot/80041933"
+   },
+   {
+    "title": "鹿児島県 すいすいナビ",
+    "url": "https://www.pref.kagoshima.jp/suisuinavi/5809.html"
    }
   ],
   "checked": "2026-12-01",
   "visited": null,
   "impression": null,
   "photos": [],
-  "health_note": null
+  "health_note": null,
+  "large": "可",
+  "large_note": "神宮の無料駐車場に大型バスなどの区画が10台分ある。",
+  "parking_short": "無料 約500台（大型10台）"
  },
  {
   "id": "udo-jingu",
