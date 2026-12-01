@@ -817,5 +817,331 @@
   "official": "https://okinawa-nanjo.jp/sefa/",
   "jawiki": "斎場御嶽",
   "distance_km": 0.0
+ },
+ "oshinkoshin": {
+  "qid": "Q11291936",
+  "lat": 44.038194,
+  "lng": 144.935361,
+  "official": null,
+  "jawiki": "オシンコシンの滝",
+  "distance_km": 2.5
+ },
+ "kaminokoike": {
+  "qid": "Q11588633",
+  "lat": 43.645278,
+  "lng": 144.550278,
+  "official": null,
+  "jawiki": "神の子池",
+  "distance_km": 1.4
+ },
+ "juniko-aoike": {
+  "qid": "Q11404807",
+  "lat": 40.553578,
+  "lng": 139.981069,
+  "official": null,
+  "jawiki": "十二湖",
+  "distance_km": 1.1
+ },
+ "oirase": {
+  "qid": "Q10942580",
+  "lat": 40.525278,
+  "lng": 140.9745,
+  "official": null,
+  "jawiki": "奥入瀬渓流",
+  "distance_km": 2.5
+ },
+ "ryusendo": {
+  "qid": "Q7385643",
+  "lat": 39.860533,
+  "lng": 141.797281,
+  "official": "http://www.iwate-ryusendo.jp/",
+  "jawiki": "龍泉洞",
+  "distance_km": 0.7
+ },
+ "tazawako": {
+  "qid": "Q174309",
+  "lat": 39.725,
+  "lng": 140.661389,
+  "official": null,
+  "jawiki": "田沢湖",
+  "distance_km": 0.1
+ },
+ "mototaki": {
+  "qid": null
+ },
+ "zao-okama": {
+  "qid": "Q167951",
+  "lat": 38.141,
+  "lng": 140.443,
+  "official": null,
+  "jawiki": "蔵王連峰",
+  "distance_km": 0.8
+ },
+ "fukuroda": {
+  "qid": "Q37321",
+  "lat": 36.764194,
+  "lng": 140.407361,
+  "official": null,
+  "jawiki": "袋田の滝",
+  "distance_km": 0.2
+ },
+ "fukiware": {
+  "qid": "Q11416484",
+  "lat": 36.702167,
+  "lng": 139.207417,
+  "official": null,
+  "jawiki": "吹割の滝",
+  "distance_km": 5.5
+ },
+ "kegon": {
+  "qid": "Q37580",
+  "lat": 36.737889,
+  "lng": 139.502,
+  "official": "https://www.kegon.jp/",
+  "jawiki": "華厳滝",
+  "distance_km": 0.0
+ },
+ "nippara": {
+  "qid": "Q11505009",
+  "lat": 35.852583,
+  "lng": 139.040861,
+  "official": "http://www.nippara.com/nippara/syounyuudou/syounyuudou.html",
+  "jawiki": "日原鍾乳洞",
+  "distance_km": 1.5
+ },
+ "nokogiriyama": {
+  "qid": "Q5120896",
+  "lat": 35.160278,
+  "lng": 139.840833,
+  "official": "https://nokogiriyama.jp/",
+  "jawiki": "鋸山 (千葉県)",
+  "distance_km": 0.5
+ },
+ "ryugakubo": {
+  "qid": "Q11598281",
+  "lat": 36.980556,
+  "lng": 138.628611,
+  "official": null,
+  "jawiki": "竜ヶ窪",
+  "distance_km": 0.6
+ },
+ "shomyo": {
+  "qid": "Q731954",
+  "lat": 36.575278,
+  "lng": 137.523333,
+  "official": null,
+  "jawiki": "称名滝",
+  "distance_km": 6.0
+ },
+ "kamikochi-myojin": {
+  "qid": "Q1048234",
+  "lat": 36.246969,
+  "lng": 137.633333,
+  "official": "https://www.kamikochi.or.jp/",
+  "jawiki": "上高地",
+  "distance_km": 3.0
+ },
+ "kuraiyama": {
+  "qid": "Q6921728",
+  "lat": 36.038333,
+  "lng": 137.196667,
+  "official": null,
+  "jawiki": "位山",
+  "distance_km": 2.8
+ },
+ "mishakaike": {
+  "qid": "Q11488930",
+  "lat": 36.033056,
+  "lng": 138.291389,
+  "official": null,
+  "jawiki": "御射鹿池",
+  "distance_km": 4.9
+ },
+ "nezame": {
+  "qid": "Q11457580",
+  "lat": 35.772647,
+  "lng": 137.69945,
+  "official": null,
+  "jawiki": "寝覚の床",
+  "distance_km": 1.6
+ },
+ "akasawa": {
+  "qid": "Q11635773",
+  "lat": 35.726722,
+  "lng": 137.624056,
+  "official": "https://kiso-hinoki.jp/colibri-wp/tourist/akasawa/",
+  "jawiki": "赤沢自然休養林",
+  "distance_km": 0.7
+ },
+ "shiraito": {
+  "qid": "Q38411",
+  "lat": 35.3125,
+  "lng": 138.588889,
+  "official": null,
+  "jawiki": "白糸の滝 (静岡県)",
+  "distance_km": 0.1
+ },
+ "joren": {
+  "qid": "Q38148",
+  "lat": 34.871806,
+  "lng": 138.922144,
+  "official": null,
+  "jawiki": "浄蓮の滝",
+  "distance_km": 1.2
+ },
+ "amanohashidate": {
+  "qid": "Q259727",
+  "lat": 35.569561,
+  "lng": 135.192008,
+  "official": "http://www.joho-kyoto.or.jp/~center/english/shop/amanohashidate",
+  "jawiki": "天橋立",
+  "distance_km": 0.1
+ },
+ "akame": {
+  "qid": "Q11635843",
+  "lat": 34.559167,
+  "lng": 136.091667,
+  "official": "https://www.akame48taki.com/",
+  "jawiki": "赤目四十八滝",
+  "distance_km": 0.2
+ },
+ "odaigahara": {
+  "qid": "Q11445385",
+  "lat": 34.181139,
+  "lng": 136.097083,
+  "official": null,
+  "jawiki": "奈良県道40号大台ケ原公園川上線",
+  "distance_km": 0.5
+ },
+ "dorokyo": {
+  "qid": "Q11566280",
+  "lat": 33.907194,
+  "lng": 135.886278,
+  "official": null,
+  "jawiki": "瀞峡",
+  "distance_km": 3.6
+ },
+ "hashiguiiwa": {
+  "qid": "Q11121906",
+  "lat": 33.484444,
+  "lng": 135.796583,
+  "official": null,
+  "jawiki": "橋杭岩",
+  "distance_km": 0.8
+ },
+ "inasa": {
+  "qid": "Q11596453",
+  "lat": 35.400806,
+  "lng": 132.672139,
+  "official": null,
+  "jawiki": "稲佐の浜",
+  "distance_km": 0.8
+ },
+ "sandankyo": {
+  "qid": "Q7415983",
+  "lat": 34.599278,
+  "lng": 132.209389,
+  "official": null,
+  "jawiki": "三段峡駅",
+  "distance_km": 2.8
+ },
+ "akiyoshi": {
+  "qid": "Q11595801",
+  "lat": 34.228111,
+  "lng": 131.303472,
+  "official": null,
+  "jawiki": "秋芳洞",
+  "distance_km": 0.1
+ },
+ "iya": {
+  "qid": "Q3408660",
+  "lat": 33.875278,
+  "lng": 133.835278,
+  "official": null,
+  "jawiki": "祖谷渓",
+  "distance_km": 0.1
+ },
+ "niko-buchi": {
+  "qid": "Q5995307",
+  "lat": 33.5625,
+  "lng": 133.2125,
+  "official": null,
+  "jawiki": "筏津ダム",
+  "distance_km": 13.3
+ },
+ "ashizuri": {
+  "qid": "Q11636893",
+  "lat": 32.724028,
+  "lng": 133.020333,
+  "official": null,
+  "jawiki": "足摺岬灯台",
+  "distance_km": 0.0
+ },
+ "nabegataki": {
+  "qid": "Q11650601",
+  "lat": 33.1375,
+  "lng": 131.035556,
+  "official": null,
+  "jawiki": "鍋ヶ滝",
+  "distance_km": 0.9
+ },
+ "oshitoishi": {
+  "qid": null
+ },
+ "harajiri": {
+  "qid": "Q3127241",
+  "lat": 32.963889,
+  "lng": 131.451111,
+  "official": null,
+  "jawiki": "原尻の滝",
+  "distance_km": 2.4
+ },
+ "takachiho-kyo": {
+  "qid": "Q2027215",
+  "lat": 32.700833,
+  "lng": 131.300556,
+  "official": null,
+  "jawiki": "高千穂峡",
+  "distance_km": 0.1
+ },
+ "aoshima": {
+  "qid": "Q4778779",
+  "lat": 31.805044,
+  "lng": 131.475664,
+  "official": "https://aoshima-jinja.jp/precinct/",
+  "jawiki": "青島 (宮崎県)",
+  "distance_km": 0.2
+ },
+ "ogawa-taki": {
+  "qid": "Q65292179",
+  "lat": 31.200306,
+  "lng": 130.825278,
+  "official": null,
+  "jawiki": "雄川の滝",
+  "distance_km": 6.6
+ },
+ "jomonsugi": {
+  "qid": "Q589967",
+  "lat": 30.360833,
+  "lng": 130.531944,
+  "official": null,
+  "jawiki": "縄文杉",
+  "distance_km": 0.2
+ },
+ "daisekirinzan": {
+  "qid": "Q55434454",
+  "lat": 26.861944,
+  "lng": 128.255139,
+  "official": "http://www.sekirinzan.com/",
+  "jawiki": "ASMUI Spiritual Hikes",
+  "distance_km": 0.8
+ },
+ "kudakajima": {
+  "qid": "Q4518835",
+  "lat": 26.157778,
+  "lng": 127.886667,
+  "official": "https://kudaka-island.com/",
+  "jawiki": "久高島",
+  "distance_km": 1.4
  }
 }
