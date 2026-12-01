@@ -1,0 +1,49 @@
+name: 現地写真と位置を集める（Wikidata・Commons）
+
+on:
+  push:
+    paths:
+      - data/spots.json
+      - scripts/fetch_photos.py
+  workflow_dispatch:
+    inputs:
+      ids:
+        description: "やり直すスポットID（カンマ区切り。空ならまだ写真のないスポットだけ）"
+        required: false
+        default: ""
+
+permissions:
+  contents: write
+
+concurrency:
+  group: fetch-photos
+  cancel-in-progress: false
+
+jobs:
+  fetch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install pillow
+      - name: 写真と位置を集める
+        continue-on-error: true
+        env:
+          IDS: ${{ inputs.ids }}
+        run: python scripts/fetch_photos.py --ids "$IDS"
+      - name: 結果を保存
+        if: always()
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/geo.json data/photos.json images || true
+          if git diff --cached --quiet; then
+            echo "変更なし"
+          else
+            git commit -m "現地写真と位置を更新"
+            git pull --rebase
+            git push
+          fi

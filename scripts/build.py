@@ -107,6 +107,12 @@ section.blk p{margin:0 0 12px}
 .note{font-size:13px;color:var(--ink2)}
 ul.plain{padding-left:18px;margin:0}
 .sources{font-size:13px;color:var(--ink2)}
+.gallery{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px}
+.gallery figure{margin:0}
+.gallery img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:10px;display:block}
+.gallery figcaption{font-size:10px;color:var(--ink2);line-height:1.4;margin-top:3px;word-break:break-all}
+.gmap{width:100%;aspect-ratio:4/3;border:0;border-radius:12px}
+.credit{font-size:10px;opacity:.8;margin-top:10px}
 .mienai{display:block;margin-top:30px;padding:16px;border-radius:14px;background:var(--indigo);color:#fff;text-decoration:none}
 .mienai small{opacity:.8}
 footer{border-top:1px solid var(--line);padding:24px 16px;text-align:center;font-size:12px;color:var(--ink2)}
@@ -154,7 +160,7 @@ def ph_style(s: dict) -> str:
     a, b = REGION_COLOR.get(s["region"], ("#333", "#999"))
     if s.get("photos"):
         p = s["photos"][0]
-        return f"background:linear-gradient(180deg,rgba(0,0,0,.05),rgba(0,0,0,.55)),url('{p['src']}') center/cover"
+        return f"background:linear-gradient(180deg,rgba(0,0,0,.08) 30%,rgba(0,0,0,.6)),url('/{p['src']}') center/cover"
     return f"background:radial-gradient(120% 90% at 85% 10%,{b} 0%,transparent 55%),linear-gradient(160deg,{a},#1d1a16)"
 
 
@@ -222,6 +228,12 @@ def build_spot(s: dict) -> str:
     tags = "".join(f'<span class="pill">{e(t)}</span>' for t in s["origin_tags"])
     kis = "".join(f'<span class="pill" style="background:#f3e6c8">{e(t)}</span>' for t in s["ki_tags"])
     kigan = "".join(f'<span class="pill">{e(t)}</span>' for t in s["kigan"])
+    ph = s.get("photos") or []
+    gallery = ""
+    if ph:
+        figs = "".join(f'<figure><a href="{e(x["page"] or "")}" target="_blank" rel="noopener"><img src="/{e(x["src"])}" alt="{e(s["name"])}" loading="lazy"></a><figcaption>{e(x["author"])}／{e(x["license"])}</figcaption></figure>' for x in ph)
+        gallery = f'<section class="blk"><h2>現地の写真</h2><div class="gallery">{figs}</div><p class="note">写真はWikimedia Commonsの自由利用できるものから。各写真を押すと撮影者とライセンスの原本が開く。</p></section>'
+    wiki = f'<li><a href="https://ja.wikipedia.org/wiki/{urllib.parse.quote(s["jawiki"])}" target="_blank" rel="noopener">Wikipedia {e(s["jawiki"])}</a></li>' if s.get("jawiki") else ""
     official = f'<a class="btn" href="{e(s["official"])}" target="_blank" rel="noopener">公式サイト</a>' if s.get("official") else ""
     body = f"""<div class="spot-hero" style="{ph_style(s)}"><div class="in">
 <span class="status {cls}">{lab}</span>
@@ -238,11 +250,14 @@ def build_spot(s: dict) -> str:
 <section class="blk ki-box"><h2>気功家の目で見るところ</h2><p>{e(s['why'])}</p>
 <p><b>向いている人</b>　{e(s['suits'])}</p><p><b>過ごし方</b>　{e(s['howto'])}</p>{health}</section>
 {imp}
+{gallery}
 <section class="blk"><h2>由来と神々</h2>{story}<p class="note">祀られている神：{e(kami)}</p></section>
+<section class="blk"><h2>地図（Googleマップ）</h2><iframe class="gmap" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://maps.google.com/maps?q={s['lat']},{s['lng']}&z=15&output=embed" title="{e(s['name'])}の地図"></iframe>
+<p class="note"><a href="{gmap_search(s)}" target="_blank" rel="noopener">Googleマップのアプリで開く</a></p></section>
 <section class="blk"><h2>車で行く人へ</h2><p>{e(s['car'])}</p><p><b>駐車場</b>　{e(s['parking'])}</p>
 <p><b>近くで泊まる・停める</b></p><ul class="plain">{stay}</ul></section>
 <section class="blk"><h2>近くで食べる・買う</h2><ul class="plain">{food}</ul><p style="margin-top:10px"><b>あわせて</b>　{e(s['local'])}</p></section>
-<section class="blk sources"><h2>出典と確認日</h2><ul class="plain">{src}</ul><p>情報を確かめた日：{e(s['checked'])}。参拝時間や御朱印の受付は変わることがあるので、出かける前に電話か公式で確かめてほしい。</p></section>
+<section class="blk sources"><h2>出典と確認日</h2><ul class="plain">{src}{wiki}</ul><p>情報を確かめた日：{e(s['checked'])}。参拝時間や御朱印の受付は変わることがあるので、出かける前に電話か公式で確かめてほしい。</p></section>
 </div>
 <aside class="side"><dl>
 <dt>御朱印</dt><dd>{e(s['goshuin'])}</dd>
@@ -260,19 +275,22 @@ def build_spot(s: dict) -> str:
 
 
 def build_map(spots: list[dict]) -> str:
-    pts = [{"id": s["id"], "name": s["name"], "pref": s["pref"], "lat": s["lat"], "lng": s["lng"], "lead": s["lead"]} for s in spots]
+    pts = [{"id": s["id"], "name": s["name"], "pref": s["pref"], "lat": s["lat"], "lng": s["lng"],
+            "img": (s.get("photos") or [{}])[0].get("src"), "g": gmap_search(s), "nav": gmap_dir(s)} for s in spots]
     head = ('<link rel="stylesheet" href="../static/leaflet/leaflet.css">'
             '<script src="../static/leaflet/leaflet.js"></script>')
     body = f"""<div class="hero" style="padding-bottom:16px"><h1>地図でさがす</h1><p>ピンを押すと、その場所のページへ進める。「現在地から近い順」で、今いる場所の近くも探せる。</p></div>
 <div id="map"></div>
 <p><button class="btn" id="near" style="width:100%;margin-top:12px;cursor:pointer">現在地から近い順に並べる</button></p>
 <ol id="list" class="plain"></ol>
+<div class="side" style="margin:14px 0"><b>Googleマップに全部入れる</b><br>
+<a href="/kiba-meguri.kml" download>気場めぐりの全スポット（KMLファイル）</a>をダウンロードして、<a href="https://www.google.com/maps/d/" target="_blank" rel="noopener">Googleマイマップ</a>で「新しい地図を作成」→「インポート」で読み込むと、Googleマップのアプリの「保存済み」→「マップ」からいつでも見られる。</div>
 <p class="note">地図：<a href="https://maps.gsi.go.jp/development/ichiran.html" target="_blank" rel="noopener">地理院タイル</a>（国土地理院）</p>
 <script>
 const P={json.dumps(pts, ensure_ascii=False)};
 const m=L.map('map').setView([36.2,137.8],5);
 L.tileLayer('https://cyberjapandata.gsi.go.jp/xyz/pale/{{z}}/{{x}}/{{y}}.png',{{maxZoom:18,attribution:'<a href="https://maps.gsi.go.jp/development/ichiran.html">地理院タイル</a>'}}).addTo(m);
-P.forEach(p=>L.marker([p.lat,p.lng]).addTo(m).bindPopup('<b>'+p.name+'</b><br>'+p.pref+'<br><a href="../spots/'+p.id+'/">くわしく見る</a>'));
+P.forEach(p=>L.marker([p.lat,p.lng]).addTo(m).bindPopup((p.img?'<img src="/'+p.img+'" style="width:200px;height:120px;object-fit:cover;border-radius:6px"><br>':'')+'<b>'+p.name+'</b><br>'+p.pref+'<br><a href="../spots/'+p.id+'/">くわしく見る</a>　<a href="'+p.g+'" target="_blank">Googleマップ</a>　<a href="'+p.nav+'" target="_blank">ナビ</a>'));
 function km(a,b,c,d){{const R=6371,r=Math.PI/180,x=Math.sin((c-a)*r/2)**2+Math.cos(a*r)*Math.cos(c*r)*Math.sin((d-b)*r/2)**2;return 2*R*Math.asin(Math.sqrt(x))}}
 document.getElementById('near').onclick=()=>{{
  if(!navigator.geolocation){{alert('この端末では現在地が使えない');return}}
@@ -325,6 +343,16 @@ def build_about() -> str:
 
 def main() -> None:
     spots = json.loads((ROOT / "data" / "spots.json").read_text(encoding="utf-8"))
+    geo = json.loads((ROOT / "data" / "geo.json").read_text(encoding="utf-8")) if (ROOT / "data" / "geo.json").exists() else {}
+    photos = json.loads((ROOT / "data" / "photos.json").read_text(encoding="utf-8")) if (ROOT / "data" / "photos.json").exists() else {}
+    for s in spots:
+        g = geo.get(s["id"]) or {}
+        if g.get("lat"):
+            s["lat"], s["lng"] = g["lat"], g["lng"]
+        if g.get("official") and not s.get("official"):
+            s["official"] = g["official"]
+        s["jawiki"] = g.get("jawiki")
+        s["photos"] = s.get("photos") or photos.get(s["id"]) or []
     if OUT.exists():
         shutil.rmtree(OUT)
     OUT.mkdir()
@@ -345,6 +373,10 @@ def main() -> None:
     w("sitemap.xml", '<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'
       + "".join(f"<url><loc>{SITE_URL}/{u}</loc></url>" for u in urls) + "</urlset>")
     # 試作中は検索に載せない（公開時に Allow へ切り替える）
+    pm = "".join(f"<Placemark><name>{e(s['name'])}</name><description>{e(s['pref'])}　{e(s['lead'])} {SITE_URL}/spots/{s['id']}/</description><Point><coordinates>{s['lng']},{s['lat']},0</coordinates></Point></Placemark>" for s in spots)
+    w("kiba-meguri.kml", f'<?xml version="1.0" encoding="UTF-8"?><kml xmlns="http://www.opengis.net/kml/2.2"><Document><name>{SITE_NAME}</name>{pm}</Document></kml>')
+    if (ROOT / "images").exists():
+        shutil.copytree(ROOT / "images", OUT / "images")
     w("robots.txt", "User-agent: *\nDisallow: /\n")
     print(f"built {len(spots)} spots -> {OUT}")
 
