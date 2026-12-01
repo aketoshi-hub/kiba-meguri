@@ -62,6 +62,7 @@ nav.main a:hover,nav.main a.on{background:var(--paper2)}
 main{max-width:1080px;margin:0 auto;padding:0 16px 64px}
 .hero{padding:56px 0 32px;text-align:left}
 .hero h1{font-family:"Noto Serif JP",serif;font-size:clamp(28px,6vw,46px);line-height:1.35;margin:0 0 16px;letter-spacing:.04em}
+.hero[style] p{color:#f3ede2}
 .hero p{color:var(--ink2);max-width:640px;margin:0}
 .chips{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0}
 .chip{border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:5px 12px;
@@ -195,9 +196,11 @@ def build_index(spots: list[dict]) -> str:
         return f'<div class="lab">{label}</div><div class="chips">{c}</div>'
 
     cards = "".join(card(s, "") for s in spots)
-    body = f"""<div class="hero"><h1>立って、確かめに行く場所。</h1>
-<p>仙道気功家・宗像朱利の目で選んだ、全国の気場（イヤシロチ）。龍と水、山と岩。由来がはっきりしていて、静かに立てる場所だけを集めた。御朱印、参拝時間、電話、Googleマップ、車で行く人のための情報まで、出かけるのに必要なことを一枚に。</p></div>
-<div class="filters">{row("地方", "region", regions)}{row("由来", "origin", origins)}{row("祈願（伝わるご利益）", "kigan", kigans)}{row("気の質（朱利の見立て）", "ki", kis)}</div>
+    hero_ph = next((s["photos"][0]["src"] for sid in ("togakushi", "nachi", "kumano-hongu") for s in spots if s["id"] == sid and s.get("photos")), None)
+    hero_bg = f"background:linear-gradient(180deg,rgba(20,16,10,.35),rgba(20,16,10,.78)),url('/{hero_ph}') center/cover;color:#fff;margin:0 -16px;padding:90px 16px 40px" if hero_ph else ""
+    body = f"""<div class="hero" style="{hero_bg}"><h1>立って、確かめに行く場所。</h1>
+<p>仙道気功家・宗像朱利の目で選んだ、全国の気場（イヤシロチ）。龍と水、山と岩。由来がはっきりしていて、静かに立てる場所だけを集めた。御朱印、参拝時間、電話、Googleマップ、車で行く人のための情報まで、出かけるのに必要なことを一枚に。いま全国{len(spots)}か所。</p></div>
+<details class="filters"><summary style="cursor:pointer;font-weight:700">地方・由来・祈願・気の質で絞り込む</summary>{row("地方", "region", regions)}{row("由来", "origin", origins)}{row("祈願（伝わるご利益）", "kigan", kigans)}{row("気の質（朱利の見立て）", "ki", kis)}</details>
 <div class="grid" id="grid">{cards}</div>
 <p class="note" id="none" style="display:none">この組み合わせに合う場所はまだない。条件を一つ外してみてほしい。</p>
 <script>
