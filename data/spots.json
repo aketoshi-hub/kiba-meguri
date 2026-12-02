@@ -651,18 +651,23 @@
  {
   "kami": [],
   "goshuin": "確認中",
-  "hours": "確認中",
-  "fee": "確認中",
-  "tel": "",
+  "hours": "見学自由",
+  "fee": "無料",
+  "tel": "0176-75-2425",
   "tel_label": "",
   "official": "",
-  "parking": "確認中",
+  "parking": "40台",
   "car": "",
   "stay": [],
   "food": [],
   "local": "",
-  "sources": [],
-  "checked": "",
+  "sources": [
+   {
+    "title": "るるぶ&more.",
+    "url": "https://rurubu.jp/andmore/spot/80002236"
+   }
+  ],
+  "checked": "2026-12-01",
   "visited": null,
   "impression": null,
   "photos": [],
@@ -700,7 +705,8 @@
   "ki_reason": [
    "湖は気を溜める場所、川は気を運ぶ場所。奥入瀬は十和田湖という大きな器から、溜まった水があふれ出す最初の区間にあたる。溜まっていたものが動き出すときの気が、渓流全体に満ちている。",
    "苔が岩と倒木を覆い尽くしているのは、湿り気が途切れず、日差しが強すぎない証拠。こういう場所では人の気も乾かず、角が取れていく。"
-  ]
+  ],
+  "parking_short": "40台"
  },
  {
   "id": "towada-jinja",
@@ -784,18 +790,23 @@
  {
   "kami": [],
   "goshuin": "確認中",
-  "hours": "確認中",
-  "fee": "確認中",
-  "tel": "",
+  "hours": "8:30〜17時（5〜9月は〜18時）、無休（増水で休む場合あり）",
+  "fee": "入洞 大人1,100円（龍泉新洞科学館と共通）",
+  "tel": "0194-22-2566",
   "tel_label": "",
   "official": "",
-  "parking": "確認中",
+  "parking": "442台（無料）",
   "car": "",
   "stay": [],
   "food": [],
   "local": "",
-  "sources": [],
-  "checked": "",
+  "sources": [
+   {
+    "title": "るるぶ&more.",
+    "url": "https://rurubu.jp/andmore/spot/80003142"
+   }
+  ],
+  "checked": "2026-12-01",
   "visited": null,
   "impression": null,
   "photos": [],
@@ -835,7 +846,8 @@
   "ki_reason": [
    "鍾乳洞は、山の内側に水が何万年もかけて開けた空間。石灰岩をゆっくり溶かしながら進んだ水が、最後にたどり着いて溜まったのが地底湖になる。外の天気に左右されない、変わらない気の場所。",
    "暗さと冷たさが、余計なものを削ぎ落とす。洞を出たとき、外の光と温度がいつもより鮮やかに感じるなら、それがこの場所が気を入れ替えた手応え。"
-  ]
+  ],
+  "parking_short": "442台"
  },
  {
   "kami": [],
@@ -1634,18 +1646,23 @@
  {
   "kami": [],
   "goshuin": "確認中",
-  "hours": "確認中",
-  "fee": "確認中",
-  "tel": "",
+  "hours": "8〜18時（11月は〜17時、12〜4月は9〜17時）、無休",
+  "fee": "観瀑トンネル 大人500円・小中学生300円",
+  "tel": "0295-72-0285",
   "tel_label": "",
   "official": "",
-  "parking": "確認中",
+  "parking": "965台（有料約700台、町営無料265台）",
   "car": "",
   "stay": [],
   "food": [],
   "local": "",
-  "sources": [],
-  "checked": "",
+  "sources": [
+   {
+    "title": "るるぶ&more.",
+    "url": "https://rurubu.jp/andmore/spot/80006426"
+   }
+  ],
+  "checked": "2026-12-01",
   "visited": null,
   "impression": null,
   "photos": [],
@@ -1684,23 +1701,29 @@
   "ki_reason": [
    "滝の前は気が最も動く場所。袋田は落差も幅も大きく、水が岩に当たって砕けるたびに空気がかき混ぜられる。観瀑台で風を受けると、体の表面の澱んだものが吹き飛ばされるような感覚になる。",
    "岩壁が四段になっていることで、流れが一度ずつ受け止められ、また落ちる。強い気が一方的にぶつかってくるのではなく、リズムを持って届く。"
-  ]
+  ],
+  "parking_short": "965台"
  },
  {
   "kami": [],
   "goshuin": "確認中",
-  "hours": "確認中",
-  "fee": "確認中",
-  "tel": "",
+  "hours": "見学自由。遊歩道は夜間通行止め、12〜3月は冬期閉鎖",
+  "fee": "見学自由",
+  "tel": "0278-23-2111",
   "tel_label": "",
   "official": "",
-  "parking": "確認中",
+  "parking": "10台（ほかに民間駐車場あり）",
   "car": "",
   "stay": [],
   "food": [],
   "local": "",
-  "sources": [],
-  "checked": "",
+  "sources": [
+   {
+    "title": "るるぶ&more.",
+    "url": "https://rurubu.jp/andmore/spot/80007719"
+   }
+  ],
+  "checked": "2026-12-01",
   "visited": null,
   "impression": null,
   "photos": [],
@@ -1739,7 +1762,8 @@
   "ki_reason": [
    "川の水が、凝灰岩の割れ目に向かって四方から集まる。広く流れていた気が、一本の裂け目に引き込まれていく形。気の目線では「集める場所」。",
    "竜宮に通じるという伝説は、昔の人もこの滝の吸い込む力に、別の世界への入口を感じていた証拠。"
-  ]
+  ],
+  "parking_short": "10台"
  },
  {
   "id": "futarasan-chugushi",
@@ -1820,18 +1844,23 @@
  {
   "kami": [],
   "goshuin": "確認中",
-  "hours": "確認中",
-  "fee": "確認中",
-  "tel": "",
+  "hours": "見学自由。エレベーターは8〜17時（季節で変動）",
+  "fee": "見学自由。エレベーター往復 大人600円・小学生400円",
+  "tel": "0288-55-0030",
   "tel_label": "",
   "official": "",
-  "parking": "確認中",
+  "parking": "県営230台（1回500円）",
   "car": "",
   "stay": [],
   "food": [],
   "local": "",
-  "sources": [],
-  "checked": "",
+  "sources": [
+   {
+    "title": "るるぶ&more.",
+    "url": "https://rurubu.jp/andmore/spot/80006962"
+   }
+  ],
+  "checked": "2026-12-01",
   "visited": null,
   "impression": null,
   "photos": [],
@@ -1869,7 +1898,8 @@
   "ki_reason": [
    "男体山という信仰の山、中禅寺湖という大きな水の器、そこから一本に落ちる滝。山・湖・滝が一直線に並ぶ。山の気が湖に溜まり、滝で一気に解き放たれる配置。",
    "落差のある一本滝は、気の目線では「上から下への一直線」。正面に立つと、頭のてっぺんから足元まで、一本の線が通るような感覚がある。"
-  ]
+  ],
+  "parking_short": "県営230台"
  },
  {
   "id": "oiwa-jinja",
@@ -2601,18 +2631,23 @@
  {
   "kami": [],
   "goshuin": "確認中",
-  "hours": "確認中",
-  "fee": "確認中",
-  "tel": "",
+  "hours": "9〜17時（12〜3月は〜16:30）、12/30〜1/3休",
+  "fee": "大人900円・中学生700円・小学生600円",
+  "tel": "0428-83-8491",
   "tel_label": "",
   "official": "",
-  "parking": "確認中",
+  "parking": "90台",
   "car": "",
   "stay": [],
   "food": [],
   "local": "",
-  "sources": [],
-  "checked": "",
+  "sources": [
+   {
+    "title": "るるぶ&more.",
+    "url": "https://rurubu.jp/andmore/spot/80012700"
+   }
+  ],
+  "checked": "2026-12-01",
   "visited": null,
   "impression": null,
   "photos": [],
@@ -2650,7 +2685,8 @@
   "ki_reason": [
    "石灰岩の山の中を水が溶かして作った空間は、外の空気や光と遮断されている。温度も湿度も一年中ほとんど変わらない。変わらない場所は、気が乱されない場所。",
    "修験者がここを道場にしたのは、山の内側に入ることで自分の内側に入れると考えたから。洞の奥へ進むほど、外の音が消えて、自分の足音だけが残る。"
-  ]
+  ],
+  "parking_short": "90台"
  },
  {
   "id": "musashi-mitake",
@@ -3236,7 +3272,18 @@
   "parking": "約200台（7時〜17時）",
   "car": "",
   "stay": [],
-  "food": [],
+  "food": [
+   {
+    "name": "あしのこ茶屋",
+    "note": "和食・郷土料理",
+    "url": "https://rurubu.jp/andmore/spot/80014637"
+   },
+   {
+    "name": "ヴェル・ボワ",
+    "note": "フランス料理",
+    "url": "https://rurubu.jp/andmore/spot/80014629"
+   }
+  ],
   "local": "",
   "sources": [
    {
@@ -3470,7 +3517,18 @@
   "parking": "約300台",
   "car": "",
   "stay": [],
-  "food": [],
+  "food": [
+   {
+    "name": "道の駅 のと千里浜",
+    "note": "道の駅・特産品",
+    "url": "https://rurubu.jp/andmore/spot/80107644"
+   },
+   {
+    "name": "トラットリア アリエッタ",
+    "note": "イタリア料理",
+    "url": "https://rurubu.jp/andmore/spot/80016976"
+   }
+  ],
   "local": "",
   "sources": [
    {
@@ -3751,7 +3809,23 @@
   "parking": "約500台",
   "car": "",
   "stay": [],
-  "food": [],
+  "food": [
+   {
+    "name": "いろり料理 森茂",
+    "note": "和食",
+    "url": "https://rurubu.jp/andmore/spot/80017010"
+   },
+   {
+    "name": "茶処 善与門",
+    "note": "茶屋・甘味",
+    "url": "https://rurubu.jp/andmore/spot/80017007"
+   },
+   {
+    "name": "菊姫",
+    "note": "地酒",
+    "url": "https://rurubu.jp/andmore/spot/80017034"
+   }
+  ],
   "local": "",
   "sources": [
    {
@@ -4323,7 +4397,13 @@
   "parking": "峠に一般車は停められない。麓の粟沢駐車場（無料、約100台）に停めてシャトルバスで上がる",
   "car": "",
   "stay": [],
-  "food": [],
+  "food": [
+   {
+    "name": "道の駅 南アルプスむら長谷",
+    "note": "道の駅・パン",
+    "url": "https://rurubu.jp/andmore/spot/80019100"
+   }
+  ],
   "local": "",
   "sources": [
    {
@@ -4444,7 +4524,13 @@
   "parking": "約160台",
   "car": "",
   "stay": [],
-  "food": [],
+  "food": [
+   {
+    "name": "めし屋 仙瑞",
+    "note": "和食",
+    "url": "https://rurubu.jp/andmore/spot/80101515"
+   }
+  ],
   "local": "",
   "sources": [
    {
@@ -4535,18 +4621,23 @@
  {
   "kami": [],
   "goshuin": "確認中",
-  "hours": "確認中",
-  "fee": "確認中",
-  "tel": "",
+  "hours": "見学自由",
+  "fee": "見学自由",
+  "tel": "0544-27-5240",
   "tel_label": "",
   "official": "",
-  "parking": "確認中",
+  "parking": "150台（500円）",
   "car": "",
   "stay": [],
   "food": [],
   "local": "",
-  "sources": [],
-  "checked": "",
+  "sources": [
+   {
+    "title": "るるぶ&more.",
+    "url": "https://rurubu.jp/andmore/spot/80022229"
+   }
+  ],
+  "checked": "2026-12-01",
   "visited": null,
   "impression": null,
   "photos": [],
@@ -4585,7 +4676,8 @@
   "ki_reason": [
    "富士山に降った雨と雪は、溶岩の層の中を何年もかけて下り、水を通さない古い地層にぶつかったところで横へ流れ、崖から一斉に出てくる。白糸の滝はその出口。富士山の気が、地下を通ってここで外に出る。",
    "幅150mにわたって水がにじむように落ちるので、空気全体が湿り、ひんやりしている。滝つぼの前は、富士山の山体の中にいるような静けさがある。"
-  ]
+  ],
+  "parking_short": "150台"
  },
  {
   "id": "fujisan-hongu",
@@ -5235,7 +5327,23 @@
   "parking": "約300台",
   "car": "",
   "stay": [],
-  "food": [],
+  "food": [
+   {
+    "name": "糸切餅元祖 莚寿堂本舗",
+    "note": "和菓子",
+    "url": "https://rurubu.jp/andmore/spot/80025960"
+   },
+   {
+    "name": "多賀や",
+    "note": "和菓子",
+    "url": "https://rurubu.jp/andmore/spot/80025957"
+   },
+   {
+    "name": "藝やcafe",
+    "note": "カフェ",
+    "url": "https://rurubu.jp/andmore/spot/80025954"
+   }
+  ],
   "local": "",
   "sources": [
    {
@@ -5648,7 +5756,13 @@
   "parking": "無料、約500台",
   "car": "",
   "stay": [],
-  "food": [],
+  "food": [
+   {
+    "name": "名物とんてき 來來憲",
+    "note": "とんてき",
+    "url": "https://rurubu.jp/andmore/spot/80024830"
+   }
+  ],
   "local": "",
   "sources": [
    {
@@ -5925,7 +6039,18 @@
   "parking": "周辺に計約590台",
   "car": "",
   "stay": [],
-  "food": [],
+  "food": [
+   {
+    "name": "そうめん處 森正",
+    "note": "そうめん",
+    "url": "https://rurubu.jp/andmore/spot/80031576"
+   },
+   {
+    "name": "三輪座",
+    "note": "カフェ・おみやげ",
+    "url": "https://rurubu.jp/andmore/spot/80031566"
+   }
+  ],
   "local": "",
   "sources": [
    {
@@ -7381,18 +7506,23 @@
  {
   "kami": [],
   "goshuin": "確認中",
-  "hours": "確認中",
-  "fee": "確認中",
-  "tel": "",
+  "hours": "9時〜16時30分（特定日は変更あり）、無休",
+  "fee": "入洞 大人1,600円・中学生1,300円・小学生850円",
+  "tel": "0837-62-0115",
   "tel_label": "",
   "official": "",
-  "parking": "確認中",
+  "parking": "555台（有料の市営駐車場ほか、無料駐車場も2か所）",
   "car": "",
   "stay": [],
   "food": [],
   "local": "",
-  "sources": [],
-  "checked": "",
+  "sources": [
+   {
+    "title": "るるぶ&more.",
+    "url": "https://rurubu.jp/andmore/spot/80035320"
+   }
+  ],
+  "checked": "2026-12-01",
   "visited": null,
   "impression": null,
   "photos": [],
@@ -7432,7 +7562,8 @@
   "ki_reason": [
    "秋吉台の石灰岩は、3億年以上前の南の海のサンゴ礁が元になっている。海でできた岩が長い年月をかけて山になり、雨水がその岩を溶かして地下に大きな空洞を作った。地上の雨の気が地下に集まる仕組み。",
    "台地の上は風がよく通り、遮るもののない開けた気。洞の中は風がなく、時間が止まったような気。ひとつの山の上と下で、正反対の気を体験できる。"
-  ]
+  ],
+  "parking_short": "555台"
  },
  {
   "id": "oyamazumi-jinja",
@@ -8364,18 +8495,23 @@
  {
   "kami": [],
   "goshuin": "確認中",
-  "hours": "確認中",
-  "fee": "確認中",
-  "tel": "",
+  "hours": "9〜17時（最終入園16:30）、無休（年末年始は要問合せ）",
+  "fee": "高校生以上300円・小中学生150円",
+  "tel": "0967-46-2113",
   "tel_label": "",
   "official": "",
-  "parking": "確認中",
+  "parking": "48台",
   "car": "",
   "stay": [],
   "food": [],
   "local": "",
-  "sources": [],
-  "checked": "",
+  "sources": [
+   {
+    "title": "るるぶ&more.",
+    "url": "https://rurubu.jp/andmore/spot/80040298"
+   }
+  ],
+  "checked": "2026-12-01",
   "visited": null,
   "impression": null,
   "photos": [],
@@ -8413,7 +8549,8 @@
   "ki_reason": [
    "阿蘇の火砕流の硬い岩の下に柔らかい層があり、そこだけ水が削って滝の裏に空間ができた。気の目線では、水のカーテンで外と仕切られた小さな部屋。",
    "滝の裏では、外の音が水の音で消え、外の景色が水越しにやわらかく見える。外と内の境目に立つ体験は、自分の内側を確かめる時間になる。"
-  ]
+  ],
+  "parking_short": "48台"
  },
  {
   "kami": [],
@@ -8874,18 +9011,23 @@
  {
   "kami": [],
   "goshuin": "確認中",
-  "hours": "確認中",
-  "fee": "確認中",
-  "tel": "",
+  "hours": "散策自由（ボート乗り場 8:30〜17時、無休）",
+  "fee": "散策自由。ボート1艇4,100円〜",
+  "tel": "0982-73-1213",
   "tel_label": "",
   "official": "",
-  "parking": "確認中",
+  "parking": "97台（2か所、1,000円）",
   "car": "",
   "stay": [],
   "food": [],
   "local": "",
-  "sources": [],
-  "checked": "",
+  "sources": [
+   {
+    "title": "るるぶ&more.",
+    "url": "https://rurubu.jp/andmore/spot/80041576"
+   }
+  ],
+  "checked": "2026-12-01",
   "visited": null,
   "impression": null,
   "photos": [],
@@ -8925,7 +9067,8 @@
   "ki_reason": [
    "約9万年前の阿蘇の大噴火で流れた火砕流が冷えて固まり、柱状節理の岩になった。そこを五ヶ瀬川が削った。火が作った岩を、水が削り、その間に滝が落ちる。火と水の気が重なる場所。",
    "高千穂は天孫降臨の地として知られ、天岩戸神社、高千穂神社と、神話の場所が集まっている。真名井の滝の水が天上から移されたという話は、この土地の水が特別だと考えられてきた記録。"
-  ]
+  ],
+  "parking_short": "97台"
  },
  {
   "id": "ogami-jinja-hyuga",
