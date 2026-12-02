@@ -1152,18 +1152,23 @@
  {
   "kami": [],
   "goshuin": "確認中",
-  "hours": "確認中",
-  "fee": "確認中",
-  "tel": "",
-  "tel_label": "",
+  "hours": "見学自由",
+  "fee": "見学自由",
+  "tel": "0184-43-6608",
+  "tel_label": "にかほ市観光協会",
   "official": "",
-  "parking": "確認中",
+  "parking": "30台（無料）",
   "car": "",
   "stay": [],
   "food": [],
   "local": "",
-  "sources": [],
-  "checked": "",
+  "sources": [
+   {
+    "title": "るるぶ&more.",
+    "url": "https://rurubu.jp/andmore/spot/80004147"
+   }
+  ],
+  "checked": "2026-12-01",
   "visited": null,
   "impression": null,
   "photos": [],
@@ -1201,7 +1206,8 @@
   "ki_reason": [
    "鳥海山は海から一気にそびえる独立峰で、日本海の湿った風を受けて雪と雨を大量に集める。その水が溶岩の層をくぐって、ここでまとめて地表に出る。山ひとつ分の気が集まる出口。",
    "伏流水の滝は、上から落ちる滝と違って岩全体から水が湧く。気の目線では、一点から噴き出すのではなく、面でにじみ出す気。当たりが柔らかく、長く立っていられる。"
-  ]
+  ],
+  "parking_short": "30台"
  },
  {
   "id": "haguro-san",
@@ -3497,18 +3503,29 @@
  {
   "kami": [],
   "goshuin": "確認中",
-  "hours": "確認中",
-  "fee": "確認中",
-  "tel": "",
-  "tel_label": "",
+  "hours": "見学自由（冬は積雪で閉鎖）",
+  "fee": "見学自由",
+  "tel": "025-765-5585",
+  "tel_label": "津南町観光協会",
   "official": "",
-  "parking": "確認中",
+  "parking": "20台（有料）",
   "car": "",
   "stay": [],
-  "food": [],
+  "food": [
+   {
+    "name": "手打ちそば処 とみざわ",
+    "note": "そば",
+    "url": "https://rurubu.jp/andmore/spot/80015597"
+   }
+  ],
   "local": "",
-  "sources": [],
-  "checked": "",
+  "sources": [
+   {
+    "title": "るるぶ&more.",
+    "url": "https://rurubu.jp/andmore/spot/80015589"
+   }
+  ],
+  "checked": "2026-12-01",
   "visited": null,
   "impression": null,
   "photos": [],
@@ -3546,7 +3563,8 @@
   "ki_reason": [
    "湧水池は、地中の気が絶えず外へ出てくる場所。龍ヶ窪は湧く量が多く、池が一日で入れ替わるほど。表面は鏡のように静かでも、気は止まらずに新しく入れ替わり続けている。",
    "龍神が住むという言い伝えは、涸れない水への感謝と畏れの記録でもある。大事にされてきた水には、その気持ちが重なっている。"
-  ]
+  ],
+  "parking_short": "20台"
  },
  {
   "id": "keta-taisha",
@@ -4211,7 +4229,13 @@
   "parking": "確認中",
   "car": "",
   "stay": [],
-  "food": [],
+  "food": [
+   {
+    "name": "道の駅モンデウス飛騨位山",
+    "note": "道の駅",
+    "url": "https://rurubu.jp/andmore/spot/80020751"
+   }
+  ],
   "local": "",
   "sources": [],
   "checked": "",
@@ -4523,18 +4547,23 @@
  {
   "kami": [],
   "goshuin": "確認中",
-  "hours": "確認中",
-  "fee": "確認中",
-  "tel": "",
-  "tel_label": "",
+  "hours": "9〜16時（11月中旬〜4月中旬は休み）",
+  "fee": "入場無料",
+  "tel": "0264-52-1133",
+  "tel_label": "上松町観光協会",
   "official": "",
-  "parking": "確認中",
+  "parking": "220台（普通車600円）",
   "car": "",
   "stay": [],
   "food": [],
   "local": "",
-  "sources": [],
-  "checked": "",
+  "sources": [
+   {
+    "title": "るるぶ&more.",
+    "url": "https://rurubu.jp/andmore/spot/80020137"
+   }
+  ],
+  "checked": "2026-12-01",
   "visited": null,
   "impression": null,
   "photos": [],
@@ -4574,7 +4603,8 @@
   "ki_reason": [
    "数百年かけて育った木々が密に立つ天然林は、気の目線では「満ちる」場所の典型。木は土から水を吸い上げ、葉から空へ返す。何万本もの木が同じことを続けているので、森全体が呼吸している。",
    "伊勢の遷宮の材がここから出るのは、まっすぐで強いヒノキが育つ土と水と気候がそろっているから。人が数百年守ってきた森には、守られてきた気がある。"
-  ]
+  ],
+  "parking_short": "220台"
  },
  {
   "id": "kitaguchi-hongu",
@@ -6434,18 +6464,23 @@
  {
   "kami": [],
   "goshuin": "確認中",
-  "hours": "確認中",
-  "fee": "確認中",
-  "tel": "",
-  "tel_label": "",
+  "hours": "東大台は散策自由、西大台は事前申請が必要。11月下旬〜4月下旬はドライブウェイ冬期通行止め",
+  "fee": "散策自由（西大台は手数料1,000円）",
+  "tel": "07468-3-0312",
+  "tel_label": "大台ケ原ビジターセンター",
   "official": "",
-  "parking": "確認中",
+  "parking": "200台（無料）",
   "car": "",
   "stay": [],
   "food": [],
   "local": "",
-  "sources": [],
-  "checked": "",
+  "sources": [
+   {
+    "title": "るるぶ&more.",
+    "url": "https://rurubu.jp/andmore/spot/80031862"
+   }
+  ],
+  "checked": "2026-12-01",
   "visited": null,
   "impression": null,
   "photos": [],
@@ -6486,7 +6521,8 @@
   "ki_reason": [
    "海からの湿った風が紀伊山地にぶつかり、この台地で大量の雨になる。雨が多いということは、天から降りる気が多いということ。その雨が山を潤し、熊野や吉野の川の源になる。",
    "台地の端は急な断崖で、大蛇嵓はその先に突き出した岩。平らな台地の気が、崖の先端で一気に谷へ落ちていく。広い場所と鋭い場所が隣り合っている。"
-  ]
+  ],
+  "parking_short": "200台"
  },
  {
   "id": "tamaki-jinja",
@@ -6558,18 +6594,23 @@
  {
   "kami": [],
   "goshuin": "確認中",
-  "hours": "確認中",
-  "fee": "確認中",
-  "tel": "",
-  "tel_label": "",
+  "hours": "散策自由",
+  "fee": "無料",
+  "tel": "0735-23-3333",
+  "tel_label": "新宮市 商工観光課",
   "official": "",
-  "parking": "確認中",
+  "parking": "30台（無料）",
   "car": "",
   "stay": [],
   "food": [],
   "local": "",
-  "sources": [],
-  "checked": "",
+  "sources": [
+   {
+    "title": "るるぶ&more.",
+    "url": "https://rurubu.jp/andmore/spot/80101434"
+   }
+  ],
+  "checked": "2026-12-01",
   "visited": null,
   "impression": null,
   "photos": [],
@@ -6608,7 +6649,8 @@
   "ki_reason": [
    "瀞は川が深く、流れが緩やかになる所。急流の多い熊野の川の中で、ここでは水が力を溜めながら静かに進む。気の目線では「流れながら鎮まる」場所。",
    "両岸の岩壁は熊野の古い火成岩で、川がそれを削りながら流れてきた。硬い岩に挟まれた静かな水面は、熊野の山の気が川に溶けた色をしている。"
-  ]
+  ],
+  "parking_short": "30台"
  },
  {
   "id": "hananoiwaya",
@@ -7252,18 +7294,29 @@
  {
   "kami": [],
   "goshuin": "確認中",
-  "hours": "確認中",
-  "fee": "確認中",
-  "tel": "",
-  "tel_label": "",
+  "hours": "見学自由",
+  "fee": "見学自由",
+  "tel": "0853-53-2298",
+  "tel_label": "神門通り観光案内所",
   "official": "",
-  "parking": "確認中",
+  "parking": "15台",
   "car": "",
   "stay": [],
-  "food": [],
+  "food": [
+   {
+    "name": "出雲かみしお.",
+    "note": "塩・おみやげ",
+    "url": "https://rurubu.jp/andmore/spot/80065675"
+   }
+  ],
   "local": "",
-  "sources": [],
-  "checked": "",
+  "sources": [
+   {
+    "title": "るるぶ&more.",
+    "url": "https://rurubu.jp/andmore/spot/80033337"
+   }
+  ],
+  "checked": "2026-12-01",
   "visited": null,
   "impression": null,
   "photos": [],
@@ -7302,7 +7355,8 @@
   "ki_reason": [
    "日本海に西向きに開いた浜で、海からの風と波を正面に受ける。神々が海から来るという考えは、海の向こうから気が寄せてくるという感覚と重なる。",
    "浜は海と陸の境目で、気の出入り口。出雲大社という大きな社の手前にあり、ここで外から来た気を受け止めてから、社へと運ぶ。神迎の道は、浜から社へ向かう気の通り道でもある。"
-  ]
+  ],
+  "parking_short": "15台"
  },
  {
   "id": "kumano-taisha",
@@ -8801,18 +8855,39 @@
  {
   "kami": [],
   "goshuin": "確認中",
-  "hours": "確認中",
-  "fee": "確認中",
-  "tel": "",
-  "tel_label": "",
+  "hours": "8:30〜17時、無休",
+  "fee": "高校生以上300円",
+  "tel": "0967-42-1444",
+  "tel_label": "南小国町観光協会",
   "official": "",
-  "parking": "確認中",
+  "parking": "30台",
   "car": "",
   "stay": [],
-  "food": [],
+  "food": [
+   {
+    "name": "そば街道 吾亦紅",
+    "note": "そば",
+    "url": "https://rurubu.jp/andmore/spot/80040276"
+   },
+   {
+    "name": "自然食レストラン 風のもり",
+    "note": "自然食",
+    "url": "https://rurubu.jp/andmore/spot/80040252"
+   },
+   {
+    "name": "きよらカァサ",
+    "note": "食事・特産品",
+    "url": "https://rurubu.jp/andmore/spot/80040280"
+   }
+  ],
   "local": "",
-  "sources": [],
-  "checked": "",
+  "sources": [
+   {
+    "title": "るるぶ&more.",
+    "url": "https://rurubu.jp/andmore/spot/80094792"
+   }
+  ],
+  "checked": "2026-12-01",
   "visited": null,
   "impression": null,
   "photos": [],
@@ -8851,7 +8926,8 @@
   "ki_reason": [
    "阿蘇の外輪山の上は、巨大なカルデラの縁にあたる。足元の大地は、かつて火山が大きく陥没した縁の部分で、その上にぽつんと巨石が立っている。",
    "見晴らしのよい場所に巨石があることで、昔の人はここを天と地の気が交わる場所と考えたのではないかと言われる。風がよく通り、空が近く、気がこもらない。"
-  ]
+  ],
+  "parking_short": "30台"
  },
  {
   "kami": [],
@@ -9645,18 +9721,23 @@
  {
   "kami": [],
   "goshuin": "確認中",
-  "hours": "確認中",
-  "fee": "確認中",
-  "tel": "",
-  "tel_label": "",
+  "hours": "8:30〜17時（夜は立ち入り不可、悪天候時も不可）",
+  "fee": "入域料 中学生以上300円・小学生150円",
+  "tel": "0994-24-3115",
+  "tel_label": "南大隅町企画観光課",
   "official": "",
-  "parking": "確認中",
+  "parking": "70台",
   "car": "",
   "stay": [],
   "food": [],
   "local": "",
-  "sources": [],
-  "checked": "",
+  "sources": [
+   {
+    "title": "るるぶ&more.",
+    "url": "https://rurubu.jp/andmore/spot/80094799"
+   }
+  ],
+  "checked": "2026-12-01",
   "visited": null,
   "impression": null,
   "photos": [],
@@ -9694,7 +9775,8 @@
   "ki_reason": [
    "シラス台地の下の固い溶結凝灰岩を、雄川が削って滝ができた。滝つぼに溜まった水は、上流の森で濾されて澄んでいる。",
    "岩壁が半円形に滝を囲んでいるので、滝の音が反響して、空間全体が水の気に包まれる。外の世界から切り離された、緑の部屋のような場所。"
-  ]
+  ],
+  "parking_short": "70台"
  },
  {
   "id": "shiratani-unsuikyo",
