@@ -330,8 +330,26 @@ def _load_points(name: str) -> list[dict]:
     return json.loads(f.read_text(encoding="utf-8")) if f.exists() else []
 
 
-MICHI = _load_points("michinoeki")
-ONSEN = _load_points("onsen")
+def _clean(pts: list[dict], kind: str) -> list[dict]:
+    import re
+    out, seen = [], set()
+    for p in pts:
+        n = p["name"].replace("\u3000", " ").replace(";", " ").replace("「", "").replace("」", "")
+        n = re.sub(r"^道の駅\s*[:：]?\s*", "道の駅 ", n).strip()
+        if kind == "michinoeki" and (re.search(r"(入口|前|バス停|駐車場|トイレ|案内|交差点)$", n) or n == "道の駅"):
+            continue
+        if kind == "onsen" and (n.startswith("足湯") or n.endswith("足湯") or len(n) < 3):
+            continue
+        key = re.sub(r"\s", "", n)
+        if key in seen:
+            continue
+        seen.add(key)
+        out.append({**p, "name": n})
+    return out
+
+
+MICHI = _clean(_load_points("michinoeki"), "michinoeki")
+ONSEN = _clean(_load_points("onsen"), "onsen")
 
 
 def km(a_lat, a_lng, b_lat, b_lng) -> float:
@@ -353,7 +371,8 @@ def nearby_html(s: dict) -> str:
     for label, pts, n, lim in (("道の駅", MICHI, 2, 30), ("温泉", ONSEN, 2, 25)):
         for d, p in nearest(s, pts, n, lim):
             q = urllib.parse.quote(p["name"])
-            rows.append(f'<li><span class="pill">{label}</span><a href="https://www.google.com/maps/search/?api=1&query={q}" target="_blank" rel="noopener">{e(p["name"])}</a>　<span class="note">直線で約{d:.0f}km</span></li>')
+            pill = "" if p["name"].startswith(label) else f'<span class="pill">{label}</span>'
+            rows.append(f'<li>{pill}<a href="https://www.google.com/maps/search/?api=1&query={q}" target="_blank" rel="noopener">{e(p["name"])}</a>　<span class="note">直線で約{d:.0f}km</span></li>')
     if not rows:
         return ""
     return '<p><b>近くの道の駅・温泉</b>　<span class="note">位置は © OpenStreetMap contributors。車中泊の可否や営業は各施設で確認を</span></p><ul class="plain">' + "".join(rows) + "</ul>"
