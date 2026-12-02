@@ -2,18 +2,23 @@
  {
   "kami": [],
   "goshuin": "確認中",
-  "hours": "確認中",
-  "fee": "確認中",
-  "tel": "",
+  "hours": "見学自由",
+  "fee": "見学自由",
+  "tel": "0152-22-2125",
   "tel_label": "",
   "official": "",
-  "parking": "確認中",
+  "parking": "35台（無料）",
   "car": "",
   "stay": [],
   "food": [],
   "local": "",
-  "sources": [],
-  "checked": "",
+  "sources": [
+   {
+    "title": "るるぶ&more.",
+    "url": "https://rurubu.jp/andmore/spot/80001658"
+   }
+  ],
+  "checked": "2026-12-01",
   "visited": null,
   "impression": null,
   "photos": [],
@@ -51,23 +56,35 @@
   "ki_reason": [
    "滝は気が最も激しく動く地形のひとつ。高いところにあった水が一気に落ち、落ちた先で空気をかき混ぜる。この滝はそれが二筋同時に起きているので、正面に立つと左右から押されるような感覚になる。",
    "知床の山から海までの距離が短く、山の気がそのまま海へ抜けていく途中に滝がある。溜まらず、通り過ぎていく気。立ち止まっている自分の背中を押されたいときに合う。"
-  ]
+  ],
+  "parking_short": "35台"
  },
  {
   "kami": [],
   "goshuin": "確認中",
-  "hours": "確認中",
-  "fee": "確認中",
-  "tel": "",
+  "hours": "見学自由",
+  "fee": "見学自由",
+  "tel": "0152-25-4111",
   "tel_label": "",
   "official": "",
-  "parking": "確認中",
+  "parking": "30台",
   "car": "",
   "stay": [],
-  "food": [],
+  "food": [
+   {
+    "name": "道の駅 パパスランドさっつる",
+    "note": "道の駅",
+    "url": "https://rurubu.jp/andmore/spot/80098755"
+   }
+  ],
   "local": "",
-  "sources": [],
-  "checked": "",
+  "sources": [
+   {
+    "title": "るるぶ&more.",
+    "url": "https://rurubu.jp/andmore/spot/80001664"
+   }
+  ],
+  "checked": "2026-12-01",
   "visited": null,
   "impression": null,
   "photos": [],
@@ -105,7 +122,8 @@
   "ki_reason": [
    "気の目線で見ると、ここは「上の気が下に降りてきた場所」。山の上の摩周湖に溜まった水が、長い時間をかけて地中をくぐり、森の底で湧く。水が地中を通る間に余計なものが落ち、残った澄んだものだけが池になる。",
    "池の周りに音を立てるものが少ないのも大きい。風が木で止まり、水面がほとんど揺れない。動かない水の前では、人の気も自然と下に落ち着く。"
-  ]
+  ],
+  "parking_short": "30台"
  },
  {
   "id": "mashuko",
@@ -597,18 +615,23 @@
  {
   "kami": [],
   "goshuin": "確認中",
-  "hours": "確認中",
-  "fee": "確認中",
-  "tel": "",
+  "hours": "散策自由（12〜3月は閉鎖、ガイド付きなら散策可）",
+  "fee": "見学自由",
+  "tel": "0173-82-0875",
   "tel_label": "",
   "official": "",
-  "parking": "確認中",
+  "parking": "120台（普通車500円・大型車1,500円）",
   "car": "",
   "stay": [],
   "food": [],
   "local": "",
-  "sources": [],
-  "checked": "",
+  "sources": [
+   {
+    "title": "るるぶ&more.",
+    "url": "https://rurubu.jp/andmore/spot/80002354"
+   }
+  ],
+  "checked": "2026-12-01",
   "visited": null,
   "impression": null,
   "photos": [],
@@ -646,7 +669,10 @@
   "ki_reason": [
    "白神山地のブナの森が雨をいったん受け止め、地中でゆっくり濾して湖沼に送る。上流に人の暮らしがほとんどない水は、気の目線では「手垢のついていない水」。",
    "湖が一つではなく三十いくつも点在するのは、土地全体が水を抱える力を持っているということ。ひとつの池の前に立っていても、背後の森全体の気に包まれている。"
-  ]
+  ],
+  "large": "可",
+  "large_note": "るるぶ&more.の駐車料金に大型車1,500円の記載がある。",
+  "parking_short": "120台（大型車料金あり）"
  },
  {
   "kami": [],
@@ -858,18 +884,23 @@
  {
   "kami": [],
   "goshuin": "確認中",
-  "hours": "確認中",
-  "fee": "確認中",
-  "tel": "",
+  "hours": "見学自由",
+  "fee": "見学自由",
+  "tel": "0187-43-2111",
   "tel_label": "",
   "official": "",
-  "parking": "確認中",
+  "parking": "260台",
   "car": "",
   "stay": [],
   "food": [],
   "local": "",
-  "sources": [],
-  "checked": "",
+  "sources": [
+   {
+    "title": "るるぶ&more.",
+    "url": "https://rurubu.jp/andmore/spot/80004172"
+   }
+  ],
+  "checked": "2026-12-01",
   "visited": null,
   "impression": null,
   "photos": [],
@@ -909,7 +940,8 @@
   "ki_reason": [
    "深い湖は、気が下へ下へと沈んでいく場所。水が深いほど表面は動かず、色が濃くなる。田沢湖の瑠璃色は、その深さの見た目そのもの。",
    "龍になった姫の伝説は、この湖を「主がいる場所」として人が大切にしてきた記録でもある。長い間、畏れと願いを向けられてきた水には、そういう気が重なっている。"
-  ]
+  ],
+  "parking_short": "260台"
  },
  {
   "id": "taiheizan-miyoshi",
@@ -1522,18 +1554,29 @@
  {
   "kami": [],
   "goshuin": "確認中",
-  "hours": "確認中",
-  "fee": "確認中",
-  "tel": "",
+  "hours": "8〜17時（11月初旬〜4月下旬は冬期閉鎖）",
+  "fee": "見学自由。蔵王ハイライン通行 普通車600円",
+  "tel": "0224-34-2725",
   "tel_label": "",
   "official": "",
-  "parking": "確認中",
+  "parking": "350台",
   "car": "",
   "stay": [],
-  "food": [],
+  "food": [
+   {
+    "name": "蔵王山頂レストハウス",
+    "note": "食事・おみやげ",
+    "url": "https://rurubu.jp/andmore/spot/80003747"
+   }
+  ],
   "local": "",
-  "sources": [],
-  "checked": "",
+  "sources": [
+   {
+    "title": "るるぶ&more.",
+    "url": "https://rurubu.jp/andmore/spot/80003729"
+   }
+  ],
+  "checked": "2026-12-01",
   "visited": null,
   "impression": null,
   "photos": [],
@@ -1571,7 +1614,8 @@
   "ki_reason": [
    "火口は大地の気が噴き出した跡。噴火が止んだあと、そこに雨と雪どけ水が溜まって湖になった。下から上がる火の気の上に、上から降りた水の気が重なっている。",
    "山頂の風の通りがよく、空が近い。足元の湖の色が変わり続けるのを見ていると、自分の考えも固定しなくていいと思えてくる。"
-  ]
+  ],
+  "parking_short": "350台"
  },
  {
   "id": "isasumi-jinja",
@@ -3962,18 +4006,23 @@
  {
   "kami": [],
   "goshuin": "確認中",
-  "hours": "確認中",
-  "fee": "確認中",
-  "tel": "",
+  "hours": "6時〜日没（11/16〜4/16は冬期閉鎖）",
+  "fee": "拝観500円",
+  "tel": "0263-95-2433",
   "tel_label": "",
   "official": "",
-  "parking": "確認中",
+  "parking": "なし（上高地はマイカー乗り入れ不可）",
   "car": "",
   "stay": [],
   "food": [],
   "local": "",
-  "sources": [],
-  "checked": "",
+  "sources": [
+   {
+    "title": "るるぶ&more.",
+    "url": "https://rurubu.jp/andmore/spot/80018680"
+   }
+  ],
+  "checked": "2026-12-01",
   "visited": null,
   "impression": null,
   "photos": [],
@@ -4013,7 +4062,8 @@
   "ki_reason": [
    "明神岳から湧き出した水がそのまま溜まった池で、川からの流れ込みがない。気の目線では、山の内側から出た気だけでできた水。",
    "神域として守られてきたため、人の手がほとんど入っていない。湧き水の池は水面が乱れにくく、その静けさに人の気も合わせていく。"
-  ]
+  ],
+  "parking_short": "なし"
  },
  {
   "id": "minashi-jinja",
@@ -4209,18 +4259,23 @@
  {
   "kami": [],
   "goshuin": "確認中",
-  "hours": "確認中",
-  "fee": "確認中",
-  "tel": "",
+  "hours": "見学自由",
+  "fee": "見学自由",
+  "tel": "0266-73-8550",
   "tel_label": "",
   "official": "",
-  "parking": "確認中",
+  "parking": "30台",
   "car": "",
   "stay": [],
   "food": [],
   "local": "",
-  "sources": [],
-  "checked": "",
+  "sources": [
+   {
+    "title": "るるぶ&more.",
+    "url": "https://rurubu.jp/andmore/spot/80084201"
+   }
+  ],
+  "checked": "2026-12-01",
   "visited": null,
   "impression": null,
   "photos": [],
@@ -4258,7 +4313,8 @@
   "ki_reason": [
    "八ヶ岳の裾野の高地にあり、空気が澄んで日差しが強い。周りの森が風を遮るので、水面が動かない時間が長い。動かない水面は、気の目線では最も静かな鏡。",
    "諏訪大社の神事の名を持つことも、この土地が古くから神の狩り場として特別に扱われてきたことを示している。"
-  ]
+  ],
+  "parking_short": "30台"
  },
  {
   "id": "suwa-taisha",
@@ -6850,18 +6906,29 @@
  {
   "kami": [],
   "goshuin": "確認中",
-  "hours": "確認中",
-  "fee": "確認中",
-  "tel": "",
+  "hours": "見学自由",
+  "fee": "見学自由",
+  "tel": "0735-62-3171",
   "tel_label": "",
   "official": "",
-  "parking": "確認中",
+  "parking": "70台",
   "car": "",
   "stay": [],
-  "food": [],
+  "food": [
+   {
+    "name": "道の駅 くしもと橋杭岩",
+    "note": "道の駅",
+    "url": "https://rurubu.jp/andmore/spot/80087976"
+   }
+  ],
   "local": "",
-  "sources": [],
-  "checked": "",
+  "sources": [
+   {
+    "title": "るるぶ&more.",
+    "url": "https://rurubu.jp/andmore/spot/80032604"
+   }
+  ],
+  "checked": "2026-12-01",
   "visited": null,
   "impression": null,
   "photos": [],
@@ -6901,7 +6968,8 @@
   "ki_reason": [
    "橋杭岩は、地下のマグマが泥岩の割れ目に入り込んで固まり、まわりの柔らかい泥岩だけが波に削られて残ったもの。地中の火の気が、一本の線になって海から突き出している。",
    "海の上に垂直に立つ岩は、波と風を正面から受け続けている。打ち寄せる海の気を受け止める柱の列で、正面に立つと海と陸の境目の強い気を感じる。"
-  ]
+  ],
+  "parking_short": "70台"
  },
  {
   "id": "miho-jinja",
@@ -8253,18 +8321,23 @@
  {
   "kami": [],
   "goshuin": "確認中",
-  "hours": "確認中",
-  "fee": "確認中",
-  "tel": "",
+  "hours": "散策自由",
+  "fee": "散策自由",
+  "tel": "0880-82-3155",
   "tel_label": "",
   "official": "",
-  "parking": "確認中",
+  "parking": "30台",
   "car": "",
   "stay": [],
   "food": [],
   "local": "",
-  "sources": [],
-  "checked": "",
+  "sources": [
+   {
+    "title": "るるぶ&more.",
+    "url": "https://rurubu.jp/andmore/spot/80037309"
+   }
+  ],
+  "checked": "2026-12-01",
   "visited": null,
   "impression": null,
   "photos": [],
@@ -8303,7 +8376,8 @@
   "ki_reason": [
    "岬は陸の気が海へ突き出した先端。足摺岬は四国の陸地の気が南へ集まって、最後に海へ出ていく場所。そのすぐ沖を黒潮が流れ、海の大きな流れの気を受け止めている。",
    "補陀落渡海の出発地とされたのは、昔の人がこの岬の先に、この世の向こう側を見たから。海の広さがそのまま、気の目線では開放の大きさ。"
-  ]
+  ],
+  "parking_short": "30台"
  },
  {
   "id": "munakata",
@@ -9741,18 +9815,23 @@
  {
   "kami": [],
   "goshuin": "確認中",
-  "hours": "確認中",
-  "fee": "確認中",
-  "tel": "",
+  "hours": "9:30〜17:30（入園受付〜16時）、無休",
+  "fee": "15歳以上2,500円・6〜14歳1,000円",
+  "tel": "0980-41-8117",
   "tel_label": "",
   "official": "",
-  "parking": "確認中",
+  "parking": "130台",
   "car": "",
   "stay": [],
   "food": [],
   "local": "",
-  "sources": [],
-  "checked": "",
+  "sources": [
+   {
+    "title": "るるぶ&more.",
+    "url": "https://rurubu.jp/andmore/spot/80043088"
+   }
+  ],
+  "checked": "2026-12-01",
   "visited": null,
   "impression": null,
   "photos": [],
@@ -9793,7 +9872,8 @@
   "ki_reason": [
    "石灰岩が雨で少しずつ溶かされ、硬い部分だけが尖って残った。何億年分の大地の時間が、そのまま岩の形になっている。",
    "沖縄の神話で最初の聖地とされた場所で、本島の最北端、海に向かって突き出た地形の上にある。北の海と岩山の間で、気が上へ上へと立ち上がる。"
-  ]
+  ],
+  "parking_short": "130台"
  },
  {
   "id": "sefa-utaki",
