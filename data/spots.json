@@ -6589,7 +6589,18 @@
   "parking": "無料。神社前に約40台、熊野川の河川敷に約600台",
   "car": "",
   "stay": [],
-  "food": [],
+  "food": [
+   {
+    "name": "お食事しもじ",
+    "note": "食事処・甘味",
+    "url": "https://rurubu.jp/andmore/spot/80032160"
+   },
+   {
+    "name": "茶房 靖",
+    "note": "カフェ",
+    "url": "https://rurubu.jp/andmore/spot/80032108"
+   }
+  ],
   "local": "",
   "sources": [
    {
@@ -6652,7 +6663,13 @@
   "parking": "約20台",
   "car": "",
   "stay": [],
-  "food": [],
+  "food": [
+   {
+    "name": "きゃろっと",
+    "note": "カフェ",
+    "url": "https://rurubu.jp/andmore/spot/80032193"
+   }
+  ],
   "local": "",
   "sources": [
    {
@@ -6714,7 +6731,13 @@
   "parking": "大社近くに有料 約30台。滝前や周辺に民営・町営の駐車場も多い",
   "car": "",
   "stay": [],
-  "food": [],
+  "food": [
+   {
+    "name": "那智ねぼけ堂",
+    "note": "黒飴・食事",
+    "url": "https://rurubu.jp/andmore/spot/80032507"
+   }
+  ],
   "local": "",
   "sources": [
    {
@@ -6968,7 +6991,13 @@
   "parking": "無料、約20台",
   "car": "",
   "stay": [],
-  "food": [],
+  "food": [
+   {
+    "name": "花房",
+    "note": "海鮮",
+    "url": "https://rurubu.jp/andmore/spot/80033334"
+   }
+  ],
   "local": "",
   "sources": [
    {
@@ -7031,7 +7060,18 @@
   "parking": "無料の駐車場が周辺に複数（大駐車場 約385台、第2駐車場 約360台は混雑時のみ、古代出雲歴史博物館 約250台など）",
   "car": "",
   "stay": [],
-  "food": [],
+  "food": [
+   {
+    "name": "割烹・和食堂 看雲楼",
+    "note": "割烹",
+    "url": "https://rurubu.jp/andmore/spot/80115501"
+   },
+   {
+    "name": "okinogami blue cacao’s",
+    "note": "スイーツ・カフェ",
+    "url": "https://rurubu.jp/andmore/spot/80117212"
+   }
+  ],
   "local": "",
   "sources": [
    {
@@ -7211,7 +7251,13 @@
   "parking": "大山寺周辺の駐車場に停めて、参道を歩いて上がる",
   "car": "",
   "stay": [],
-  "food": [],
+  "food": [
+   {
+    "name": "宿坊 山楽荘",
+    "note": "和食（宿坊）",
+    "url": "https://rurubu.jp/andmore/spot/80033025"
+   }
+  ],
   "local": "",
   "sources": [
    {
@@ -8340,7 +8386,18 @@
   "parking": "約100台、400円",
   "car": "",
   "stay": [],
-  "food": [],
+  "food": [
+   {
+    "name": "お石茶屋",
+    "note": "茶屋・甘味",
+    "url": "https://rurubu.jp/andmore/spot/80038511"
+   },
+   {
+    "name": "博多三氣 水城店",
+    "note": "ラーメン",
+    "url": "https://rurubu.jp/andmore/spot/80115936"
+   }
+  ],
   "local": "",
   "sources": [
    {
