@@ -798,7 +798,13 @@
   "parking": "442台（無料）",
   "car": "",
   "stay": [],
-  "food": [],
+  "food": [
+   {
+    "name": "龍泉洞レストハウス",
+    "note": "食事・おみやげ",
+    "url": "https://rurubu.jp/andmore/spot/80003141"
+   }
+  ],
   "local": "",
   "sources": [
    {
@@ -1715,7 +1721,13 @@
   "parking": "10台（ほかに民間駐車場あり）",
   "car": "",
   "stay": [],
-  "food": [],
+  "food": [
+   {
+    "name": "レストラン白樺の森（滝の駅 吹割）",
+    "note": "レストラン",
+    "url": "https://rurubu.jp/andmore/spot/80007737"
+   }
+  ],
   "local": "",
   "sources": [
    {
@@ -1852,7 +1864,13 @@
   "parking": "県営230台（1回500円）",
   "car": "",
   "stay": [],
-  "food": [],
+  "food": [
+   {
+    "name": "菱屋 華厳滝営業所",
+    "note": "おみやげ・軽食",
+    "url": "https://rurubu.jp/andmore/spot/80007039"
+   }
+  ],
   "local": "",
   "sources": [
    {
@@ -3312,7 +3330,13 @@
   "parking": "確認中",
   "car": "",
   "stay": [],
-  "food": [],
+  "food": [
+   {
+    "name": "音楽と珈琲の店 岬",
+    "note": "カフェ",
+    "url": "https://rurubu.jp/andmore/spot/80010322"
+   }
+  ],
   "local": "",
   "sources": [],
   "checked": "",
@@ -4629,7 +4653,18 @@
   "parking": "150台（500円）",
   "car": "",
   "stay": [],
-  "food": [],
+  "food": [
+   {
+    "name": "お食事処 平石屋",
+    "note": "食事処",
+    "url": "https://rurubu.jp/andmore/spot/80022214"
+   },
+   {
+    "name": "TAKIMOTOYA SOUVENIR＆CAFE",
+    "note": "カフェ・おみやげ",
+    "url": "https://rurubu.jp/andmore/spot/80022242"
+   }
+  ],
   "local": "",
   "sources": [
    {
@@ -5044,7 +5079,18 @@
   "parking": "確認中",
   "car": "",
   "stay": [],
-  "food": [],
+  "food": [
+   {
+    "name": "丸岩安藤わさび店 浄蓮の滝支店",
+    "note": "わさび",
+    "url": "https://rurubu.jp/andmore/spot/80022843"
+   },
+   {
+    "name": "道の駅 天城越え",
+    "note": "道の駅",
+    "url": "https://rurubu.jp/andmore/spot/80022791"
+   }
+  ],
   "local": "",
   "sources": [],
   "checked": "",
@@ -5174,7 +5220,23 @@
   "parking": "確認中",
   "car": "",
   "stay": [],
-  "food": [],
+  "food": [
+   {
+    "name": "丹後の鮮魚屋橋立やまいち",
+    "note": "海鮮",
+    "url": "https://rurubu.jp/andmore/spot/80027514"
+   },
+   {
+    "name": "橋立海産センター",
+    "note": "海産物",
+    "url": "https://rurubu.jp/andmore/spot/80027527"
+   },
+   {
+    "name": "らーめん 龍燈の松",
+    "note": "ラーメン",
+    "url": "https://rurubu.jp/andmore/spot/80027495"
+   }
+  ],
   "local": "",
   "sources": [],
   "checked": "",
@@ -8462,7 +8524,18 @@
   "parking": "有料の外苑駐車場（普通車約150台）、参拝者専用駐車場（無料、17時閉鎖）、宇佐八幡駐車場（大型車20台）など",
   "car": "",
   "stay": [],
-  "food": [],
+  "food": [
+   {
+    "name": "観光館 文福",
+    "note": "郷土料理",
+    "url": "https://rurubu.jp/andmore/spot/80040924"
+   },
+   {
+    "name": "SORA cafe",
+    "note": "カフェ",
+    "url": "https://rurubu.jp/andmore/spot/80040940"
+   }
+  ],
   "local": "",
   "sources": [
    {
@@ -8675,7 +8748,13 @@
   "parking": "確認中",
   "car": "",
   "stay": [],
-  "food": [],
+  "food": [
+   {
+    "name": "道の駅 原尻の滝",
+    "note": "道の駅",
+    "url": "https://rurubu.jp/andmore/spot/80092074"
+   }
+  ],
   "local": "",
   "sources": [],
   "checked": "",
@@ -8827,7 +8906,18 @@
   "parking": "約40台",
   "car": "",
   "stay": [],
-  "food": [],
+  "food": [
+   {
+    "name": "グリルド加藤",
+    "note": "洋食",
+    "url": "https://rurubu.jp/andmore/spot/80132361"
+   },
+   {
+    "name": "RESTAURANT KiMLa",
+    "note": "フランス料理",
+    "url": "https://rurubu.jp/andmore/spot/80040344"
+   }
+  ],
   "local": "",
   "sources": [
    {
@@ -8964,7 +9054,18 @@
   "parking": "約80台",
   "car": "",
   "stay": [],
-  "food": [],
+  "food": [
+   {
+    "name": "あららぎ乃茶屋",
+    "note": "鳥料理",
+    "url": "https://rurubu.jp/andmore/spot/80041591"
+   },
+   {
+    "name": "そば処天庵",
+    "note": "そば",
+    "url": "https://rurubu.jp/andmore/spot/80041587"
+   }
+  ],
   "local": "",
   "sources": [
    {
@@ -9172,7 +9273,18 @@
   "parking": "約30台",
   "car": "",
   "stay": [],
-  "food": [],
+  "food": [
+   {
+    "name": "みやこ家",
+    "note": "食事処",
+    "url": "https://rurubu.jp/andmore/spot/80041455"
+   },
+   {
+    "name": "磯の味 黒進",
+    "note": "海鮮",
+    "url": "https://rurubu.jp/andmore/spot/80041453"
+   }
+  ],
   "local": "",
   "sources": [
    {
@@ -9235,7 +9347,18 @@
   "parking": "無料、約500台（大型バスなど10台分を含む）",
   "car": "",
   "stay": [],
-  "food": [],
+  "food": [
+   {
+    "name": "わび助",
+    "note": "和食",
+    "url": "https://rurubu.jp/andmore/spot/80041985"
+   },
+   {
+    "name": "Materia lunch.com",
+    "note": "洋食",
+    "url": "https://rurubu.jp/andmore/spot/80042004"
+   }
+  ],
   "local": "",
   "sources": [
    {
@@ -9362,7 +9485,18 @@
   "parking": "無料、約400台",
   "car": "",
   "stay": [],
-  "food": [],
+  "food": [
+   {
+    "name": "魚料理びびんや",
+    "note": "海鮮",
+    "url": "https://rurubu.jp/andmore/spot/80041399"
+   },
+   {
+    "name": "四季の味 みどりや",
+    "note": "海鮮",
+    "url": "https://rurubu.jp/andmore/spot/80041397"
+   }
+  ],
   "local": "",
   "sources": [
    {
@@ -9649,7 +9783,13 @@
   "parking": "約150台",
   "car": "",
   "stay": [],
-  "food": [],
+  "food": [
+   {
+    "name": "ビン food+ cafe eju",
+    "note": "カフェ",
+    "url": "https://rurubu.jp/andmore/spot/80111473"
+   }
+  ],
   "local": "",
   "sources": [
    {
