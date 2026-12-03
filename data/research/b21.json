@@ -1,0 +1,53 @@
+{
+"tendaki": {
+"hours": "周辺自由、無休（冬期は道路が整備されない）",
+"parking": "60台（登山口15台、レストハウス天滝45台）",
+"tel": "079-663-1515",
+"tel_label": "やぶ市観光協会",
+"parking_short": "60台",
+"sources": [
+"https://rurubu.jp/andmore/spot/80030739"
+]
+},
+"minoo": {
+"hours": "散策自由",
+"fee": "無料",
+"parking": "専用駐車場なし",
+"tel": "072-723-1885",
+"tel_label": "箕面 交通・観光案内所",
+"parking_short": "専用駐車場なし",
+"sources": [
+"https://rurubu.jp/andmore/spot/80028943"
+]
+},
+"ookawa-yakushima": {
+"parking": "20台",
+"tel": "0997-46-2333",
+"tel_label": "屋久島観光協会",
+"parking_short": "20台",
+"sources": [
+"https://rurubu.jp/andmore/spot/80042234"
+]
+},
+"kikuchi-keikoku": {
+"hours": "8時30分〜17時（3月下旬〜11月の山開き期間中は無休、天候により入谷禁止の場合あり）",
+"fee": "高校生以上500円",
+"parking": "425台、無料",
+"tel": "0968-27-0210",
+"tel_label": "菊池渓谷管理事務所",
+"parking_short": "425台",
+"sources": [
+"https://rurubu.jp/andmore/spot/80040067"
+]
+},
+"shiraito-yamagata": {
+"fee": "見学自由",
+"parking": "100台、無料（白糸の滝ドライブインを利用）",
+"tel": "0233-72-2110",
+"tel_label": "戸沢村観光物産協会",
+"parking_short": "100台",
+"sources": [
+"https://rurubu.jp/andmore/spot/80004939"
+]
+}
+}
