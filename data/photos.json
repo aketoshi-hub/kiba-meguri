@@ -7083,7 +7083,40 @@
    "page": "https://commons.wikimedia.org/wiki/File:Mt._Mizugaki_autumn_leaves_(53325109277).jpg"
   }
  ],
- "nishizawa": [],
+ "nishizawa": [
+  {
+   "src": "images/nishizawa/1.jpg",
+   "file": "西沢渓谷 - Nishizawa ravine - panoramio.jpg",
+   "author": "shinohal",
+   "license": "CC BY-SA 3.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+   "page": "https://commons.wikimedia.org/wiki/File:%E8%A5%BF%E6%B2%A2%E6%B8%93%E8%B0%B7_-_Nishizawa_ravine_-_panoramio.jpg"
+  },
+  {
+   "src": "images/nishizawa/2.jpg",
+   "file": "山梨県 西沢渓谷 (38437121531).jpg",
+   "author": "Cheng-en Cheng from Taichung City, Taiwan",
+   "license": "CC BY-SA 2.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+   "page": "https://commons.wikimedia.org/wiki/File:%E5%B1%B1%E6%A2%A8%E7%9C%8C_%E8%A5%BF%E6%B2%A2%E6%B8%93%E8%B0%B7_(38437121531).jpg"
+  },
+  {
+   "src": "images/nishizawa/3.jpg",
+   "file": "西沢渓谷 - Nishizawa ravine - panoramio (1).jpg",
+   "author": "shinohal",
+   "license": "CC BY-SA 3.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+   "page": "https://commons.wikimedia.org/wiki/File:%E8%A5%BF%E6%B2%A2%E6%B8%93%E8%B0%B7_-_Nishizawa_ravine_-_panoramio_(1).jpg"
+  },
+  {
+   "src": "images/nishizawa/4.jpg",
+   "file": "鶏冠山.JPG",
+   "author": "Koda6029",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "page": "https://commons.wikimedia.org/wiki/File:%E9%B6%8F%E5%86%A0%E5%B1%B1.JPG"
+  }
+ ],
  "kitaseishin": [
   {
    "src": "images/kitaseishin/1.jpg",
@@ -7755,7 +7788,24 @@
    "page": "https://commons.wikimedia.org/wiki/File:%E8%A6%8B%E5%B8%B0%E3%82%8A%E3%81%AE%E6%BB%9D_-_panoramio_(1).jpg"
   }
  ],
- "higashishiiya": [],
+ "higashishiiya": [
+  {
+   "src": "images/higashishiiya/1.jpg",
+   "file": "Higashishiiya no taki Falls No.1.jpg",
+   "author": "かるちる",
+   "license": "CC0",
+   "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+   "page": "https://commons.wikimedia.org/wiki/File:Higashishiiya_no_taki_Falls_No.1.jpg"
+  },
+  {
+   "src": "images/higashishiiya/2.jpg",
+   "file": "Higashishiiya no taki Falls No.2.jpg",
+   "author": "かるちる",
+   "license": "CC0",
+   "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+   "page": "https://commons.wikimedia.org/wiki/File:Higashishiiya_no_taki_Falls_No.2.jpg"
+  }
+ ],
  "kikuchi-keikoku": [
   {
    "src": "images/kikuchi-keikoku/1.jpg",
@@ -7976,8 +8026,74 @@
    "page": "https://commons.wikimedia.org/wiki/File:Hiji_waterfall.jpg"
   }
  ],
- "hayachine-jinja": [],
- "mototaki": [],
+ "hayachine-jinja": [
+  {
+   "src": "images/hayachine-jinja/1.jpg",
+   "file": "Hayachine Shrine, 早池峰神社 - panoramio.jpg",
+   "author": "z tanuki",
+   "license": "CC BY 3.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Hayachine_Shrine,_%E6%97%A9%E6%B1%A0%E5%B3%B0%E7%A5%9E%E7%A4%BE_-_panoramio.jpg"
+  },
+  {
+   "src": "images/hayachine-jinja/2.jpg",
+   "file": "Hayachine Shrine, 早池峰神社 - panoramio (6).jpg",
+   "author": "z tanuki",
+   "license": "CC BY 3.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Hayachine_Shrine,_%E6%97%A9%E6%B1%A0%E5%B3%B0%E7%A5%9E%E7%A4%BE_-_panoramio_(6).jpg"
+  },
+  {
+   "src": "images/hayachine-jinja/3.jpg",
+   "file": "Hayachine Shrine, 早池峰神社 - panoramio (10).jpg",
+   "author": "z tanuki",
+   "license": "CC BY 3.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Hayachine_Shrine,_%E6%97%A9%E6%B1%A0%E5%B3%B0%E7%A5%9E%E7%A4%BE_-_panoramio_(10).jpg"
+  },
+  {
+   "src": "images/hayachine-jinja/4.jpg",
+   "file": "Hayachine Shrine, 早池峰神社 - panoramio (12).jpg",
+   "author": "z tanuki",
+   "license": "CC BY 3.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Hayachine_Shrine,_%E6%97%A9%E6%B1%A0%E5%B3%B0%E7%A5%9E%E7%A4%BE_-_panoramio_(12).jpg"
+  },
+  {
+   "src": "images/hayachine-jinja/5.jpg",
+   "file": "Hayachine Shrine, 早池峰神社 - panoramio (14).jpg",
+   "author": "z tanuki",
+   "license": "CC BY 3.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Hayachine_Shrine,_%E6%97%A9%E6%B1%A0%E5%B3%B0%E7%A5%9E%E7%A4%BE_-_panoramio_(14).jpg"
+  },
+  {
+   "src": "images/hayachine-jinja/6.jpg",
+   "file": "Hayachine Shrine, 早池峰神社 - panoramio (8).jpg",
+   "author": "z tanuki",
+   "license": "CC BY 3.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Hayachine_Shrine,_%E6%97%A9%E6%B1%A0%E5%B3%B0%E7%A5%9E%E7%A4%BE_-_panoramio_(8).jpg"
+  }
+ ],
+ "mototaki": [
+  {
+   "src": "images/mototaki/1.jpg",
+   "file": "Akita Mototaki fukuryusui m.jpg",
+   "author": "wataru_95s",
+   "license": "CC BY 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Akita_Mototaki_fukuryusui_m.jpg"
+  },
+  {
+   "src": "images/mototaki/2.jpg",
+   "file": "元滝伏流水と木漏れ日 (Mototaki Fukuryu-sui waterfalls) 23 Aug, 2014 - panoramio.jpg",
+   "author": "Hiroaki Kaneko",
+   "license": "CC BY-SA 3.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+   "page": "https://commons.wikimedia.org/wiki/File:%E5%85%83%E6%BB%9D%E4%BC%8F%E6%B5%81%E6%B0%B4%E3%81%A8%E6%9C%A8%E6%BC%8F%E3%82%8C%E6%97%A5_(Mototaki_Fukuryu-sui_waterfalls)_23_Aug,_2014_-_panoramio.jpg"
+  }
+ ],
  "shiraito-yamagata": [
   {
    "src": "images/shiraito-yamagata/1.jpg",
