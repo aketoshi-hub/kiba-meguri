@@ -251,6 +251,7 @@ def page(title: str, body: str, *, path: str, desc: str, nav: str = "", extra_he
 <title>{e(full_title)}</title><meta name="description" content="{e(desc)}">
 <link rel="canonical" href="{SITE_URL}/{urllib.parse.quote(path)}">
 <link rel="alternate" type="application/rss+xml" title="{SITE_NAME}" href="{SITE_URL}/feed.xml">
+<meta name="p:domain_verify" content="e540158bfa4d96a94ab13ba6fc8baf00"/>
 <meta property="og:title" content="{e(full_title)}"><meta property="og:description" content="{e(desc)}">
 <meta property="og:type" content="website"><meta property="og:url" content="{SITE_URL}/{urllib.parse.quote(path)}">
 {ROBOTS_META}{FONTS}<style>{CSS}</style>{extra_head}</head><body>
