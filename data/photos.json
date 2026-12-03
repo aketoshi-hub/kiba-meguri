@@ -881,7 +881,56 @@
    "page": "https://commons.wikimedia.org/wiki/File:Isasumi-jinja_higashi-shinmon.JPG"
   }
  ],
- "futarasan-chugushi": [],
+ "futarasan-chugushi": [
+  {
+   "src": "images/futarasan-chugushi/1.jpg",
+   "file": "二荒山神社中宮祠 - panoramio.jpg",
+   "author": "くろふね",
+   "license": "CC BY 3.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+   "page": "https://commons.wikimedia.org/wiki/File:%E4%BA%8C%E8%8D%92%E5%B1%B1%E7%A5%9E%E7%A4%BE%E4%B8%AD%E5%AE%AE%E7%A5%A0_-_panoramio.jpg"
+  },
+  {
+   "src": "images/futarasan-chugushi/2.jpg",
+   "file": "二荒山神社中宮祠 - panoramio (1).jpg",
+   "author": "くろふね",
+   "license": "CC BY 3.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+   "page": "https://commons.wikimedia.org/wiki/File:%E4%BA%8C%E8%8D%92%E5%B1%B1%E7%A5%9E%E7%A4%BE%E4%B8%AD%E5%AE%AE%E7%A5%A0_-_panoramio_(1).jpg"
+  },
+  {
+   "src": "images/futarasan-chugushi/3.jpg",
+   "file": "二荒山神社中宮祠大鳥居.jpg",
+   "author": "くろふね",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "page": "https://commons.wikimedia.org/wiki/File:%E4%BA%8C%E8%8D%92%E5%B1%B1%E7%A5%9E%E7%A4%BE%E4%B8%AD%E5%AE%AE%E7%A5%A0%E5%A4%A7%E9%B3%A5%E5%B1%85.jpg"
+  },
+  {
+   "src": "images/futarasan-chugushi/4.jpg",
+   "file": "日光二荒山神社中宮祠 - panoramio.jpg",
+   "author": "くろふね",
+   "license": "CC BY 3.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+   "page": "https://commons.wikimedia.org/wiki/File:%E6%97%A5%E5%85%89%E4%BA%8C%E8%8D%92%E5%B1%B1%E7%A5%9E%E7%A4%BE%E4%B8%AD%E5%AE%AE%E7%A5%A0_-_panoramio.jpg"
+  },
+  {
+   "src": "images/futarasan-chugushi/5.jpg",
+   "file": "二荒山神社中宮祠 - panoramio (2).jpg",
+   "author": "くろふね",
+   "license": "CC BY 3.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+   "page": "https://commons.wikimedia.org/wiki/File:%E4%BA%8C%E8%8D%92%E5%B1%B1%E7%A5%9E%E7%A4%BE%E4%B8%AD%E5%AE%AE%E7%A5%A0_-_panoramio_(2).jpg"
+  },
+  {
+   "src": "images/futarasan-chugushi/6.jpg",
+   "file": "日光二荒山神社中宮祠 03.jpg",
+   "author": "くろふね",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "page": "https://commons.wikimedia.org/wiki/File:%E6%97%A5%E5%85%89%E4%BA%8C%E8%8D%92%E5%B1%B1%E7%A5%9E%E7%A4%BE%E4%B8%AD%E5%AE%AE%E7%A5%A0_03.jpg"
+  }
+ ],
  "oiwa-jinja": [
   {
    "src": "images/oiwa-jinja/1.jpg",
@@ -1668,7 +1717,24 @@
    "page": "https://commons.wikimedia.org/wiki/File:Moss_-_Hakone-jinja_-_Hakone,_Japan_-_DSC05870.jpg"
   }
  ],
- "yahiko-jinja": [],
+ "yahiko-jinja": [
+  {
+   "src": "images/yahiko-jinja/1.jpg",
+   "file": "Iyahiko-jinja jourikuchi.JPG",
+   "author": "Saigen Jiro",
+   "license": "CC0",
+   "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+   "page": "https://commons.wikimedia.org/wiki/File:Iyahiko-jinja_jourikuchi.JPG"
+  },
+  {
+   "src": "images/yahiko-jinja/2.jpg",
+   "file": "弥彦神社 - panoramio.jpg",
+   "author": "suzune konoo",
+   "license": "CC BY-SA 3.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+   "page": "https://commons.wikimedia.org/wiki/File:%E5%BC%A5%E5%BD%A6%E7%A5%9E%E7%A4%BE_-_panoramio.jpg"
+  }
+ ],
  "keta-taisha": [
   {
    "src": "images/keta-taisha/1.jpg",
@@ -2563,7 +2629,56 @@
    "page": "https://commons.wikimedia.org/wiki/File:Kurama-Dera_(Kyoto_Sakyo-ku)_Temple_hdsr_S5_11.jpg"
   }
  ],
- "kamigamo-jinja": [],
+ "kamigamo-jinja": [
+  {
+   "src": "images/kamigamo-jinja/1.jpg",
+   "file": "賀茂別雷神社(上賀茂神社) Kamowakeikazuchi Jinja - panoramio.jpg",
+   "author": "yamai36",
+   "license": "CC BY 3.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+   "page": "https://commons.wikimedia.org/wiki/File:%E8%B3%80%E8%8C%82%E5%88%A5%E9%9B%B7%E7%A5%9E%E7%A4%BE(%E4%B8%8A%E8%B3%80%E8%8C%82%E7%A5%9E%E7%A4%BE)_Kamowakeikazuchi_Jinja_-_panoramio.jpg"
+  },
+  {
+   "src": "images/kamigamo-jinja/2.jpg",
+   "file": "Kamigamo Shrine-05.jpg",
+   "author": "Immanuelle",
+   "license": "CC BY 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Kamigamo_Shrine-05.jpg"
+  },
+  {
+   "src": "images/kamigamo-jinja/3.jpg",
+   "file": "Kamigamo Shrine-Chozuya closeup.jpg",
+   "author": "Immanuelle",
+   "license": "CC BY 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Kamigamo_Shrine-Chozuya_closeup.jpg"
+  },
+  {
+   "src": "images/kamigamo-jinja/4.jpg",
+   "file": "Kamigamo Shrine-01.jpg",
+   "author": "Immanuelle",
+   "license": "CC BY 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Kamigamo_Shrine-01.jpg"
+  },
+  {
+   "src": "images/kamigamo-jinja/5.jpg",
+   "file": "Kamigamo Shrine-21.jpg",
+   "author": "Immanuelle",
+   "license": "CC BY 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Kamigamo_Shrine-21.jpg"
+  },
+  {
+   "src": "images/kamigamo-jinja/6.jpg",
+   "file": "Kamigamo Shrine-07.jpg",
+   "author": "Immanuelle",
+   "license": "CC BY 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Kamigamo_Shrine-07.jpg"
+  }
+ ],
  "shimogamo-tadasu": [
   {
    "src": "images/shimogamo-tadasu/1.jpg",
@@ -4119,7 +4234,16 @@
    "page": "https://commons.wikimedia.org/wiki/File:Takachiho-jinja,_Hai-den_01.jpg"
   }
  ],
- "heitate-jingu": [],
+ "heitate-jingu": [
+  {
+   "src": "images/heitate-jingu/1.jpg",
+   "file": "Heitate Jingu.jpg",
+   "author": "Siwamura",
+   "license": "CC BY-SA 3.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Heitate_Jingu.jpg"
+  }
+ ],
  "ogami-jinja-hyuga": [
   {
    "src": "images/ogami-jinja-hyuga/1.jpg",
@@ -5588,7 +5712,40 @@
    "page": "https://commons.wikimedia.org/wiki/File:Akame_48_Waterfalls-Hinadandaki.JPG"
   }
  ],
- "odaigahara": [],
+ "odaigahara": [
+  {
+   "src": "images/odaigahara/1.jpg",
+   "file": "Daijagura 202010b.jpg",
+   "author": "8-hachiro",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Daijagura_202010b.jpg"
+  },
+  {
+   "src": "images/odaigahara/2.jpg",
+   "file": "Daijagura 202010a.jpg",
+   "author": "8-hachiro",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Daijagura_202010a.jpg"
+  },
+  {
+   "src": "images/odaigahara/3.jpg",
+   "file": "Daijagura 202010c.jpg",
+   "author": "8-hachiro",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Daijagura_202010c.jpg"
+  },
+  {
+   "src": "images/odaigahara/4.jpg",
+   "file": "Odaigahara 202010a.jpg",
+   "author": "8-hachiro",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Odaigahara_202010a.jpg"
+  }
+ ],
  "dorokyo": [
   {
    "src": "images/dorokyo/1.jpg",
@@ -7037,7 +7194,16 @@
    "page": "https://commons.wikimedia.org/wiki/File:Ishimon-1a.jpg"
   }
  ],
- "tadachi": [],
+ "tadachi": [
+  {
+   "src": "images/tadachi/1.jpg",
+   "file": "Tengadaki.jpg",
+   "author": "Onion alpinist at Japanese Wikipedia",
+   "license": "CC BY-SA 3.0",
+   "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/",
+   "page": "https://commons.wikimedia.org/wiki/File:Tengadaki.jpg"
+  }
+ ],
  "kawaguchi-asama": [
   {
    "src": "images/kawaguchi-asama/1.jpg",
@@ -7325,7 +7491,16 @@
   }
  ],
  "nanatsugama": [],
- "sasanotaki": [],
+ "sasanotaki": [
+  {
+   "src": "images/sasanotaki/1.jpg",
+   "file": "Sasa-no-taki.jpg",
+   "author": "S Shinohal",
+   "license": "CC BY-SA 3.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Sasa-no-taki.jpg"
+  }
+ ],
  "daisen-taki": [
   {
    "src": "images/daisen-taki/1.jpg",
@@ -7631,7 +7806,16 @@
    "page": "https://commons.wikimedia.org/wiki/File:%E8%8F%8A%E6%B1%A0%E6%B8%93%E8%B0%B7_20130815_-_panoramio.jpg"
   }
  ],
- "yakenno": [],
+ "yakenno": [
+  {
+   "src": "images/yakenno/1.jpg",
+   "file": "Yatogi Waterfall 2009 001.JPG",
+   "author": "Sanjo",
+   "license": "CC BY-SA 3.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Yatogi_Waterfall_2009_001.JPG"
+  }
+ ],
  "sekinoo": [
   {
    "src": "images/sekinoo/1.jpg",
@@ -7791,5 +7975,77 @@
    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
    "page": "https://commons.wikimedia.org/wiki/File:Hiji_waterfall.jpg"
   }
- ]
+ ],
+ "hayachine-jinja": [],
+ "mototaki": [],
+ "shiraito-yamagata": [
+  {
+   "src": "images/shiraito-yamagata/1.jpg",
+   "file": "Shiraito no taki Waterfall (Yamagata).jpg",
+   "author": "photo: Qurren (talk) Taken with Canon IXY 10S",
+   "license": "CC BY-SA 3.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Shiraito_no_taki_Waterfall_(Yamagata).jpg"
+  },
+  {
+   "src": "images/shiraito-yamagata/2.jpg",
+   "file": "Shiraito no taki Waterfall in Tozawa.jpg",
+   "author": "ブルーノ・プラス",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Shiraito_no_taki_Waterfall_in_Tozawa.jpg"
+  }
+ ],
+ "ryuzugataki": [],
+ "todoroki-tokushima": [
+  {
+   "src": "images/todoroki-tokushima/1.jpg",
+   "file": "Todoroki Watefalls 02.JPG",
+   "author": "Reggaeman",
+   "license": "CC BY-SA 3.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Todoroki_Watefalls_02.JPG"
+  },
+  {
+   "src": "images/todoroki-tokushima/2.jpg",
+   "file": "Todoroki Daigongen.JPG",
+   "author": "Reggaeman",
+   "license": "CC BY-SA 3.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Todoroki_Daigongen.JPG"
+  },
+  {
+   "src": "images/todoroki-tokushima/3.jpg",
+   "file": "Todoroki Hontaki Falls.JPG",
+   "author": "by Reggaeman",
+   "license": "CC BY-SA 3.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Todoroki_Hontaki_Falls.JPG"
+  },
+  {
+   "src": "images/todoroki-tokushima/4.jpg",
+   "file": "Todoroki Jinja.JPG",
+   "author": "Reggaeman",
+   "license": "CC BY-SA 3.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Todoroki_Jinja.JPG"
+  },
+  {
+   "src": "images/todoroki-tokushima/5.jpg",
+   "file": "Todoroki Ninetynine Waterfalls Hontaki.JPG",
+   "author": "by Reggaeman",
+   "license": "CC BY-SA 3.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Todoroki_Ninetynine_Waterfalls_Hontaki.JPG"
+  },
+  {
+   "src": "images/todoroki-tokushima/6.jpg",
+   "file": "Todoroki Watefalls 01.JPG",
+   "author": "Reggaeman",
+   "license": "CC BY-SA 3.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Todoroki_Watefalls_01.JPG"
+  }
+ ],
+ "oshitoishi": []
 }

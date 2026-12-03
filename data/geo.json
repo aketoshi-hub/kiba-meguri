@@ -1185,7 +1185,12 @@
   "distance_km": 3.6
  },
  "shiraito-yamagata": {
-  "qid": null
+  "qid": "Q11580292",
+  "lat": 38.7675,
+  "lng": 140.056944,
+  "official": null,
+  "jawiki": "白糸の滝 (山形県)",
+  "distance_km": 7.0
  },
  "akiu-otaki": {
   "qid": "Q4701257",
@@ -1439,7 +1444,12 @@
   "distance_km": 6.3
  },
  "todoroki-tokushima": {
-  "qid": null
+  "qid": "Q11637784",
+  "lat": 33.697806,
+  "lng": 134.254303,
+  "official": null,
+  "jawiki": "轟九十九滝",
+  "distance_km": 4.1
  },
  "otaru-kochi": {
   "qid": "Q11436522",
