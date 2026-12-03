@@ -113,6 +113,12 @@ def category_files(cat: str, limit: int = 40) -> list[str]:
     return [m["title"].removeprefix("File:") for m in d.get("query", {}).get("categorymembers", [])]
 
 
+def search_files(q: str, limit: int = 30) -> list[str]:
+    """Commons をキーワードで探す（Wikidata に画像がないとき用）。位置の照合は pick_photos で行う。"""
+    d = get_json(CM, {"action": "query", "list": "search", "srsearch": q, "srnamespace": 6, "srlimit": limit})
+    return [m["title"].removeprefix("File:") for m in d.get("query", {}).get("search", [])]
+
+
 def file_info(name: str) -> dict | None:
     d = get_json(CM, {"action": "query", "titles": f"File:{name}", "prop": "imageinfo",
                       "iiprop": "url|extmetadata|size|mime", "iiurlwidth": 1400})
@@ -135,12 +141,18 @@ def save_jpeg(url: str, path: Path) -> None:
     im.save(path, "JPEG", quality=80, optimize=True, progressive=True)
 
 
-def pick_photos(sid: str, ent: dict) -> list[dict]:
+def pick_photos(sid: str, ent: dict, spot: dict | None = None) -> list[dict]:
     names: list[str] = []
     if ent.get("image"):
         names.append(ent["image"])
     if ent.get("category"):
         names += [n for n in category_files(ent["category"]) if n not in names]
+    near_only = False
+    if not names and spot:
+        # Wikidata に画像がない：名前で Commons を探し、撮影位置が近いものだけ使う
+        q = spot.get("wd_name") or spot["name"].split("（")[0]
+        names = search_files(q)
+        near_only = True
     out = []
     for n in names:
         if len(out) >= MAX_PHOTOS:
@@ -152,6 +164,14 @@ def pick_photos(sid: str, ent: dict) -> list[dict]:
         if not info or info.get("width", 0) < 900 or info.get("width", 0) < info.get("height", 0) * 0.6:
             continue
         meta = info.get("extmetadata", {})
+        if near_only:
+            try:
+                la = float(strip_html(meta.get("GPSLatitude", {}).get("value")))
+                lo = float(strip_html(meta.get("GPSLongitude", {}).get("value")))
+            except (TypeError, ValueError):
+                continue
+            if km(spot["lat"], spot["lng"], la, lo) > 6:
+                continue
         lic = classify_license(strip_html(meta.get("LicenseShortName", {}).get("value")))
         if lic["decision"] != AUTO or strip_html(meta.get("Restrictions", {}).get("value")):
             continue
@@ -202,10 +222,15 @@ def main() -> None:
         if not ent:
             geo[sid] = {"qid": None}
             print("  Wikidata で見つからず")
+            try:
+                photos[sid] = pick_photos(sid, {}, s) or photos.get(sid, [])
+                print(f"  Commons検索で写真{len(photos[sid])}枚")
+            except Exception as e:  # noqa: BLE001
+                print(f"  Commons検索失敗: {e}", file=sys.stderr)
             save()
             continue
         try:
-            ph = pick_photos(sid, ent)
+            ph = pick_photos(sid, ent, {**s, "lat": ent["lat"], "lng": ent["lng"]})
         except Exception as e:  # noqa: BLE001
             print(f"  写真の取得失敗: {e}", file=sys.stderr)
             ph = []
