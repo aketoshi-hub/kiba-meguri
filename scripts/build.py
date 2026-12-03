@@ -7,6 +7,7 @@ from __future__ import annotations
 import html
 import json
 import shutil
+import sys
 import urllib.parse
 from pathlib import Path
 
@@ -184,6 +185,10 @@ footer{border-top:1px solid var(--line);padding:24px 16px;text-align:center;font
 .pill{display:inline-block;font-size:12px;padding:2px 8px;border-radius:999px;background:var(--paper2);margin:2px}
 """
 
+# 既定は検索に公開。--private で noindex（試作に戻すとき）
+PRIVATE = "--private" in sys.argv
+ROBOTS_META = '<meta name="robots" content="noindex">\n' if PRIVATE else ""
+
 FONTS = ('<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>'
          '<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;700&family=Noto+Serif+JP:wght@500;700&display=swap" rel="stylesheet">')
 
@@ -199,8 +204,7 @@ def page(title: str, body: str, *, path: str, desc: str, nav: str = "", extra_he
 <link rel="canonical" href="{SITE_URL}/{path}">
 <meta property="og:title" content="{e(full_title)}"><meta property="og:description" content="{e(desc)}">
 <meta property="og:type" content="website"><meta property="og:url" content="{SITE_URL}/{path}">
-<meta name="robots" content="noindex">
-{FONTS}<style>{CSS}</style>{extra_head}</head><body>
+{ROBOTS_META}{FONTS}<style>{CSS}</style>{extra_head}</head><body>
 <header class="site"><div class="in"><a class="logo" href="{base}">{SITE_NAME}<small>{TAGLINE}</small></a><nav class="main">{navh}</nav></div></header>
 <main>{body}</main>
 <footer>{SITE_NAME}　運営：気場めぐり編集部（運営協力：HULALI）<br>
@@ -559,12 +563,16 @@ def main() -> None:
     urls = ["", "map/", "uranai/", "about/"] + [f"spots/{s['id']}/" for s in spots]
     w("sitemap.xml", '<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'
       + "".join(f"<url><loc>{SITE_URL}/{u}</loc></url>" for u in urls) + "</urlset>")
-    # 試作中は検索に載せない（公開時に Allow へ切り替える）
     pm = "".join(f"<Placemark><name>{e(s['name'])}</name><description>{e(s['pref'])}　{e(s['lead'])} {SITE_URL}/spots/{s['id']}/</description><Point><coordinates>{s['lng']},{s['lat']},0</coordinates></Point></Placemark>" for s in spots)
     w("kiba-meguri.kml", f'<?xml version="1.0" encoding="UTF-8"?><kml xmlns="http://www.opengis.net/kml/2.2"><Document><name>{SITE_NAME}</name>{pm}</Document></kml>')
     if (ROOT / "images").exists():
         shutil.copytree(ROOT / "images", OUT / "images")
-    w("robots.txt", "User-agent: *\nDisallow: /\n")
+    if PRIVATE:
+        w("robots.txt", "User-agent: *\nDisallow: /\n")
+    else:
+        w("robots.txt", f"User-agent: *\nAllow: /\n\nSitemap: {SITE_URL}/sitemap.xml\n")
+    # Google Search Console の所有権確認ファイル（消さない）
+    w("googlec5c2bdf51dc3c9a6.html", "google-site-verification: googlec5c2bdf51dc3c9a6.html")
     print(f"built {len(spots)} spots -> {OUT}")
 
 
