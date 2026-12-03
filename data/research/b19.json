@@ -1,0 +1,84 @@
+{
+"hottai": {
+"hours": "散策自由",
+"fee": "無料",
+"parking": "200台",
+"tel": "0184-24-6349",
+"parking_short": "200台",
+"sources": [
+"https://rurubu.jp/andmore/spot/80004078"
+]
+},
+"akiu-otaki": {
+"hours": "散策自由",
+"fee": "見学自由",
+"parking": "220台",
+"tel": "022-398-2323",
+"parking_short": "220台",
+"sources": [
+"https://rurubu.jp/andmore/spot/80003440"
+]
+},
+"sangai": {
+"hours": "見学自由（冬期は積雪により見学不可）",
+"fee": "見学自由",
+"parking": "10台",
+"tel": "0224-34-2725",
+"parking_short": "10台",
+"sources": [
+"https://rurubu.jp/andmore/spot/80003705"
+]
+},
+"kirifuri": {
+"hours": "見学自由",
+"fee": "見学自由",
+"parking": "駐車場の記載なし",
+"tel": "0288-22-1525",
+"parking_short": "専用駐車場なし",
+"sources": [
+"https://rurubu.jp/andmore/spot/80006755"
+]
+},
+"awamata": {
+"hours": "散策自由",
+"fee": "散策自由",
+"parking": "70台、1日500円（中型車1500円、大型車2000円）",
+"large": "可",
+"large_note": "るるぶ&more.の駐車場情報に駐車場料金に「大型車1日2000円」の記載あり。受け入れを明示する文言はなく、料金の記載からの判断。",
+"tel": "0470-80-1146",
+"parking_short": "70台",
+"sources": [
+"https://rurubu.jp/andmore/spot/80010275"
+]
+},
+"naena": {
+"hours": "見学自由（冬期は通行不可）",
+"fee": "見学自由",
+"parking": "100台",
+"tel": "0255-86-3911",
+"parking_short": "100台",
+"sources": [
+"https://rurubu.jp/andmore/spot/80015187"
+]
+},
+"hirayu-otaki": {
+"hours": "見学自由・無休（滝見展望広場駐車場は降雪期閉鎖）",
+"fee": "無料",
+"parking": "100台（滝見展望広場駐車場は普通車20台）",
+"tel": "0578-89-2614",
+"parking_short": "100台",
+"sources": [
+"https://rurubu.jp/andmore/spot/80020678"
+]
+},
+"yoro-taki": {
+"hours": "養老公園 9〜17時（火曜休、祝日の場合は翌日。滝方面は休園日も来園可、12/29〜1/3を除く）",
+"fee": "入園無料（施設により異なる）",
+"parking": "1000台、無料（民営駐車場は有料）",
+"tel": "0584-32-0501",
+"parking_short": "1000台",
+"sources": [
+"https://rurubu.jp/andmore/spot/80021432"
+]
+}
+}
