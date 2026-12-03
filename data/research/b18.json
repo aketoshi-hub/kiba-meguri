@@ -1,0 +1,109 @@
+{
+"shosenkyo": {
+"hours": "散策自由",
+"fee": "散策自由",
+"parking": "200台（市営・県営の駐車場）",
+"tel": "055-287-2555",
+"tel_label": "昇仙峡観光協会",
+"parking_short": "200台",
+"sources": [
+"https://rurubu.jp/andmore/spot/80017751"
+]
+},
+"nishizawa": {
+"hours": "散策自由（12月1日〜4月28日は冬期閉鎖）",
+"fee": "散策自由",
+"parking": "60台（紅葉時期の土日祝は一部有料）",
+"tel": "0553-22-1111",
+"tel_label": "山梨市観光課",
+"parking_short": "60台",
+"sources": [
+"https://rurubu.jp/andmore/spot/80017840"
+]
+},
+"ryuu-taki-kiyosato": {
+"hours": "見学自由",
+"fee": "無料",
+"parking": "15〜20台",
+"tel": "0551-30-7866",
+"tel_label": "北杜市観光協会",
+"parking_short": "15〜20台",
+"sources": [
+"https://rurubu.jp/andmore/spot/80080463"
+]
+},
+"arayasan": {
+"hours": "奥宮の社務所 10〜15時（5〜10月ごろ、荒天時を除く）",
+"fee": "参拝自由",
+"parking": "奥宮に駐車スペースあり（台数は記載なし）",
+"tel": "0555-24-0932",
+"tel_label": "新屋山神社本宮",
+"parking_short": "奥宮に駐車スペースあり",
+"sources": [
+"https://rurubu.jp/andmore/spot/80017796"
+]
+},
+"kawaguchi-asama": {
+"hours": "境内自由",
+"fee": "境内自由",
+"parking": "40台（無料）",
+"tel": "0555-76-7186",
+"parking_short": "40台",
+"sources": [
+"https://rurubu.jp/andmore/spot/80043702"
+]
+},
+"kanazakura": {
+"hours": "境内自由（札所は9〜17時）",
+"fee": "無料",
+"parking": "100台（無料）",
+"tel": "055-287-2011",
+"parking_short": "100台",
+"sources": [
+"https://rurubu.jp/andmore/spot/80017754"
+]
+},
+"fugaku-fuketsu": {
+"hours": "9〜17時（季節で変動、12〜3月は不定休）",
+"fee": "入洞 大人350円・子供200円",
+"parking": "150台（無料）",
+"tel": "0555-85-2300",
+"parking_short": "150台",
+"sources": [
+"https://rurubu.jp/andmore/spot/80018424"
+]
+},
+"hagoromo": {
+"parking": "80台",
+"tel": "0166-82-3761",
+"tel_label": "ひがしかわ観光協会",
+"parking_short": "80台",
+"sources": [
+"https://rurubu.jp/andmore/spot/80001469"
+]
+},
+"ryusei-ginga": {
+"hours": "見学自由",
+"fee": "見学自由",
+"parking": "150台（バス20台）",
+"large": "可",
+"large_note": "るるぶ&more.の駐車場情報に「バス20台」と記載。",
+"tel": "01658-5-3350",
+"tel_label": "層雲峡観光案内所",
+"parking_short": "150台",
+"sources": [
+"https://rurubu.jp/andmore/spot/80001452"
+]
+},
+"hossawa": {
+"hours": "見学自由",
+"fee": "見学自由",
+"parking": "30台",
+"tel": "042-598-0069",
+"tel_label": "檜原村観光協会",
+"parking_short": "30台",
+"sources": [
+"https://rurubu.jp/andmore/spot/80012685"
+]
+}
+}

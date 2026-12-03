@@ -62,18 +62,23 @@
  {
   "kami": [],
   "goshuin": "確認中",
-  "hours": "確認中",
-  "fee": "確認中",
-  "tel": "",
-  "tel_label": "",
+  "hours": "見学自由",
+  "fee": "見学自由",
+  "tel": "01658-5-3350",
+  "tel_label": "層雲峡観光案内所",
   "official": "",
-  "parking": "確認中",
+  "parking": "150台（バス20台）",
   "car": "",
   "stay": [],
   "food": [],
   "local": "",
-  "sources": [],
-  "checked": "",
+  "sources": [
+   {
+    "title": "るるぶ&more.",
+    "url": "https://rurubu.jp/andmore/spot/80001452"
+   }
+  ],
+  "checked": "2026-12-01",
   "visited": null,
   "impression": null,
   "photos": [],
@@ -114,22 +119,30 @@
    "陰と陽は気の基本。勢いのある男滝と、細く長く落ちる女滝が、同じ断崖で並んでいるのは、陰陽が釣り合った姿そのもの。",
    "柱状節理の崖は、溶岩が冷えて縦に割れた岩。縦の線が並ぶ壁は、気を上下にまっすぐ通す。二つの滝がまっすぐ落ちるのも、その線に沿っているから。"
   ],
-  "wd_name": "流星の滝"
+  "wd_name": "流星の滝",
+  "large": "可",
+  "large_note": "るるぶ&more.の駐車場情報に「バス20台」と記載。",
+  "parking_short": "150台"
  },
  {
   "kami": [],
   "goshuin": "確認中",
   "hours": "確認中",
   "fee": "確認中",
-  "tel": "",
-  "tel_label": "",
+  "tel": "0166-82-3761",
+  "tel_label": "ひがしかわ観光協会",
   "official": "",
-  "parking": "確認中",
+  "parking": "80台",
   "car": "",
   "stay": [],
   "food": [],
   "local": "",
-  "sources": [],
+  "sources": [
+   {
+    "title": "るるぶ&more.",
+    "url": "https://rurubu.jp/andmore/spot/80001469"
+   }
+  ],
   "checked": "",
   "visited": null,
   "impression": null,
@@ -169,7 +182,8 @@
   "ki_reason": [
    "大雪山は北海道の屋根。その雪どけ水が柱状節理の崖を落ちる。高い山の水が細く長く落ちてくる滝は、天の気を地に運ぶ一本の糸のようなもの。",
    "七段に分かれるたびに水の勢いがやわらぎ、白く広がる。見ているうちに肩の力が抜けていくのは、その緩み方に体が同調するから。"
-  ]
+  ],
+  "parking_short": "80台"
  },
  {
   "kami": [],
@@ -1434,18 +1448,23 @@
  {
   "kami": [],
   "goshuin": "確認中",
-  "hours": "確認中",
-  "fee": "確認中",
-  "tel": "",
+  "hours": "散策自由",
+  "fee": "無料",
+  "tel": "0184-24-6349",
   "tel_label": "",
   "official": "",
-  "parking": "確認中",
+  "parking": "200台",
   "car": "",
   "stay": [],
   "food": [],
   "local": "",
-  "sources": [],
-  "checked": "",
+  "sources": [
+   {
+    "title": "るるぶ&more.",
+    "url": "https://rurubu.jp/andmore/spot/80004078"
+   }
+  ],
+  "checked": "2026-12-01",
   "visited": null,
   "impression": null,
   "photos": [],
@@ -1485,7 +1504,8 @@
   "ki_reason": [
    "鳥海山は東北有数の霊山で、山全体が気の源。その水が三段に分かれて岩盤を滑るように落ちる。",
    "修験者は滝に打たれて心身を削ぎ、山の気を受け取ろうとした。そういう祈りを長く受け止めてきた滝は、訪れる人の余計なものを流す気を持っている。"
-  ]
+  ],
+  "parking_short": "200台"
  },
  {
   "kami": [],
@@ -1893,18 +1913,23 @@
  {
   "kami": [],
   "goshuin": "確認中",
-  "hours": "確認中",
-  "fee": "確認中",
-  "tel": "",
+  "hours": "散策自由",
+  "fee": "見学自由",
+  "tel": "022-398-2323",
   "tel_label": "",
   "official": "",
-  "parking": "確認中",
+  "parking": "220台",
   "car": "",
   "stay": [],
   "food": [],
   "local": "",
-  "sources": [],
-  "checked": "",
+  "sources": [
+   {
+    "title": "るるぶ&more.",
+    "url": "https://rurubu.jp/andmore/spot/80003440"
+   }
+  ],
+  "checked": "2026-12-01",
   "visited": null,
   "impression": null,
   "photos": [],
@@ -1943,7 +1968,8 @@
   "ki_reason": [
    "幅の広い滝は、気が面で押し寄せてくる。細い滝の「糸」の気とは違い、全身で受け止めることになる。",
    "不動明王は迷いを断ち切る仏。強い滝のそばに不動尊が祀られることが多いのは、滝の気が迷いを断つ力と重ねられてきたからだ。"
-  ]
+  ],
+  "parking_short": "220台"
  },
  {
   "kami": [],
@@ -2014,18 +2040,23 @@
  {
   "kami": [],
   "goshuin": "確認中",
-  "hours": "確認中",
-  "fee": "確認中",
-  "tel": "",
+  "hours": "見学自由（冬期は積雪により見学不可）",
+  "fee": "見学自由",
+  "tel": "0224-34-2725",
   "tel_label": "",
   "official": "",
-  "parking": "確認中",
+  "parking": "10台",
   "car": "",
   "stay": [],
   "food": [],
   "local": "",
-  "sources": [],
-  "checked": "",
+  "sources": [
+   {
+    "title": "るるぶ&more.",
+    "url": "https://rurubu.jp/andmore/spot/80003705"
+   }
+  ],
+  "checked": "2026-12-01",
   "visited": null,
   "impression": null,
   "photos": [],
@@ -2064,7 +2095,8 @@
    "蔵王は火の山。噴火でできた深い谷を、山上から集まった水が段を踏んで落ちる。",
    "遠くから眺める滝は、近くで浴びる滝とは気の受け取り方が違う。細かな水しぶきではなく、景色全体の流れが目から入ってくる。視野が広がると、気の通り道も広がる。"
   ],
-  "wd_name": "三階の滝"
+  "wd_name": "三階の滝",
+  "parking_short": "10台"
  },
  {
   "id": "isasumi-jinja",
@@ -2145,18 +2177,23 @@
  {
   "kami": [],
   "goshuin": "確認中",
-  "hours": "確認中",
-  "fee": "確認中",
-  "tel": "",
+  "hours": "見学自由",
+  "fee": "見学自由",
+  "tel": "0288-22-1525",
   "tel_label": "",
   "official": "",
-  "parking": "確認中",
+  "parking": "駐車場の記載なし",
   "car": "",
   "stay": [],
   "food": [],
   "local": "",
-  "sources": [],
-  "checked": "",
+  "sources": [
+   {
+    "title": "るるぶ&more.",
+    "url": "https://rurubu.jp/andmore/spot/80006755"
+   }
+  ],
+  "checked": "2026-12-01",
   "visited": null,
   "impression": null,
   "photos": [],
@@ -2194,7 +2231,8 @@
   "ki_reason": [
    "水が岩にぶつかって霧になるとき、気は細かく分かれて空気中に広がる。霧の中にいると、体の表面からその気を受け取ることになる。",
    "日光は古くから山岳信仰の地。男体山をはじめとする山々の気が集まる土地の滝は、それだけ気の層が厚い。"
-  ]
+  ],
+  "parking_short": "専用駐車場なし"
  },
  {
   "kami": [],
@@ -3332,18 +3370,23 @@
  {
   "kami": [],
   "goshuin": "確認中",
-  "hours": "確認中",
-  "fee": "確認中",
-  "tel": "",
-  "tel_label": "",
+  "hours": "見学自由",
+  "fee": "見学自由",
+  "tel": "042-598-0069",
+  "tel_label": "檜原村観光協会",
   "official": "",
-  "parking": "確認中",
+  "parking": "30台",
   "car": "",
   "stay": [],
   "food": [],
   "local": "",
-  "sources": [],
-  "checked": "",
+  "sources": [
+   {
+    "title": "るるぶ&more.",
+    "url": "https://rurubu.jp/andmore/spot/80012685"
+   }
+  ],
+  "checked": "2026-12-01",
   "visited": null,
   "impression": null,
   "photos": [],
@@ -3383,7 +3426,8 @@
   "ki_reason": [
    "大蛇が棲むという伝説は、滝つぼを「主のいる場所」として畏れてきた記録。人が勝手に踏み込まない場所として守られてきた水は、気を濁らせずに保っている。",
    "山の斜面に沿って段を踏んで落ちる滝は、山の気を少しずつ里へ下ろしていく。都心からほど近い場所に、その入り口がある。"
-  ]
+  ],
+  "parking_short": "30台"
  },
  {
   "id": "meiji-jingu",
@@ -3849,18 +3893,23 @@
  {
   "kami": [],
   "goshuin": "確認中",
-  "hours": "確認中",
-  "fee": "確認中",
-  "tel": "",
+  "hours": "散策自由",
+  "fee": "散策自由",
+  "tel": "0470-80-1146",
   "tel_label": "",
   "official": "",
-  "parking": "確認中",
+  "parking": "70台、1日500円（中型車1500円、大型車2000円）",
   "car": "",
   "stay": [],
   "food": [],
   "local": "",
-  "sources": [],
-  "checked": "",
+  "sources": [
+   {
+    "title": "るるぶ&more.",
+    "url": "https://rurubu.jp/andmore/spot/80010275"
+   }
+  ],
+  "checked": "2026-12-01",
   "visited": null,
   "impression": null,
   "photos": [],
@@ -3898,7 +3947,10 @@
   "ki_reason": [
    "房総の山はやわらかい地層でできている。そこを流れる水は岩を深く削らず、なめらかな面をつくる。気の目線では、ゆったりと広がる穏やかな流れ。",
    "急に落ちる滝が気を立ち上げるのに対して、こういう滝は気をならしていく。高ぶった気持ちを平らに戻したいときに合う。"
-  ]
+  ],
+  "large": "可",
+  "large_note": "るるぶ&more.の駐車場情報に駐車場料金に「大型車1日2000円」の記載あり。受け入れを明示する文言はなく、料金の記載からの判断。",
+  "parking_short": "70台"
  },
  {
   "id": "hakone-jinja",
@@ -4248,18 +4300,23 @@
  {
   "kami": [],
   "goshuin": "確認中",
-  "hours": "確認中",
-  "fee": "確認中",
-  "tel": "",
+  "hours": "見学自由（冬期は通行不可）",
+  "fee": "見学自由",
+  "tel": "0255-86-3911",
   "tel_label": "",
   "official": "",
-  "parking": "確認中",
+  "parking": "100台",
   "car": "",
   "stay": [],
   "food": [],
   "local": "",
-  "sources": [],
-  "checked": "",
+  "sources": [
+   {
+    "title": "るるぶ&more.",
+    "url": "https://rurubu.jp/andmore/spot/80015187"
+   }
+  ],
+  "checked": "2026-12-01",
   "visited": null,
   "impression": null,
   "photos": [],
@@ -4298,7 +4355,8 @@
   "ki_reason": [
    "柱状節理は溶岩が冷えて縦に割れた岩。縦に並んだ岩の壁は気を上下にまっすぐ通す。そこを大量の水が落ちることで、気が一気に下へ叩きつけられ、谷に響く。",
    "音は気の振動。地鳴りのような低い音を浴び続けると、体の中のこわばりがほどけ、気が下へ落ち着いていく。"
-  ]
+  ],
+  "parking_short": "100台"
  },
  {
   "id": "togakushi",
@@ -4803,18 +4861,23 @@
  {
   "kami": [],
   "goshuin": "確認中",
-  "hours": "確認中",
-  "fee": "確認中",
-  "tel": "",
+  "hours": "見学自由・無休（滝見展望広場駐車場は降雪期閉鎖）",
+  "fee": "無料",
+  "tel": "0578-89-2614",
   "tel_label": "",
   "official": "",
-  "parking": "確認中",
+  "parking": "100台（滝見展望広場駐車場は普通車20台）",
   "car": "",
   "stay": [],
   "food": [],
   "local": "",
-  "sources": [],
-  "checked": "",
+  "sources": [
+   {
+    "title": "るるぶ&more.",
+    "url": "https://rurubu.jp/andmore/spot/80020678"
+   }
+  ],
+  "checked": "2026-12-01",
   "visited": null,
   "impression": null,
   "photos": [],
@@ -4854,7 +4917,8 @@
   "ki_reason": [
    "火山の熱で湯が湧く土地に、北アルプスの冷たい水が落ちる。熱い気と冷たい気がひとつの谷に同居しているのが、この場所の個性。",
    "温と冷が交互に巡ると、気は滞らずに動き出す。体の感じ方は人によって違うけれど、滝と湯をはしごした夜のぐっすり眠れる感じは、僕は何度も味わっている。"
-  ]
+  ],
+  "parking_short": "100台"
  },
  {
   "kami": [],
@@ -5305,18 +5369,23 @@
  {
   "kami": [],
   "goshuin": "確認中",
-  "hours": "確認中",
-  "fee": "確認中",
-  "tel": "",
-  "tel_label": "",
+  "hours": "見学自由",
+  "fee": "無料",
+  "tel": "0551-30-7866",
+  "tel_label": "北杜市観光協会",
   "official": "",
-  "parking": "確認中",
+  "parking": "15〜20台",
   "car": "",
   "stay": [],
   "food": [],
   "local": "",
-  "sources": [],
-  "checked": "",
+  "sources": [
+   {
+    "title": "るるぶ&more.",
+    "url": "https://rurubu.jp/andmore/spot/80080463"
+   }
+  ],
+  "checked": "2026-12-01",
   "visited": null,
   "impression": null,
   "photos": [],
@@ -5356,7 +5425,8 @@
   "ki_reason": [
    "八ヶ岳に降った雨や雪は、火山の地層を何年もかけてくぐり、谷で湧く。地中を長くくぐった水は、気の目線では角が取れた柔らかい水。",
    "岩の割れ目から水が出てくる場所は、地の気が表に出てくる口でもある。苔がびっしり育っているのは、その気が絶えず湿り気を運んでいるから。"
-  ]
+  ],
+  "parking_short": "15〜20台"
  },
  {
   "kami": [],
@@ -5416,18 +5486,23 @@
  {
   "kami": [],
   "goshuin": "確認中",
-  "hours": "確認中",
-  "fee": "確認中",
-  "tel": "",
-  "tel_label": "",
+  "hours": "散策自由（12月1日〜4月28日は冬期閉鎖）",
+  "fee": "散策自由",
+  "tel": "0553-22-1111",
+  "tel_label": "山梨市観光課",
   "official": "",
-  "parking": "確認中",
+  "parking": "60台（紅葉時期の土日祝は一部有料）",
   "car": "",
   "stay": [],
   "food": [],
   "local": "",
-  "sources": [],
-  "checked": "",
+  "sources": [
+   {
+    "title": "るるぶ&more.",
+    "url": "https://rurubu.jp/andmore/spot/80017840"
+   }
+  ],
+  "checked": "2026-12-01",
   "visited": null,
   "impression": null,
   "photos": [],
@@ -5467,7 +5542,8 @@
   "ki_reason": [
    "源流部の水は、気の目線では「生まれたての水」。森が受け止めた雨が岩の間からしみ出し、まだ何にも触れていない状態で流れてくる。",
    "釜は水が回り、溜まり、また落ちていく場所。そこでは気が一度とどまって整えられる。五段の釜が続くこの滝は、その繰り返しを目で見せてくれる。"
-  ]
+  ],
+  "parking_short": "60台"
  },
  {
   "kami": [],
@@ -5655,18 +5731,23 @@
  {
   "kami": [],
   "goshuin": "確認中",
-  "hours": "確認中",
-  "fee": "確認中",
-  "tel": "",
+  "hours": "境内自由（札所は9〜17時）",
+  "fee": "無料",
+  "tel": "055-287-2011",
   "tel_label": "",
   "official": "",
-  "parking": "確認中",
+  "parking": "100台（無料）",
   "car": "",
   "stay": [],
   "food": [],
   "local": "",
-  "sources": [],
-  "checked": "",
+  "sources": [
+   {
+    "title": "るるぶ&more.",
+    "url": "https://rurubu.jp/andmore/spot/80017754"
+   }
+  ],
+  "checked": "2026-12-01",
   "visited": null,
   "impression": null,
   "photos": [],
@@ -5706,23 +5787,29 @@
   "ki_reason": [
    "山頂の巨岩を御神体とする信仰は、山そのものを気の源として仰ぐ古い形。金峰山の五丈石は、遠くからでも見える目印として、昔から人の祈りを集めてきた。",
    "この一帯は水晶を産する。水晶は気の目線では、気を澄ませ、増やす石。昇仙峡の白い岩もこの社も、同じ澄んだ山の気の上に立っている。"
-  ]
+  ],
+  "parking_short": "100台"
  },
  {
   "kami": [],
   "goshuin": "確認中",
-  "hours": "確認中",
-  "fee": "確認中",
-  "tel": "",
-  "tel_label": "",
+  "hours": "散策自由",
+  "fee": "散策自由",
+  "tel": "055-287-2555",
+  "tel_label": "昇仙峡観光協会",
   "official": "",
-  "parking": "確認中",
+  "parking": "200台（市営・県営の駐車場）",
   "car": "",
   "stay": [],
   "food": [],
   "local": "",
-  "sources": [],
-  "checked": "",
+  "sources": [
+   {
+    "title": "るるぶ&more.",
+    "url": "https://rurubu.jp/andmore/spot/80017751"
+   }
+  ],
+  "checked": "2026-12-01",
   "visited": null,
   "impression": null,
   "photos": [],
@@ -5763,7 +5850,8 @@
    "花崗岩は気の目線では「硬く、澄んだ岩」。水晶を産したこの一帯の岩は、水に洗われ続けて角が立ち、白く光る。そういう岩に挟まれた谷は、気が散らばらずに一本の筋になって流れる。",
    "金峰山から下りてくる水が、仙娥滝で一気に落ち、渓谷を走る。奥へ進むほど水の勢いが増すので、歩く人の気もだんだん上へ持ち上げられていく。"
   ],
-  "wd_name": "昇仙峡"
+  "wd_name": "昇仙峡",
+  "parking_short": "200台"
  },
  {
   "kami": [],
@@ -5885,18 +5973,23 @@
  {
   "kami": [],
   "goshuin": "確認中",
-  "hours": "確認中",
-  "fee": "確認中",
-  "tel": "",
+  "hours": "境内自由",
+  "fee": "境内自由",
+  "tel": "0555-76-7186",
   "tel_label": "",
   "official": "",
-  "parking": "確認中",
+  "parking": "40台（無料）",
   "car": "",
   "stay": [],
   "food": [],
   "local": "",
-  "sources": [],
-  "checked": "",
+  "sources": [
+   {
+    "title": "るるぶ&more.",
+    "url": "https://rurubu.jp/andmore/spot/80043702"
+   }
+  ],
+  "checked": "2026-12-01",
   "visited": null,
   "impression": null,
   "photos": [],
@@ -5936,7 +6029,8 @@
   "ki_reason": [
    "噴火という大きな火の気を鎮めるために建てられた社は、気の目線では「鎮めの場」。千年以上、火を静める祈りが続いてきた土地には、その静けさが積もっている。",
    "七本の大杉は、富士の地下を流れる水を吸い上げて育ってきた。木が大きいほど、地の気と天の気をつなぐ柱としての力が強くなる。"
-  ]
+  ],
+  "parking_short": "40台"
  },
  {
   "id": "kitaguchi-hongu",
@@ -6011,18 +6105,23 @@
  {
   "kami": [],
   "goshuin": "確認中",
-  "hours": "確認中",
-  "fee": "確認中",
-  "tel": "",
+  "hours": "9〜17時（季節で変動、12〜3月は不定休）",
+  "fee": "入洞 大人350円・子供200円",
+  "tel": "0555-85-2300",
   "tel_label": "",
   "official": "",
-  "parking": "確認中",
+  "parking": "150台（無料）",
   "car": "",
   "stay": [],
   "food": [],
   "local": "",
-  "sources": [],
-  "checked": "",
+  "sources": [
+   {
+    "title": "るるぶ&more.",
+    "url": "https://rurubu.jp/andmore/spot/80018424"
+   }
+  ],
+  "checked": "2026-12-01",
   "visited": null,
   "impression": null,
   "photos": [],
@@ -6062,7 +6161,8 @@
    "溶岩は火の気が冷えて固まったもの。その上に何百年もかけて苔が生え、木が根を張った。火の気を、森が時間をかけて鎮めてきた場所といえる。",
    "溶岩の小さな穴が音を吸うので、森の中は驚くほど静か。外の音が届かない場所では、人の気も外に向かわず、内側に戻ってくる。"
   ],
-  "wd_name": "富岳風穴"
+  "wd_name": "富岳風穴",
+  "parking_short": "150台"
  },
  {
   "id": "oshino-hakkai",
@@ -6137,18 +6237,23 @@
  {
   "kami": [],
   "goshuin": "確認中",
-  "hours": "確認中",
-  "fee": "確認中",
-  "tel": "",
-  "tel_label": "",
+  "hours": "奥宮の社務所 10〜15時（5〜10月ごろ、荒天時を除く）",
+  "fee": "参拝自由",
+  "tel": "0555-24-0932",
+  "tel_label": "新屋山神社本宮",
   "official": "",
-  "parking": "確認中",
+  "parking": "奥宮に駐車スペースあり（台数は記載なし）",
   "car": "",
   "stay": [],
   "food": [],
   "local": "",
-  "sources": [],
-  "checked": "",
+  "sources": [
+   {
+    "title": "るるぶ&more.",
+    "url": "https://rurubu.jp/andmore/spot/80017796"
+   }
+  ],
+  "checked": "2026-12-01",
   "visited": null,
   "impression": null,
   "photos": [],
@@ -6185,7 +6290,8 @@
   "ki_reason": [
    "富士山は気の目線では、巨大な気の柱。その裾野の北側、山から下りてくる気がまだ強いうちに受け止める位置に、この社はある。",
    "山の神は、木を切り、炭を焼き、山で生きる人の暮らしを支える神。働いて糧を得ることそのものを守る神だから、仕事の気が集まりやすい。"
-  ]
+  ],
+  "parking_short": "奥宮に駐車スペースあり"
  },
  {
   "kami": [],
@@ -6262,18 +6368,23 @@
  {
   "kami": [],
   "goshuin": "確認中",
-  "hours": "確認中",
-  "fee": "確認中",
-  "tel": "",
+  "hours": "養老公園 9〜17時（火曜休、祝日の場合は翌日。滝方面は休園日も来園可、12/29〜1/3を除く）",
+  "fee": "入園無料（施設により異なる）",
+  "tel": "0584-32-0501",
   "tel_label": "",
   "official": "",
-  "parking": "確認中",
+  "parking": "1000台、無料（民営駐車場は有料）",
   "car": "",
   "stay": [],
   "food": [],
   "local": "",
-  "sources": [],
-  "checked": "",
+  "sources": [
+   {
+    "title": "るるぶ&more.",
+    "url": "https://rurubu.jp/andmore/spot/80021432"
+   }
+  ],
+  "checked": "2026-12-01",
   "visited": null,
   "impression": null,
   "photos": [],
@@ -6312,7 +6423,8 @@
   "ki_reason": [
    "年号まで変えたという伝説は、この滝の水が昔から特別なものとして扱われてきた証。人の祈りが長く向けられた水には、その思いの層が重なっている。",
    "養老山地は濃尾平野に突き出た山。平野から見上げる山の水が、里に向かって落ちてくる位置にある。山の気を里へ届ける口のような滝。"
-  ]
+  ],
+  "parking_short": "1000台"
  },
  {
   "id": "fujisan-hongu",
