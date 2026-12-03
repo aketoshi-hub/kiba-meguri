@@ -7673,18 +7673,23 @@
  {
   "kami": [],
   "goshuin": "確認中",
-  "hours": "確認中",
-  "fee": "確認中",
-  "tel": "",
-  "tel_label": "",
+  "hours": "散策自由",
+  "fee": "散策自由",
+  "tel": "078-351-2414",
+  "tel_label": "神戸市水道局浄水管理センター",
   "official": "",
-  "parking": "確認中",
+  "parking": "専用駐車場なし",
   "car": "",
   "stay": [],
   "food": [],
   "local": "",
-  "sources": [],
-  "checked": "",
+  "sources": [
+   {
+    "title": "るるぶ&more.",
+    "url": "https://rurubu.jp/andmore/spot/80029362"
+   }
+  ],
+  "checked": "2026-12-01",
   "visited": null,
   "impression": null,
   "photos": [],
@@ -7723,7 +7728,8 @@
   "ki_reason": [
    "六甲の山は花崗岩でできている。花崗岩を通った水は澄み、この水は昔から神戸の名水として知られてきた。",
    "都市と山がこれほど近い場所では、山の気がまっすぐ街へ流れ込む。その入り口にあたるのがこの滝。"
-  ]
+  ],
+  "parking_short": "専用駐車場なし"
  },
  {
   "id": "isonokami-jingu",
@@ -9498,18 +9504,23 @@
  {
   "kami": [],
   "goshuin": "確認中",
-  "hours": "確認中",
-  "fee": "確認中",
-  "tel": "",
-  "tel_label": "",
+  "hours": "8時30分〜17時15分（最終受付16時30分）、無休",
+  "fee": "入園 大人600円、小・中学生300円",
+  "tel": "0867-44-2701",
+  "tel_label": "神庭の滝自然公園管理事務所",
   "official": "",
-  "parking": "確認中",
+  "parking": "77台（ほかバス3台）",
   "car": "",
   "stay": [],
   "food": [],
   "local": "",
-  "sources": [],
-  "checked": "",
+  "sources": [
+   {
+    "title": "るるぶ&more.",
+    "url": "https://rurubu.jp/andmore/spot/80034064"
+   }
+  ],
+  "checked": "2026-12-01",
   "visited": null,
   "impression": null,
   "photos": [],
@@ -9549,23 +9560,31 @@
   "ki_reason": [
    "幅の広い大滝は、気を面で押し出す。高さと幅を併せ持つ滝は、量で気を圧倒する。",
    "神の名を冠した地名は、古くからそこが特別な場所として扱われてきたしるし。滝を中心に谷全体が囲まれた地形は、気を溜めて逃がさない。"
-  ]
+  ],
+  "large": "可",
+  "large_note": "るるぶ&more.の駐車場情報にバス3台分の駐車スペースの記載あり。",
+  "parking_short": "77台"
  },
  {
   "kami": [],
   "goshuin": "確認中",
-  "hours": "確認中",
-  "fee": "確認中",
-  "tel": "",
-  "tel_label": "",
+  "hours": "見学自由",
+  "fee": "見学自由",
+  "tel": "0854-40-1054",
+  "tel_label": "雲南市観光振興課",
   "official": "",
-  "parking": "確認中",
+  "parking": "38台（ほかマイクロバス用3台）",
   "car": "",
   "stay": [],
   "food": [],
   "local": "",
-  "sources": [],
-  "checked": "",
+  "sources": [
+   {
+    "title": "るるぶ&more.",
+    "url": "https://rurubu.jp/andmore/spot/80033484"
+   }
+  ],
+  "checked": "2026-12-01",
   "visited": null,
   "impression": null,
   "photos": [],
@@ -9606,23 +9625,29 @@
    "岩屋は山の気が籠もる場所。そこに滝の水が幕のようにかかると、外と内がはっきり分かれた気の器になる。",
    "出雲は神話の国。龍の名を持つ滝は、水の神としての龍の信仰と結びついてきた。滝の裏に立つことは、龍の懐に入ることでもある。"
   ],
-  "wd_name": "龍頭が滝"
+  "wd_name": "龍頭が滝",
+  "parking_short": "38台"
  },
  {
   "kami": [],
   "goshuin": "確認中",
-  "hours": "確認中",
-  "fee": "確認中",
-  "tel": "",
-  "tel_label": "",
+  "hours": "周辺自由",
+  "fee": "周辺自由",
+  "tel": "0824-55-2111",
+  "tel_label": "三次市作木支所",
   "official": "",
-  "parking": "確認中",
+  "parking": "専用駐車場なし",
   "car": "",
   "stay": [],
   "food": [],
   "local": "",
-  "sources": [],
-  "checked": "",
+  "sources": [
+   {
+    "title": "るるぶ&more.",
+    "url": "https://rurubu.jp/andmore/spot/80034599"
+   }
+  ],
+  "checked": "2026-12-01",
   "visited": null,
   "impression": null,
   "photos": [],
@@ -9660,7 +9685,8 @@
   "ki_reason": [
    "中国山地は緩やかな山並みが続くが、ところどころに深い谷を刻む。その谷の一番深いところに、山の気が集まって落ちる。",
    "三段の滝は、気が段階を踏んで強まる形。最上段の細い流れが、下の段で幅を増していく。小さな決心が大きな行動に変わっていく様子に重なる。"
-  ]
+  ],
+  "parking_short": "専用駐車場なし"
  },
  {
   "id": "kibitsu-jinja",
@@ -10085,18 +10111,23 @@
  {
   "kami": [],
   "goshuin": "確認中",
-  "hours": "確認中",
-  "fee": "確認中",
-  "tel": "",
-  "tel_label": "",
+  "hours": "周辺自由",
+  "fee": "周辺自由",
+  "tel": "088-676-1118",
+  "tel_label": "神山町産業観光課",
   "official": "",
-  "parking": "確認中",
+  "parking": "25台",
   "car": "",
   "stay": [],
   "food": [],
   "local": "",
-  "sources": [],
-  "checked": "",
+  "sources": [
+   {
+    "title": "るるぶ&more.",
+    "url": "https://rurubu.jp/andmore/spot/80035719"
+   }
+  ],
+  "checked": "2026-12-01",
   "visited": null,
   "impression": null,
   "photos": [],
@@ -10136,7 +10167,8 @@
   "ki_reason": [
    "雨乞いは、水を司る龍神への祈り。日照りのたびに祈りが向けられた滝は、水を呼ぶ場として気が重ねられてきた。",
    "雄滝と雌滝が並ぶ形は、陰陽の釣り合い。乾きと潤い、動と静が整う場所。"
-  ]
+  ],
+  "parking_short": "25台"
  },
  {
   "id": "ishizuchi-jinja",
@@ -10343,18 +10375,23 @@
  {
   "kami": [],
   "goshuin": "確認中",
-  "hours": "確認中",
-  "fee": "確認中",
-  "tel": "",
-  "tel_label": "",
+  "hours": "散策自由、無休",
+  "fee": "無料",
+  "tel": "089-964-4414",
+  "tel_label": "東温市産業創出課",
   "official": "",
-  "parking": "確認中",
+  "parking": "31台（うち大型バス2台）、ほか有料駐車場あり300円",
   "car": "",
   "stay": [],
   "food": [],
   "local": "",
-  "sources": [],
-  "checked": "",
+  "sources": [
+   {
+    "title": "るるぶ&more.",
+    "url": "https://rurubu.jp/andmore/spot/80036898"
+   }
+  ],
+  "checked": "2026-12-01",
   "visited": null,
   "impression": null,
   "photos": [],
@@ -10394,23 +10431,31 @@
   "ki_reason": [
    "四国山地の北側、石鎚山系に連なる山の水が、深い谷を落ちる。四国の山の気は荒々しく、滝はその荒さを素直に見せる。",
    "人が言葉を残したくなる場所は、感覚が動く場所。気が動くと感覚が開き、言葉が生まれる。"
-  ]
+  ],
+  "large": "可",
+  "large_note": "るるぶ&more.の駐車場情報に大型バス2台分の駐車スペースの記載あり。",
+  "parking_short": "31台"
  },
  {
   "kami": [],
   "goshuin": "確認中",
-  "hours": "確認中",
-  "fee": "確認中",
-  "tel": "",
-  "tel_label": "",
+  "hours": "見学自由、無休",
+  "fee": "見学自由",
+  "tel": "0884-76-3050",
+  "tel_label": "海陽町観光協会",
   "official": "",
-  "parking": "確認中",
+  "parking": "30台",
   "car": "",
   "stay": [],
   "food": [],
   "local": "",
-  "sources": [],
-  "checked": "",
+  "sources": [
+   {
+    "title": "るるぶ&more.",
+    "url": "https://rurubu.jp/andmore/spot/80035760"
+   }
+  ],
+  "checked": "2026-12-01",
   "visited": null,
   "impression": null,
   "photos": [],
@@ -10451,7 +10496,8 @@
    "岩に囲まれた空間に滝が落ちる地形は、気が渦を巻いて溜まる。音が反響するのも、気が逃げずにこもっている証拠。",
    "滝そのものを神として祀る信仰は、古い自然崇拝の形。人が滝を神と見た理由は、この場に立つとすぐにわかる。"
   ],
-  "wd_name": "轟の滝"
+  "wd_name": "轟の滝",
+  "parking_short": "30台"
  },
  {
   "kami": [],
@@ -10584,18 +10630,23 @@
  {
   "kami": [],
   "goshuin": "確認中",
-  "hours": "確認中",
-  "fee": "確認中",
-  "tel": "",
-  "tel_label": "",
+  "hours": "園内自由",
+  "fee": "園内自由",
+  "tel": "0889-26-1164",
+  "tel_label": "越知町企画課",
   "official": "",
-  "parking": "確認中",
+  "parking": "4台",
   "car": "",
   "stay": [],
   "food": [],
   "local": "",
-  "sources": [],
-  "checked": "",
+  "sources": [
+   {
+    "title": "るるぶ&more.",
+    "url": "https://rurubu.jp/andmore/spot/80037522"
+   }
+  ],
+  "checked": "2026-12-01",
   "visited": null,
   "impression": null,
   "photos": [],
@@ -10633,7 +10684,8 @@
   "ki_reason": [
    "仁淀川は透明度の高い川として知られる。その支流の山奥の水は、気の目線ではさらに澄んだ、生まれたての水。",
    "まっすぐ落ちる一本の滝は、気の筋が乱れない。細いけれど確かな流れが、見ている人の気の筋も整える。"
-  ]
+  ],
+  "parking_short": "4台"
  },
  {
   "id": "mikurodo",
@@ -11176,18 +11228,23 @@
  {
   "kami": [],
   "goshuin": "確認中",
-  "hours": "確認中",
-  "fee": "確認中",
-  "tel": "",
-  "tel_label": "",
+  "hours": "8〜17時、無休",
+  "fee": "散策自由",
+  "tel": "0978-34-4839",
+  "tel_label": "宇佐市観光協会安心院部会",
   "official": "",
-  "parking": "確認中",
+  "parking": "50台、普通車300円",
   "car": "",
   "stay": [],
   "food": [],
   "local": "",
-  "sources": [],
-  "checked": "",
+  "sources": [
+   {
+    "title": "るるぶ&more.",
+    "url": "https://rurubu.jp/andmore/spot/80040910"
+   }
+  ],
+  "checked": "2026-12-01",
   "visited": null,
   "impression": null,
   "photos": [],
@@ -11226,7 +11283,8 @@
   "ki_reason": [
    "垂直の岩壁は溶結凝灰岩。火山の噴出物が固まった岩が、縦に切れて壁になった。気の目線では、上下にまっすぐ気を通す地形。",
    "一直線に落ちる滝は、気が一切寄り道しない。迷いがある人ほど、その潔さに打たれる。"
-  ]
+  ],
+  "parking_short": "50台"
  },
  {
   "kami": [],
@@ -12050,18 +12108,23 @@
  {
   "kami": [],
   "goshuin": "確認中",
-  "hours": "確認中",
-  "fee": "確認中",
-  "tel": "",
-  "tel_label": "",
+  "hours": "見学自由",
+  "fee": "見学自由",
+  "tel": "0986-38-2460",
+  "tel_label": "都城観光協会",
   "official": "",
-  "parking": "確認中",
+  "parking": "165台",
   "car": "",
   "stay": [],
   "food": [],
   "local": "",
-  "sources": [],
-  "checked": "",
+  "sources": [
+   {
+    "title": "るるぶ&more.",
+    "url": "https://rurubu.jp/andmore/spot/80041346"
+   }
+  ],
+  "checked": "2026-12-01",
   "visited": null,
   "impression": null,
   "photos": [],
@@ -12100,7 +12163,8 @@
   "ki_reason": [
    "甌穴は、石が流れに乗ってぐるぐる回り、岩を少しずつ削ってできる穴。水と石が渦を巻き続けた跡は、気が渦を巻いて集まる場所の目印。",
    "幅の広い大滝は、気を面で送り出す。渦で集めた気を、滝が大きく放つ。集めて放つ、そのくり返しがこの場所の気。"
-  ]
+  ],
+  "parking_short": "165台"
  },
  {
   "id": "kirishima-jingu",

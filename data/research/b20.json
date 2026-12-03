@@ -1,0 +1,116 @@
+{
+"nunobiki": {
+"hours": "散策自由",
+"fee": "散策自由",
+"parking": "専用駐車場なし",
+"tel": "078-351-2414",
+"tel_label": "神戸市水道局浄水管理センター",
+"parking_short": "専用駐車場なし",
+"sources": [
+"https://rurubu.jp/andmore/spot/80029362"
+]
+},
+"kanba": {
+"hours": "8時30分〜17時15分（最終受付16時30分）、無休",
+"fee": "入園 大人600円、小・中学生300円",
+"parking": "77台（ほかバス3台）",
+"large": "可",
+"large_note": "るるぶ&more.の駐車場情報にバス3台分の駐車スペースの記載あり。",
+"tel": "0867-44-2701",
+"tel_label": "神庭の滝自然公園管理事務所",
+"parking_short": "77台",
+"sources": [
+"https://rurubu.jp/andmore/spot/80034064"
+]
+},
+"ryuzugataki": {
+"hours": "見学自由",
+"fee": "見学自由",
+"parking": "38台（ほかマイクロバス用3台）",
+"tel": "0854-40-1054",
+"tel_label": "雲南市観光振興課",
+"parking_short": "38台",
+"sources": [
+"https://rurubu.jp/andmore/spot/80033484"
+]
+},
+"joseidaki": {
+"hours": "周辺自由",
+"fee": "周辺自由",
+"parking": "専用駐車場なし",
+"tel": "0824-55-2111",
+"tel_label": "三次市作木支所",
+"parking_short": "専用駐車場なし",
+"sources": [
+"https://rurubu.jp/andmore/spot/80034599"
+]
+},
+"amagoi": {
+"hours": "周辺自由",
+"fee": "周辺自由",
+"parking": "25台",
+"tel": "088-676-1118",
+"tel_label": "神山町産業観光課",
+"parking_short": "25台",
+"sources": [
+"https://rurubu.jp/andmore/spot/80035719"
+]
+},
+"otaru-kochi": {
+"hours": "園内自由",
+"fee": "園内自由",
+"parking": "4台",
+"tel": "0889-26-1164",
+"tel_label": "越知町企画課",
+"parking_short": "4台",
+"sources": [
+"https://rurubu.jp/andmore/spot/80037522"
+]
+},
+"shiroi-taki": {
+"hours": "散策自由、無休",
+"fee": "無料",
+"parking": "31台（うち大型バス2台）、ほか有料駐車場あり300円",
+"large": "可",
+"large_note": "るるぶ&more.の駐車場情報に大型バス2台分の駐車スペースの記載あり。",
+"tel": "089-964-4414",
+"tel_label": "東温市産業創出課",
+"parking_short": "31台",
+"sources": [
+"https://rurubu.jp/andmore/spot/80036898"
+]
+},
+"higashishiiya": {
+"hours": "8〜17時、無休",
+"fee": "散策自由",
+"parking": "50台、普通車300円",
+"tel": "0978-34-4839",
+"tel_label": "宇佐市観光協会安心院部会",
+"parking_short": "50台",
+"sources": [
+"https://rurubu.jp/andmore/spot/80040910"
+]
+},
+"todoroki-tokushima": {
+"hours": "見学自由、無休",
+"fee": "見学自由",
+"parking": "30台",
+"tel": "0884-76-3050",
+"tel_label": "海陽町観光協会",
+"parking_short": "30台",
+"sources": [
+"https://rurubu.jp/andmore/spot/80035760"
+]
+},
+"sekinoo": {
+"hours": "見学自由",
+"fee": "見学自由",
+"parking": "165台",
+"tel": "0986-38-2460",
+"tel_label": "都城観光協会",
+"parking_short": "165台",
+"sources": [
+"https://rurubu.jp/andmore/spot/80041346"
+]
+}
+}
