@@ -20,6 +20,8 @@ MIENAI_URL = "https://mienai-health.pages.dev"
 SALON_URL = "https://yoor.jp/door/QigongForest"
 LINE_URL = "https://lin.ee/RR93wuL"
 NOTE_URL = "https://note.com/qigongforest"
+MICHI_CAMP_URL = "https://michi-camp.pages.dev"
+INDEXNOW_KEY = "5cfa8a45ed8a4dcca698707ee8415c7b"
 HULALI_BOX = f"""<section class="blk hulali"><h2>気場から帰ったあとに</h2>
 <p>気場で受け取ったものは、家に帰って三日もすると薄れる。僕はそれを、日々の気功でつなぎ直してきた。旅は入口で、続けるのは毎日の稽古のほうだ。</p>
 <p>HULALIのオンラインサロンでは、その稽古を一緒にやっている。ベーシックは月3,000円で、15分の同時遠隔気功がつく。じっくり話したい人には、個人のオンライン面談つきのKiパーソナル（月9,800円）がある。合うかどうかは、一度のぞいて自分で決めればいい。</p>
@@ -156,6 +158,7 @@ background:radial-gradient(90% 120% at 100% 0%,#7a5aa6 0%,transparent 55%),radia
 .explain div{background:var(--card);border:1px solid var(--line);border-top:4px solid var(--c);border-radius:14px;padding:14px 16px;font-size:14px}
 .explain h3{font-family:"Noto Serif JP",serif;font-size:17px;margin:0 0 6px;color:var(--c)}
 .explain p{margin:0}
+a.chip{text-decoration:none;color:inherit}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:18px}
 .card{background:var(--card);border:1px solid var(--line);border-bottom:4px solid var(--c,var(--line));border-radius:16px;overflow:hidden;text-decoration:none;color:var(--ink);
 display:flex;flex-direction:column;transition:transform .15s,box-shadow .15s}
@@ -246,15 +249,16 @@ def page(title: str, body: str, *, path: str, desc: str, nav: str = "", extra_he
     return f"""<!doctype html><html lang="ja"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{e(full_title)}</title><meta name="description" content="{e(desc)}">
-<link rel="canonical" href="{SITE_URL}/{path}">
+<link rel="canonical" href="{SITE_URL}/{urllib.parse.quote(path)}">
+<link rel="alternate" type="application/rss+xml" title="{SITE_NAME}" href="{SITE_URL}/feed.xml">
 <meta property="og:title" content="{e(full_title)}"><meta property="og:description" content="{e(desc)}">
-<meta property="og:type" content="website"><meta property="og:url" content="{SITE_URL}/{path}">
+<meta property="og:type" content="website"><meta property="og:url" content="{SITE_URL}/{urllib.parse.quote(path)}">
 {ROBOTS_META}{FONTS}<style>{CSS}</style>{extra_head}</head><body>
 <header class="site"><div class="in"><a class="logo" href="{base}">{SITE_NAME}<small>{TAGLINE}</small></a><nav class="main">{navh}</nav></div></header>
 <main>{body}</main>
 <footer>{SITE_NAME}　運営：気場めぐり編集部（運営協力：HULALI）<br>
 掲載情報は確認日時点のものです。参拝時間や御朱印の受付は変わることがあるので、出かける前に電話か公式で確かめてください。<br>
-<a href="{MIENAI_URL}">姉妹サイト ミエナイ健康アーカイブ</a>　<a href="{SALON_URL}" target="_blank" rel="noopener">HULALI オンラインサロン</a>　<a href="{LINE_URL}" target="_blank" rel="noopener">公式LINE</a></footer>
+<a href="{base}sagasu/">県・ご利益・由来から探す</a>　<a href="{MIENAI_URL}">姉妹サイト ミエナイ健康アーカイブ</a>　<a href="{MICHI_CAMP_URL}/">姉妹サイト くるま旅 道の駅しるべ</a>　<a href="{SALON_URL}" target="_blank" rel="noopener">HULALI オンラインサロン</a>　<a href="{LINE_URL}" target="_blank" rel="noopener">公式LINE</a></footer>
 </body></html>"""
 
 
@@ -364,6 +368,7 @@ def build_index(spots: list[dict]) -> str:
 <p class="count"><b id="n">{len(spots)}</b> か所<button class="reset" id="reset" style="display:none">条件をすべて外す</button></p>
 <div class="grid" id="grid">{cards}</div>
 <p class="note" id="none" style="display:none">この組み合わせに合う場所はまだない。条件を一つ外してみてほしい。</p>
+<section class="blk" style="margin-top:28px"><h2>県・ご利益・由来から探す</h2><div class="chips">{"".join(f'<a class="chip" href="{tax_href(k, v, "")}">{e(v)}</a>' for k, v in [("kigan", x) for x in kigans] + [("origin", x) for x in origins] + [("pref", x) for x in prefs])}</div><p style="margin-top:8px"><a href="sagasu/">すべての探し方を見る</a></p></section>
 <script>
 (function(){{const bs=[...document.querySelectorAll('#hs .bg')];if(bs.length<2)return;let i=0;
  setInterval(()=>{{bs[i].classList.remove('on');i=(i+1)%bs.length;const b=bs[i];b.classList.add('on');
@@ -426,6 +431,43 @@ MICHI = _clean(_load_points("michinoeki"), "michinoeki")
 ONSEN = _clean(_load_points("onsen"), "onsen")
 
 
+MC = json.loads((ROOT / "data" / "michi_camp.json").read_text(encoding="utf-8")) if (ROOT / "data" / "michi_camp.json").exists() else []
+
+# 切り口ページ：/pref/県名/ /kigan/祈願/ /origin/由来/ /kind/種類/
+TAX = [("pref", "都道府県"), ("kind", "種類"), ("kigan", "伝わるご利益"), ("origin", "由来")]
+
+
+def tax_vals(s: dict, key: str) -> list[str]:
+    if key == "pref":
+        return [s["pref"]]
+    if key == "kind":
+        return [kind_group(s.get("kind", ""))]
+    if key == "kigan":
+        return list(s["kigan"])
+    return list(s["origin_tags"])
+
+
+def tax_path(key: str, v: str) -> str:
+    return f"{key}/{v}/"
+
+
+def tax_href(key: str, v: str, base: str) -> str:
+    return f"{base}{key}/{urllib.parse.quote(v)}/"
+
+
+def tax_title(key: str, v: str) -> str:
+    if key == "pref":
+        return f"{v}のパワースポット・気場"
+    if key == "kigan":
+        return {"心を整えたい": "心を整えたいときに行くパワースポット", "決断の前に": "決断の前に行くパワースポット",
+                "交通・旅の安全": "交通・旅の安全のパワースポット"}.get(v, f"{v}のパワースポット")
+    return f"{v}のパワースポット"
+
+
+def tax_link(key: str, v: str, base: str, style: str = "") -> str:
+    return f'<a class="pill" href="{tax_href(key, v, base)}"{style}>{e(v)}</a>'
+
+
 def km(a_lat, a_lng, b_lat, b_lng) -> float:
     import math
     r = 6371.0
@@ -442,7 +484,9 @@ def nearest(s: dict, pts: list[dict], n: int, limit: float) -> list[tuple[float,
 
 def nearby_html(s: dict) -> str:
     rows = []
-    for label, pts, n, lim in (("道の駅", MICHI, 2, 30), ("温泉", ONSEN, 2, 25)):
+    for d, p in (nearest(s, MC, 2, 30) if MC else []):
+        rows.append(f'<li><a href="{MICHI_CAMP_URL}/s/{p["sid"]}/" target="_blank" rel="noopener">{e(p["name"])}</a>　<span class="note">直線で約{d:.0f}km・温泉や犬連れ情報は道の駅しるべで</span></li>')
+    for label, pts, n, lim in ((("道の駅", MICHI, 2, 30),) if not MC else ()) + (("温泉", ONSEN, 2, 25),):
         for d, p in nearest(s, pts, n, lim):
             q = urllib.parse.quote(p["name"])
             pill = "" if p["name"].startswith(label) else f'<span class="pill">{label}</span>'
@@ -452,7 +496,7 @@ def nearby_html(s: dict) -> str:
     return '<p><b>近くの道の駅・温泉</b>　<span class="note">位置は © OpenStreetMap contributors。車中泊の可否や営業は各施設で確認を</span></p><ul class="plain">' + "".join(rows) + "</ul>"
 
 
-def build_spot(s: dict) -> str:
+def build_spot(s: dict, spots: list[dict]) -> str:
     lab, cls = status_label(s)
     story = "".join(f"<p>{e(p)}</p>" for p in s["story"])
     imp = ""
@@ -463,9 +507,17 @@ def build_spot(s: dict) -> str:
     food = "".join((f"<li><a href='{e(x['url'])}' target='_blank' rel='noopener'><b>{e(x['name'])}</b></a>" if x.get("url") else f"<li><b>{e(x['name'])}</b>") + f"　<span class='note'>{e(x['note'])}</span></li>" for x in s["food"]) or "<li class='note'>確認中</li>"
     src = "".join(f'<li><a href="{e(x["url"])}" rel="noopener" target="_blank">{e(x["title"])}</a></li>' for x in s["sources"])
     kami = "、".join(s["kami"])
-    tags = "".join(f'<span class="pill">{e(t)}</span>' for t in s["origin_tags"])
+    tags = "".join(tax_link("origin", t, "../../") for t in s["origin_tags"])
     kis = "".join(f'<span class="pill" style="background:#f3e6c8">{e(t)}</span>' for t in s["ki_tags"])
-    kigan = "".join(f'<span class="pill">{e(t)}</span>' for t in s["kigan"])
+    kigan = "".join(tax_link("kigan", t, "../../") for t in s["kigan"])
+    others = [x for x in spots if x["id"] != s["id"]]
+    near = nearest(s, others, 4, 120)
+    near_html = ""
+    if near:
+        lis = "".join(f'<li><a href="../{x["id"]}/"><b>{e(x["name"])}</b></a>　<span class="note">{e(x["pref"])}・{e(x.get("kind", ""))}・直線で約{d:.0f}km</span></li>' for d, x in near)
+        near_html = (f'<section class="blk"><h2>近くの気場</h2><ul class="plain">{lis}</ul>'
+                     f'<p style="margin-top:8px"><a href="{tax_href("pref", s["pref"], "../../")}">{e(s["pref"])}の気場をすべて見る</a>　'
+                     f'<a href="{tax_href("kind", kind_group(s.get("kind", "")), "../../")}">{e(kind_group(s.get("kind", "")))}の気場をもっと見る</a></p></section>')
     if s.get("tel"):
         telbtn = f'<a class="btn" href="{tel_href(s["tel"])}">電話する</a>'
         telnote = f'<p class="note">電話先：{e(s["tel_label"])}（{e(s["tel"])}）</p>'
@@ -510,23 +562,99 @@ def build_spot(s: dict) -> str:
 {f'<p class="note">{e(s["large_note"])}</p>' if s.get("large_note") else ""}
 {f'<p><b>近くで泊まる・停める</b></p><ul class="plain">{stay}</ul>' if s["stay"] or not nearby_html(s) else ""}{nearby_html(s)}</section>
 <section class="blk"><h2>近くで食べる・買う</h2><ul class="plain">{food}</ul>{f'<p style="margin-top:10px"><b>あわせて</b>　{e(s["local"])}</p>' if s['local'] else ""}</section>
+{near_html}
 {HULALI_BOX}
 <section class="blk sources"><h2>出典と確認日</h2><ul class="plain">{src}{wiki}</ul>{checked}</section>
 </div>
 <aside class="side"><dl>
-{f"<dt>御朱印</dt><dd>{e(s['goshuin'])}</dd>" if s.get("kind") in ("神社", "寺") or (s.get("goshuin") or "確認中") != "確認中" else ""}<dt>種類</dt><dd>{e(s.get("kind", ""))}</dd>
+{f"<dt>御朱印</dt><dd>{e(s['goshuin'])}</dd>" if s.get("kind") in ("神社", "寺") or (s.get("goshuin") or "確認中") != "確認中" else ""}<dt>種類</dt><dd><a href="{tax_href("kind", kind_group(s.get("kind", "")), "../../")}">{e(s.get("kind", ""))}</a></dd>
 <dt>参拝・授与の時間</dt><dd>{e(s['hours'])}</dd>
 <dt>料金</dt><dd>{e(s['fee'])}</dd>
 <dt>駐車場</dt><dd>{large_badge(s)}<br>{e(s.get('parking_short') or s['parking'])}</dd>
 <dt>よい時期</dt><dd>{e(s['best'])}</dd>
-<dt>住所</dt><dd>{e(s['address'])}</dd>
+<dt>住所</dt><dd><a href="{tax_href("pref", s["pref"], "../../")}">{e(s["pref"])}</a> {e(s['address'])}</dd>
 <dt>由来</dt><dd>{tags}</dd>
 <dt>伝わるご利益</dt><dd>{kigan}</dd>
 <dt>気の質（見立て）</dt><dd>{kis}</dd>
 </dl>
 <a class="mienai" href="{MIENAI_URL}"><small>姉妹サイト</small><br>ミエナイ健康アーカイブで、気と体の話を読む</a>
 </aside></div>"""
-    return page(s["name"], body, path=f"spots/{s['id']}/", desc=f"{s['name']}（{s['pref']}）。{s['lead']}", depth=2)
+    return page(s["name"], body, path=f"spots/{s['id']}/", desc=f"{s['name']}（{s['pref']}）。{s['lead']}", depth=2, extra_head=spot_ld(s))
+
+
+def abs_img(src: str) -> str:
+    return f"{SITE_URL}/{urllib.parse.quote(src)}"
+
+
+def spot_ld(s: dict) -> str:
+    """検索結果に場所として出るための構造化データ（JSON-LD）と、SNSで共有されたときの画像"""
+    url = f"{SITE_URL}/spots/{s['id']}/"
+    place = {"@context": "https://schema.org", "@type": ["TouristAttraction", "PlaceOfWorship"] if s.get("kind") in ("神社", "寺", "御嶽") else "TouristAttraction",
+             "name": s["name"], "description": s["lead"], "url": url,
+             "address": {"@type": "PostalAddress", "addressCountry": "JP", "addressRegion": s["pref"], "addressLocality": s.get("city", ""), "streetAddress": s.get("address", "")},
+             "geo": {"@type": "GeoCoordinates", "latitude": s["lat"], "longitude": s["lng"]}}
+    if s.get("official"):
+        place["sameAs"] = s["official"]
+    og = ""
+    if s.get("photos"):
+        place["image"] = [abs_img(x["src"]) for x in s["photos"][:3]]
+        og = f'<meta property="og:image" content="{abs_img(s["photos"][0]["src"])}"><meta name="twitter:card" content="summary_large_image">'
+    crumb = {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [
+        {"@type": "ListItem", "position": 1, "name": SITE_NAME, "item": f"{SITE_URL}/"},
+        {"@type": "ListItem", "position": 2, "name": s["pref"], "item": f"{SITE_URL}/{urllib.parse.quote(tax_path('pref', s['pref']))}"},
+        {"@type": "ListItem", "position": 3, "name": s["name"], "item": url}]}
+    ld = "".join(f'<script type="application/ld+json">{json.dumps(x, ensure_ascii=False)}</script>' for x in (place, crumb))
+    return og + ld
+
+
+def tax_groups(spots: list[dict]) -> dict[str, list[tuple[str, list[dict]]]]:
+    out = {}
+    for key, _ in TAX:
+        vals: dict[str, list[dict]] = {}
+        for s in spots:
+            for v in tax_vals(s, key):
+                if v:
+                    vals.setdefault(v, []).append(s)
+        if key == "pref":
+            order = sorted(vals, key=lambda x: PREF_ORDER.index(x) if x in PREF_ORDER else 99)
+        elif key == "kind":
+            order = [g for g, _ in KIND_GROUP if g in vals]
+        else:
+            order = sorted(vals, key=lambda x: -len(vals[x]))
+        out[key] = [(v, vals[v]) for v in order]
+    return out
+
+
+def build_tax(key: str, v: str, ss: list[dict], groups: dict) -> str:
+    base = "../../"
+    label = dict(TAX)[key]
+    title = tax_title(key, v)
+    ss = sorted(ss, key=lambda s: (PREF_ORDER.index(s["pref"]) if s["pref"] in PREF_ORDER else 99, s["name"]))
+    intro = {
+        "pref": f"{v}で、気の流れという目で選んだ場所を{len(ss)}か所。滝・山・巨石・森・社まで、なぜそこが気場なのかを一か所ずつ書いた。時間、駐車場と大型車の可否、近くの道の駅や温泉もそれぞれのページに。",
+        "kind": f"{v}の気場を全国から{len(ss)}か所。同じ{v}でも、気が澄む場所もあれば、満ちる場所、鎮まる場所もある。北から順に並べた。",
+        "kigan": f"昔から「{v}」のご利益が伝わる場所を{len(ss)}か所。ご利益は社寺や土地に伝わる話として載せている。効き目を約束するものではないので、行き先を選ぶ手がかりにしてほしい。",
+        "origin": f"「{v}」にまつわる由来や伝承を持つ場所を{len(ss)}か所。土地に根ざした話が、なぜそこが気場と呼ばれてきたかを教えてくれる。",
+    }[key]
+    extra = ""
+    if key == "pref" and v in PREF_ORDER:
+        extra = f'<p class="note"><a href="{MICHI_CAMP_URL}/area/{PREF_ORDER.index(v) + 1:02d}/" target="_blank" rel="noopener">{e(v)}の道の駅・RVパークを探す（姉妹サイト くるま旅 道の駅しるべ）</a></p>'
+    sib = "".join(f'<a class="chip{" on" if x == v else ""}" href="{tax_href(key, x, base)}">{e(x)}<small style="opacity:.6"> {len(xs)}</small></a>' for x, xs in groups[key])
+    cards = "".join(card(s, base) for s in ss)
+    body = f"""<div class="hero" style="padding-bottom:8px"><div class="note" style="margin-bottom:6px"><a href="{base}">トップ</a> › <a href="{base}sagasu/">探す</a> › {e(label)}</div><h1>{e(title)}</h1><p>{e(intro)}</p>{extra}</div>
+<div class="grid">{cards}</div>
+<section class="blk" style="margin-top:28px"><h2>ほかの{e(label)}で探す</h2><div class="chips">{sib}</div></section>"""
+    desc = f"{title}を{len(ss)}か所。" + "、".join(s["name"] for s in ss[:6]) + "など。気の目線の解説、駐車場、近くの道の駅つき。"
+    return page(title, body, path=tax_path(key, v), desc=desc, depth=2)
+
+
+def build_sagasu(groups: dict) -> str:
+    base = "../"
+    secs = "".join(f'<section class="blk"><h2>{e(label)}から探す</h2><div class="chips">'
+                   + "".join(f'<a class="chip" href="{tax_href(key, v, base)}">{e(v)}<small style="opacity:.6"> {len(xs)}</small></a>' for v, xs in groups[key])
+                   + "</div></section>" for key, label in TAX)
+    body = f'<div class="hero" style="padding-bottom:8px"><h1>県・ご利益・由来から探す</h1><p>行きたい県、伝わるご利益、土地の由来から気場を探せる。</p></div>{secs}'
+    return page("県・ご利益・由来から探す", body, path="sagasu/", desc="全国のパワースポット・気場を、都道府県、種類、伝わるご利益、由来から探す。", depth=1)
 
 
 def build_map(spots: list[dict]) -> str:
@@ -603,6 +731,34 @@ def build_about() -> str:
     return page("選び方", body, path="about/", desc="気場めぐりの選び方、駐車場の印、運営について。", nav="about", depth=1)
 
 
+def build_feed(spots: list[dict], pins: bool) -> str:
+    """feed.xml は読者・ニュースアプリ用。pins.xml は写真つきの場所だけを並べた Pinterest の自動ピン用"""
+    from email.utils import formatdate
+    import datetime as dt
+    def rfc(d: str) -> str:
+        try:
+            return formatdate(dt.datetime.strptime(d, "%Y-%m-%d").replace(hour=9, tzinfo=dt.timezone(dt.timedelta(hours=9))).timestamp())
+        except ValueError:
+            return formatdate(dt.datetime(2026, 12, 1, tzinfo=dt.timezone.utc).timestamp())
+    xs = [s for s in spots if s.get("photos")] if pins else list(spots)
+    xs.sort(key=lambda s: (s.get("checked") or "", s["id"]), reverse=True)
+    items = []
+    for s in xs[:100]:
+        u = f"{SITE_URL}/spots/{s['id']}/"
+        desc = f"{s['lead']}（{s['pref']}・{s.get('kind', '')}）"
+        img = ""
+        if s.get("photos"):
+            ph = s["photos"][0]
+            src = abs_img(ph["src"])
+            desc += f"　写真：{ph.get('author', '')}／{ph.get('license', '')}（Wikimedia Commons）"
+            img = f'<enclosure url="{e(src)}" type="image/jpeg" length="0"/><media:content url="{e(src)}" medium="image"/>'
+        items.append(f"<item><title>{e(s['name'])}｜{e(s['pref'])}のパワースポット</title><link>{u}</link><guid isPermaLink=\"true\">{u}</guid>"
+                     f"<pubDate>{rfc(s.get('checked') or '')}</pubDate><description>{e(desc)}</description>{img}</item>")
+    return ('<?xml version="1.0" encoding="UTF-8"?>\n<rss version="2.0" xmlns:media="http://search.yahoo.com/mrss/"><channel>'
+            f"<title>{SITE_NAME}｜{TAGLINE}</title><link>{SITE_URL}/</link><description>{e(TAGLINE)}。気の目線で選んだ全国の気場。</description>"
+            "<language>ja</language>" + "".join(items) + "</channel></rss>\n")
+
+
 def main() -> None:
     spots = json.loads((ROOT / "data" / "spots.json").read_text(encoding="utf-8"))
     geo = json.loads((ROOT / "data" / "geo.json").read_text(encoding="utf-8")) if (ROOT / "data" / "geo.json").exists() else {}
@@ -626,12 +782,22 @@ def main() -> None:
 
     w("index.html", build_index(spots))
     for s in spots:
-        w(f"spots/{s['id']}/index.html", build_spot(s))
+        w(f"spots/{s['id']}/index.html", build_spot(s, spots))
+    groups = tax_groups(spots)
+    tax_urls = []
+    for key, _ in TAX:
+        for v, ss in groups[key]:
+            w(f"{tax_path(key, v)}index.html", build_tax(key, v, ss, groups))
+            tax_urls.append(urllib.parse.quote(tax_path(key, v)))
+    w("sagasu/index.html", build_sagasu(groups))
     w("map/index.html", build_map(spots))
     w("uranai/index.html", build_uranai(spots))
     w("about/index.html", build_about())
     shutil.copytree(ROOT / "site" / "static", OUT / "static")
-    urls = ["", "map/", "uranai/", "about/"] + [f"spots/{s['id']}/" for s in spots]
+    urls = ["", "map/", "uranai/", "about/", "sagasu/"] + tax_urls + [f"spots/{s['id']}/" for s in spots]
+    w("feed.xml", build_feed(spots, pins=False))
+    w("pins.xml", build_feed(spots, pins=True))
+    w(f"{INDEXNOW_KEY}.txt", INDEXNOW_KEY)
     w("sitemap.xml", '<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'
       + "".join(f"<url><loc>{SITE_URL}/{u}</loc></url>" for u in urls) + "</urlset>")
     pm = "".join(f"<Placemark><name>{e(s['name'])}</name><description>{e(s['pref'])}　{e(s['lead'])} {SITE_URL}/spots/{s['id']}/</description><Point><coordinates>{s['lng']},{s['lat']},0</coordinates></Point></Placemark>" for s in spots)
