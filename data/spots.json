@@ -1511,16 +1511,21 @@
   "kami": [],
   "goshuin": "確認中",
   "hours": "確認中",
-  "fee": "確認中",
-  "tel": "",
-  "tel_label": "",
+  "fee": "見学自由",
+  "tel": "0233-72-2110",
+  "tel_label": "戸沢村観光物産協会",
   "official": "",
-  "parking": "確認中",
+  "parking": "100台、無料（白糸の滝ドライブインを利用）",
   "car": "",
   "stay": [],
   "food": [],
   "local": "",
-  "sources": [],
+  "sources": [
+   {
+    "title": "るるぶ&more.",
+    "url": "https://rurubu.jp/andmore/spot/80004939"
+   }
+  ],
   "checked": "",
   "visited": null,
   "impression": null,
@@ -1560,7 +1565,8 @@
    "山の水が、日本三大急流のひとつ最上川へ注ぐ場所。小さな流れが大きな流れと合わさるところは、気が受け渡される接点。",
    "滝の手前に大河があるので、滝の気はまっすぐ届かず、水面でやわらいでから届く。強すぎない、やさしい気になる。"
   ],
-  "wd_name": "白糸の滝"
+  "wd_name": "白糸の滝",
+  "parking_short": "100台"
  },
  {
   "id": "haguro-san",
@@ -7066,18 +7072,23 @@
  {
   "kami": [],
   "goshuin": "確認中",
-  "hours": "確認中",
+  "hours": "周辺自由、無休（冬期は道路が整備されない）",
   "fee": "確認中",
-  "tel": "",
-  "tel_label": "",
+  "tel": "079-663-1515",
+  "tel_label": "やぶ市観光協会",
   "official": "",
-  "parking": "確認中",
+  "parking": "60台（登山口15台、レストハウス天滝45台）",
   "car": "",
   "stay": [],
   "food": [],
   "local": "",
-  "sources": [],
-  "checked": "",
+  "sources": [
+   {
+    "title": "るるぶ&more.",
+    "url": "https://rurubu.jp/andmore/spot/80030739"
+   }
+  ],
+  "checked": "2026-12-01",
   "visited": null,
   "impression": null,
   "photos": [],
@@ -7115,7 +7126,8 @@
   "ki_reason": [
    "氷ノ山は兵庫と鳥取にまたがる山で、深いブナの森が水を蓄えている。その水が崖を一気に落ちる。",
    "高い滝を見上げると、自然に顎が上がり、胸が開く。姿勢が変わると呼吸が変わり、気の流れも変わる。滝が人の体を内側から整えるのは、こういうところから。"
-  ]
+  ],
+  "parking_short": "60台"
  },
  {
   "id": "taga-taisha",
@@ -7618,18 +7630,23 @@
  {
   "kami": [],
   "goshuin": "確認中",
-  "hours": "確認中",
-  "fee": "確認中",
-  "tel": "",
-  "tel_label": "",
+  "hours": "散策自由",
+  "fee": "無料",
+  "tel": "072-723-1885",
+  "tel_label": "箕面 交通・観光案内所",
   "official": "",
-  "parking": "確認中",
+  "parking": "専用駐車場なし",
   "car": "",
   "stay": [],
   "food": [],
   "local": "",
-  "sources": [],
-  "checked": "",
+  "sources": [
+   {
+    "title": "るるぶ&more.",
+    "url": "https://rurubu.jp/andmore/spot/80028943"
+   }
+  ],
+  "checked": "2026-12-01",
   "visited": null,
   "impression": null,
   "photos": [],
@@ -7668,7 +7685,8 @@
   "ki_reason": [
    "役行者が修行の地に選んだ場所は、山の気がよく通る場所が多い。箕面の山は大阪平野の北の縁で、山の気が平野へ流れ出す口にあたる。",
    "滝道を歩いて近づいていく時間そのものが、気を整える準備になる。いきなり滝の前に立つより、歩いてたどり着く方が、気の受け取り方が深い。"
-  ]
+  ],
+  "parking_short": "専用駐車場なし"
  },
  {
   "kami": [],
@@ -11426,18 +11444,23 @@
  {
   "kami": [],
   "goshuin": "確認中",
-  "hours": "確認中",
-  "fee": "確認中",
-  "tel": "",
-  "tel_label": "",
+  "hours": "8時30分〜17時（3月下旬〜11月の山開き期間中は無休、天候により入谷禁止の場合あり）",
+  "fee": "高校生以上500円",
+  "tel": "0968-27-0210",
+  "tel_label": "菊池渓谷管理事務所",
   "official": "",
-  "parking": "確認中",
+  "parking": "425台、無料",
   "car": "",
   "stay": [],
   "food": [],
   "local": "",
-  "sources": [],
-  "checked": "",
+  "sources": [
+   {
+    "title": "るるぶ&more.",
+    "url": "https://rurubu.jp/andmore/spot/80040067"
+   }
+  ],
+  "checked": "2026-12-01",
   "visited": null,
   "impression": null,
   "photos": [],
@@ -11476,7 +11499,8 @@
   "ki_reason": [
    "阿蘇の外輪山の森が水を蓄え、源流として湧き出す場所。森が濾した水は、気の目線ではもっとも澄んだ水のひとつ。",
    "森の木々と水の流れが重なる場所は、木の気と水の気が互いを育てる。体の感じ方は人それぞれだけれど、僕はこういう谷を歩いたあと、呼吸が深くなるのを感じる。"
-  ]
+  ],
+  "parking_short": "425台"
  },
  {
   "kami": [],
@@ -12621,15 +12645,20 @@
   "goshuin": "確認中",
   "hours": "確認中",
   "fee": "確認中",
-  "tel": "",
-  "tel_label": "",
+  "tel": "0997-46-2333",
+  "tel_label": "屋久島観光協会",
   "official": "",
-  "parking": "確認中",
+  "parking": "20台",
   "car": "",
   "stay": [],
   "food": [],
   "local": "",
-  "sources": [],
+  "sources": [
+   {
+    "title": "るるぶ&more.",
+    "url": "https://rurubu.jp/andmore/spot/80042234"
+   }
+  ],
   "checked": "",
   "visited": null,
   "impression": null,
@@ -12670,7 +12699,8 @@
   "ki_reason": [
    "屋久島は「月に35日雨が降る」と言われるほど雨が多い島。山に降った雨が、短い距離で海へ流れ下る。その勢いが滝にそのまま表れている。",
    "花崗岩の島の水は澄み、量が多い。気の量が多い場所は、それだけ人の気を大きく動かす。"
-  ]
+  ],
+  "parking_short": "20台"
  },
  {
   "kami": [],
