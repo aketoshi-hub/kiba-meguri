@@ -17,6 +17,14 @@ SITE_URL = "https://kiba-meguri.pages.dev"
 SITE_NAME = "気場めぐり"
 TAGLINE = "滝、山、岩、水辺、社。気の通う場所を全国から"
 MIENAI_URL = "https://mienai-health.pages.dev"
+SALON_URL = "https://yoor.jp/door/QigongForest"
+LINE_URL = "https://lin.ee/RR93wuL"
+NOTE_URL = "https://note.com/qigongforest"
+HULALI_BOX = f"""<section class="blk hulali"><h2>気場から帰ったあとに</h2>
+<p>気場で受け取ったものは、家に帰って三日もすると薄れる。僕はそれを、日々の気功でつなぎ直してきた。旅は入口で、続けるのは毎日の稽古のほうだ。</p>
+<p>HULALIのオンラインサロンでは、その稽古を一緒にやっている。ベーシックは月3,000円で、15分の同時遠隔気功がつく。じっくり話したい人には、個人のオンライン面談つきのKiパーソナル（月9,800円）がある。合うかどうかは、一度のぞいて自分で決めればいい。</p>
+<p class="btns"><a class="hb main" href="{SALON_URL}" target="_blank" rel="noopener">オンラインサロンを見る</a><a class="hb" href="{LINE_URL}" target="_blank" rel="noopener">公式LINEで話を聞く</a><a class="hb" href="{NOTE_URL}" target="_blank" rel="noopener">Noteを読む</a></p>
+<p class="note">仙道気功家・宗像朱利（HULALI）。気場めぐりの気の見立てを担当している。</p></section>"""
 
 REGIONS = ["北海道", "東北", "関東", "中部", "近畿", "中国", "四国", "九州・沖縄"]
 REGION_COLOR = {
@@ -145,6 +153,10 @@ font-weight:700;font-size:15px;border:1px solid var(--ink);color:var(--ink);back
 .cols{display:grid;grid-template-columns:1fr;gap:28px;margin-top:28px}
 @media(min-width:900px){.cols{grid-template-columns:1.6fr 1fr}}
 section.blk{margin:0 0 30px}
+.hulali{background:var(--card);border:1px solid var(--line);border-top:4px solid var(--gold);border-radius:14px;padding:18px}
+.hulali .btns{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 6px}
+.hb{display:inline-block;padding:10px 16px;border-radius:999px;border:1px solid var(--accent);color:var(--accent);text-decoration:none;font-weight:700;font-size:14px}
+.hb.main{background:var(--accent);color:#fff}
 section.blk h2{font-family:"Noto Serif JP",serif;font-size:20px;margin:0 0 10px;padding-bottom:6px;border-bottom:1px solid var(--line)}
 section.blk h2::before{content:"";display:inline-block;width:6px;height:18px;border-radius:3px;background:var(--c,var(--accent));margin-right:8px;vertical-align:-2px}
 .park{display:inline-block;font-size:12px;font-weight:700;padding:2px 10px;border-radius:999px;margin:0 6px 6px 0}
@@ -209,7 +221,7 @@ def page(title: str, body: str, *, path: str, desc: str, nav: str = "", extra_he
 <main>{body}</main>
 <footer>{SITE_NAME}　運営：気場めぐり編集部（運営協力：HULALI）<br>
 掲載情報は確認日時点のものです。参拝時間や御朱印の受付は変わることがあるので、出かける前に電話か公式で確かめてください。<br>
-<a href="{MIENAI_URL}">姉妹サイト ミエナイ健康アーカイブ</a></footer>
+<a href="{MIENAI_URL}">姉妹サイト ミエナイ健康アーカイブ</a>　<a href="{SALON_URL}" target="_blank" rel="noopener">HULALI オンラインサロン</a>　<a href="{LINE_URL}" target="_blank" rel="noopener">公式LINE</a></footer>
 </body></html>"""
 
 
@@ -440,6 +452,7 @@ def build_spot(s: dict) -> str:
 {f'<p class="note">{e(s["large_note"])}</p>' if s.get("large_note") else ""}
 {f'<p><b>近くで泊まる・停める</b></p><ul class="plain">{stay}</ul>' if s["stay"] or not nearby_html(s) else ""}{nearby_html(s)}</section>
 <section class="blk"><h2>近くで食べる・買う</h2><ul class="plain">{food}</ul>{f'<p style="margin-top:10px"><b>あわせて</b>　{e(s["local"])}</p>' if s['local'] else ""}</section>
+{HULALI_BOX}
 <section class="blk sources"><h2>出典と確認日</h2><ul class="plain">{src}{wiki}</ul>{checked}</section>
 </div>
 <aside class="side"><dl>
@@ -528,7 +541,7 @@ def build_about() -> str:
 <section class="blk"><h2>駐車場と大型車</h2><p>キャンピングカーやマイクロバスで行く人のために、駐車場に大型車が停められるかを印で示している。「大型車OK」は公式や自治体の案内で大型・バスの区画が確かめられた場所。「条件付き」は台数が少ない、時期で規制がかかる、手前の駐車場から歩くなどの場合。印のない場所は確認中。</p></section>
 <section class="blk"><h2>参拝について</h2><p>参拝の作法は、それぞれの寺社の決まりに従ってほしい。撮影禁止の場所では撮らない。積み石や御神木には触れない。</p></section>
 <section class="blk"><h2>運営について</h2><p>気場めぐり編集部が運営している。気の見立てには、仙道気功家・宗像朱利（HULALI）が協力している。</p>
-<p><a href="https://lin.ee/RR93wuL">HULALI 公式LINE</a>　<a href="https://note.com/qigongforest">Note</a>　<a href="https://mienai-health.pages.dev">姉妹サイト ミエナイ健康アーカイブ</a></p></section>"""
+<p><a href="https://yoor.jp/door/QigongForest">HULALI オンラインサロン</a>　<a href="https://lin.ee/RR93wuL">HULALI 公式LINE</a>　<a href="https://note.com/qigongforest">Note</a>　<a href="https://mienai-health.pages.dev">姉妹サイト ミエナイ健康アーカイブ</a></p></section>"""
     return page("選び方", body, path="about/", desc="気場めぐりの選び方、駐車場の印、運営について。", nav="about", depth=1)
 
 
