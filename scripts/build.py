@@ -15,7 +15,7 @@ ROOT = Path(__file__).resolve().parent.parent
 OUT = ROOT / "public"
 SITE_URL = "https://kiba-meguri.pages.dev"
 SITE_NAME = "気場めぐり"
-TAGLINE = "滝、山、岩、水辺、社。気の通う場所を全国から"
+TAGLINE = "全国のパワースポット・イヤシロチ"
 MIENAI_URL = "https://mienai-health.pages.dev"
 SALON_URL = "https://yoor.jp/door/QigongForest"
 LINE_URL = "https://lin.ee/RR93wuL"
@@ -38,6 +38,11 @@ REGION_COLOR = {
 KIND_GROUP = [("神社・寺", ["神社", "寺", "御嶽"]), ("滝", ["滝"]), ("山・岩", ["山", "巨石", "岩", "峠", "高原"]),
               ("湖・川・湧水", ["湖", "湧水", "渓谷", "川", "池"]), ("森・巨木", ["森", "巨木"]), ("海・岬・島", ["岬", "島", "海岸"]),
               ("洞窟", ["洞窟", "鍾乳洞"])]
+
+
+KIND_COLOR = {"神社・寺": "#c0392b", "滝": "#1f78c8", "山・岩": "#8a6a2f", "湖・川・湧水": "#139a8c",
+              "森・巨木": "#3f8f3a", "海・岬・島": "#2d6fb0", "洞窟": "#7a5aa6", "そのほか": "#666"}
+KIND_ICON = {"神社・寺": "⛩", "滝": "💧", "山・岩": "⛰", "湖・川・湧水": "🌊", "森・巨木": "🌲", "海・岬・島": "🏝", "洞窟": "🕳"}
 
 
 def kind_group(kind: str) -> str:
@@ -101,6 +106,34 @@ font-size:13px;cursor:pointer;font-family:inherit}
 .chip.kg{border-color:#e3b9ae;color:var(--accent)}.chip.kg.on{background:var(--accent);border-color:var(--accent);color:#fff}
 .chip.kk{border-color:#dcc89c;color:var(--gold)}.chip.kk.on{background:var(--gold);border-color:var(--gold);color:#fff}
 .chip.pf{font-size:12px;padding:4px 10px}
+.chip.kd{background:color-mix(in srgb,var(--c) 12%,#fff);border-color:color-mix(in srgb,var(--c) 45%,#fff);color:var(--c);font-weight:700}
+.chip.kd.on{background:var(--c);border-color:var(--c);color:#fff}
+.chip.or{background:#eef2f9}.chip.kg{background:#fbefeb}.chip.kk{background:#f8f1df}
+.chip.rg{background:color-mix(in srgb,var(--c) 10%,#fff)}
+.hero-slide{position:relative;margin:0 -16px;min-height:min(78vh,620px);display:flex;align-items:flex-end;color:#fff;overflow:hidden}
+.hero-slide .bg{position:absolute;inset:0;background-size:cover;background-position:center;opacity:0;transition:opacity 1.6s ease;transform:scale(1.04)}
+.hero-slide .bg.on{opacity:1;animation:zoom 9s ease-out forwards}
+@keyframes zoom{from{transform:scale(1.08)}to{transform:scale(1)}}
+.hero-slide::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,0) 30%,rgba(10,20,30,.72) 100%)}
+.hero-slide .in{position:relative;z-index:2;padding:0 16px 34px;max-width:1080px;margin:0 auto;width:100%}
+.hero-slide .kick{display:inline-block;font-size:13px;letter-spacing:.18em;background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.45);padding:4px 12px;border-radius:999px;backdrop-filter:blur(4px)}
+.hero-slide h1{font-family:"Noto Serif JP",serif;font-size:clamp(32px,7.5vw,58px);line-height:1.3;margin:14px 0 10px;letter-spacing:.04em;text-shadow:0 2px 18px rgba(0,0,0,.35)}
+.hero-slide p{margin:0;max-width:640px;font-size:clamp(15px,3.6vw,17px);text-shadow:0 1px 8px rgba(0,0,0,.4)}
+.hero-slide .credit{position:absolute;right:10px;bottom:6px;z-index:3;font-size:10px;opacity:.75}
+.hero-slide .credit a{color:#fff}
+.hero-slide .nmtag{display:inline-block;margin-top:14px;font-size:13px;background:rgba(0,0,0,.35);padding:3px 10px;border-radius:999px}
+.kinds-big{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;margin:22px 0 6px}
+.kinds-big button{border:0;border-radius:16px;padding:14px 10px;color:#fff;font-family:inherit;font-weight:700;font-size:15px;cursor:pointer;
+background:linear-gradient(135deg,var(--c),color-mix(in srgb,var(--c) 70%,#000));box-shadow:0 6px 16px color-mix(in srgb,var(--c) 30%,transparent);text-align:left}
+.kinds-big button .ic{display:block;font-size:24px;line-height:1.2}
+.kinds-big button small{display:block;font-weight:400;font-size:12px;opacity:.85}
+.kinds-big button.on{outline:3px solid #fff;outline-offset:-6px}
+.about-box{display:grid;grid-template-columns:1fr;gap:14px;margin:22px 0;background:linear-gradient(135deg,#fff7e8,#eef7f4);border:1px solid var(--line);border-radius:20px;padding:20px}
+.about-box h2{font-family:"Noto Serif JP",serif;font-size:clamp(20px,4.6vw,26px);margin:0;line-height:1.5}
+.about-box p{margin:0;font-size:15px}
+.about-box .pts{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px}
+.about-box .pts div{background:#fff;border-radius:14px;padding:12px 14px;font-size:14px;border-left:5px solid var(--c)}
+.about-box .pts b{display:block;color:var(--c);font-size:15px}
 .chip.pf.on{background:var(--c,var(--ink));border-color:var(--c,var(--ink));color:#fff}
 .filters{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px 16px 10px;margin:22px 0 24px;
 box-shadow:0 6px 24px rgba(60,40,10,.06)}
@@ -296,13 +329,30 @@ def build_index(spots: list[dict]) -> str:
     rg = "".join(f'<button class="chip rg" style="--c:{REGION_ACCENT[r]}" data-k="region" data-v="{e(r)}">{e(r)}</button>' for r in regions)
     pf = "".join(f'<button class="chip pf" style="--c:{REGION_ACCENT.get(pref_region[x], "#555")}" data-k="pref" data-v="{e(x)}" data-r="{e(pref_region[x])}">{e(x)}<small style="opacity:.6"> {pref_n[x]}</small></button>' for x in prefs)
     present = {kind_group(s.get("kind", "")) for s in spots}
-    kinds_row = "".join(f'<button class="chip" data-k="kind" data-v="{e(g)}">{e(g)}</button>' for g, _ in KIND_GROUP if g in present)
+    kinds_row = "".join(f'<button class="chip kd" style="--c:{KIND_COLOR[g]}" data-k="kind" data-v="{e(g)}">{KIND_ICON.get(g, "")} {e(g)}</button>' for g, _ in KIND_GROUP if g in present)
     prefopts = '<option value="">県から選ぶ（全国）</option>' + "".join(f'<option value="{e(x)}">{e(x)}（{pref_n[x]}）</option>' for x in prefs)
     cards = "".join(card(s, "") for s in spots)
-    hero_ph = next((s["photos"][0]["src"] for sid in ("togakushi", "nachi", "kumano-hongu") for s in spots if s["id"] == sid and s.get("photos")), None)
-    hero_bg = f"background:linear-gradient(180deg,rgba(20,16,10,.35),rgba(20,16,10,.78)),url('/{hero_ph}') center/cover;color:#fff;margin:0 -16px;padding:90px 16px 40px" if hero_ph else ""
-    body = f"""<div class="hero dark" style="{hero_bg}"><h1>立って、確かめに行く場所。</h1>
-<p>滝の前、岩の上、湖のほとり、森の奥、そして古い社。パワースポット、イヤシロチと呼ばれてきた場所を、気の流れという目で選んで集めた。なぜそこが気場なのかの解説と、時間、電話、Googleマップ、駐車場と大型車の可否、近くの道の駅や店まで一枚に。いま全国{len(spots)}か所。</p></div>
+    slide_ids = ("kegon", "juniko-aoike", "takachiho-kyo", "itsukushima", "mishakaike", "oirase", "nachi")
+    slides = [(s, s["photos"][0]) for sid in slide_ids for s in spots if s["id"] == sid and s.get("photos")]
+    bgs = "".join(f'<div class="bg{" on" if i == 0 else ""}" style="background-image:url(\'/{p["src"]}\')" data-nm="{e(s["name"])}（{e(s["pref"])}）" data-cr="{e(p.get("author", ""))} / {e(p.get("license", ""))}" data-url="{e(p.get("page", ""))}" data-href="spots/{s["id"]}/"></div>' for i, (s, p) in enumerate(slides))
+    first = slides[0] if slides else None
+    kn = {g: sum(1 for s in spots if kind_group(s.get("kind", "")) == g) for g, _ in KIND_GROUP}
+    kinds_big = "".join(f'<button style="--c:{KIND_COLOR[g]}" data-kind="{e(g)}"><span class="ic">{KIND_ICON.get(g, "")}</span>{e(g)}<small>{kn[g]}か所</small></button>' for g, _ in KIND_GROUP if kn.get(g))
+    body = f"""<div class="hero-slide" id="hs">{bgs}<div class="in">
+<span class="kick">全国のパワースポット・イヤシロチ</span>
+<h1>あなたのイヤシロチが<br>見つかる。</h1>
+<p>滝、山、巨石、湖、森、古い社。気が満ちる場所を全国から{len(spots)}か所。種類で、地方で、生年月日の吉方位で探せる。</p>
+<a class="nmtag" id="hsnm" href="{"spots/" + first[0]["id"] + "/" if first else "#"}" style="color:#fff;text-decoration:none">📍 {e(first[0]["name"]) + "（" + e(first[0]["pref"]) + "）" if first else ""}</a>
+</div><div class="credit">写真：<a id="hscr" href="{e(first[1].get("page", "")) if first else "#"}" target="_blank" rel="noopener">{e(first[1].get("author", "")) + " / " + e(first[1].get("license", "")) if first else ""}</a>（Wikimedia Commons）</div></div>
+<section class="about-box">
+<h2>このサイトについて</h2>
+<p>厳選した気場（イヤシロチ）と、今のあなたにとって気が強く働く場所を探せるサイト。イヤシロチは、昭和の研究者・楢崎皐月が、草木がよく育ち、人が心地よく過ごせる土地を呼んだ言葉。パワースポットと呼ばれてきた場所を、気の流れという目でもう一度選び直し、なぜそこが気場なのかを一か所ずつ書いた。</p>
+<div class="pts">
+<div style="--c:#1f78c8"><b>気場を厳選</b>滝・山・巨石・湖・森・社を全国から。それぞれに気の目線の解説つき。</div>
+<div style="--c:#7a5aa6"><b>今、あなたに強い場所</b>九星気学の吉方位で、今月向かうとよい方角の気場を近い順に。</div>
+<div style="--c:#3f8f3a"><b>車で行ける情報</b>時間、駐車場と大型車の可否、近くの道の駅・温泉・店まで。</div>
+</div></section>
+<div class="kinds-big" id="kb">{kinds_big}</div>
 {URANAI_FEAT.replace("{base}", "")}
 <div class="filters">
 <div class="lab">地方</div><div class="chips">{rg}</div>
@@ -315,6 +365,14 @@ def build_index(spots: list[dict]) -> str:
 <div class="grid" id="grid">{cards}</div>
 <p class="note" id="none" style="display:none">この組み合わせに合う場所はまだない。条件を一つ外してみてほしい。</p>
 <script>
+(function(){{const bs=[...document.querySelectorAll('#hs .bg')];if(bs.length<2)return;let i=0;
+ setInterval(()=>{{bs[i].classList.remove('on');i=(i+1)%bs.length;const b=bs[i];b.classList.add('on');
+  const nm=document.getElementById('hsnm');nm.textContent='📍 '+b.dataset.nm;nm.href=b.dataset.href;
+  const cr=document.getElementById('hscr');cr.textContent=b.dataset.cr;cr.href=b.dataset.url}},6000)}})();
+document.querySelectorAll('#kb button').forEach(b=>b.addEventListener('click',()=>{{
+ const c=document.querySelector('.chip[data-k="kind"][data-v="'+b.dataset.kind+'"]');if(c)c.click();
+ document.querySelectorAll('#kb button').forEach(x=>x.classList.toggle('on',x===b&&c&&c.classList.contains('on')));
+ document.querySelector('.count').scrollIntoView({{behavior:'smooth',block:'start'}})}}));
 const sel={{}};
 function apply(){{
  document.querySelectorAll('#prefs .chip').forEach(p=>{{p.style.display=(sel.region&&p.dataset.r===sel.region)?'':'none'}});
