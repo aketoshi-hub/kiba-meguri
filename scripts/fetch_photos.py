@@ -148,9 +148,10 @@ def pick_photos(sid: str, ent: dict, spot: dict | None = None) -> list[dict]:
     if ent.get("category"):
         names += [n for n in category_files(ent["category"]) if n not in names]
     near_only = False
+    q = ""
     if not names and spot:
         # Wikidata に画像がない：名前で Commons を探し、撮影位置が近いものだけ使う
-        q = spot.get("wd_name") or spot["name"].split("（")[0]
+        q = spot.get("wd_name") or spot["name"].split("（")[0].split("・")[-1]
         names = search_files(q)
         near_only = True
     out = []
@@ -169,8 +170,12 @@ def pick_photos(sid: str, ent: dict, spot: dict | None = None) -> list[dict]:
                 la = float(strip_html(meta.get("GPSLatitude", {}).get("value")))
                 lo = float(strip_html(meta.get("GPSLongitude", {}).get("value")))
             except (TypeError, ValueError):
-                continue
-            if km(spot["lat"], spot["lng"], la, lo) > 6:
+                la = lo = None
+            if la is None:
+                # 撮影位置がない写真は、ファイル名にスポット名がそのまま入っているものだけ
+                if not q or q not in n:
+                    continue
+            elif km(spot["lat"], spot["lng"], la, lo) > 8:
                 continue
         lic = classify_license(strip_html(meta.get("LicenseShortName", {}).get("value")))
         if lic["decision"] != AUTO or strip_html(meta.get("Restrictions", {}).get("value")):
@@ -231,6 +236,9 @@ def main() -> None:
             continue
         try:
             ph = pick_photos(sid, ent, {**s, "lat": ent["lat"], "lng": ent["lng"]})
+            if not ph:
+                # Wikidata の画像・カテゴリから取れなかったときは Commons 検索も試す
+                ph = pick_photos(sid, {}, {**s, "lat": ent["lat"], "lng": ent["lng"]})
         except Exception as e:  # noqa: BLE001
             print(f"  写真の取得失敗: {e}", file=sys.stderr)
             ph = []
