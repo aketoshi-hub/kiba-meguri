@@ -1143,5 +1143,374 @@
   "official": "https://kudaka-island.com/",
   "jawiki": "久高島",
   "distance_km": 1.4
+ },
+ "ryusei-ginga": {
+  "qid": "Q40456165",
+  "lat": 43.71833,
+  "lng": 142.97417,
+  "official": null,
+  "jawiki": null,
+  "distance_km": 1.2
+ },
+ "hagoromo": {
+  "qid": "Q11610358",
+  "lat": 43.626336,
+  "lng": 142.786811,
+  "official": null,
+  "jawiki": "羽衣の滝",
+  "distance_km": 4.3
+ },
+ "shirohige": {
+  "qid": "Q17228813",
+  "lat": 43.474667,
+  "lng": 142.639194,
+  "official": "https://www.biei-hokkaido.jp/ja/sightseeing/shirahige-waterfalls/",
+  "jawiki": "白ひげの滝",
+  "distance_km": 1.5
+ },
+ "yasunotaki": {
+  "qid": "Q11450153",
+  "lat": 39.9441,
+  "lng": 140.614,
+  "official": null,
+  "jawiki": "安の滝",
+  "distance_km": 16.5
+ },
+ "hottai": {
+  "qid": "Q11555021",
+  "lat": 39.105083,
+  "lng": 140.162694,
+  "official": null,
+  "jawiki": "法体の滝",
+  "distance_km": 3.6
+ },
+ "shiraito-yamagata": {
+  "qid": null
+ },
+ "akiu-otaki": {
+  "qid": "Q4701257",
+  "lat": 38.274917,
+  "lng": 140.602917,
+  "official": null,
+  "jawiki": "秋保大滝",
+  "distance_km": 3.6
+ },
+ "sangai": {
+  "qid": "Q11358292",
+  "lat": 38.1345,
+  "lng": 140.529,
+  "official": null,
+  "jawiki": "三階の滝",
+  "distance_km": 1.3
+ },
+ "kirifuri": {
+  "qid": "Q11660918",
+  "lat": 36.776972,
+  "lng": 139.627167,
+  "official": null,
+  "jawiki": "霧降の滝",
+  "distance_km": 0.2
+ },
+ "hossawa": {
+  "qid": "Q11497279",
+  "lat": 35.727222,
+  "lng": 139.138611,
+  "official": null,
+  "jawiki": "払沢の滝",
+  "distance_km": 0.5
+ },
+ "awamata": {
+  "qid": "Q11671890",
+  "lat": 35.219806,
+  "lng": 140.18225,
+  "official": null,
+  "jawiki": "粟又の滝",
+  "distance_km": 3.3
+ },
+ "naena": {
+  "qid": "Q11616112",
+  "lat": 36.850083,
+  "lng": 138.133083,
+  "official": null,
+  "jawiki": "苗名滝",
+  "distance_km": 4.6
+ },
+ "yonako": {
+  "qid": "Q11604079",
+  "lat": 36.566667,
+  "lng": 138.405833,
+  "official": null,
+  "jawiki": "米子大瀑布",
+  "distance_km": 4.3
+ },
+ "hirayu-otaki": {
+  "qid": "Q11483228",
+  "lat": 36.176944,
+  "lng": 137.559444,
+  "official": null,
+  "jawiki": "平湯大滝",
+  "distance_km": 1.6
+ },
+ "ubagataki": {
+  "qid": "Q11447335",
+  "lat": 36.254833,
+  "lng": 136.798667,
+  "official": null,
+  "jawiki": "姥ケ滝",
+  "distance_km": 10.6
+ },
+ "amidagataki": {
+  "qid": "Q11657413",
+  "lat": 35.95965,
+  "lng": 136.817717,
+  "official": null,
+  "jawiki": "阿弥陀ケ滝",
+  "distance_km": 3.8
+ },
+ "ryuu-taki-kiyosato": {
+  "qid": "Q11415850",
+  "lat": 35.914583,
+  "lng": 138.419306,
+  "official": null,
+  "jawiki": "吐竜の滝",
+  "distance_km": 1.5
+ },
+ "mizugaki": {
+  "qid": "Q11573920",
+  "lat": 35.893333,
+  "lng": 138.591944,
+  "official": null,
+  "jawiki": "瑞牆山",
+  "distance_km": 0.0
+ },
+ "nishizawa": {
+  "qid": "Q11628996",
+  "lat": 35.864556,
+  "lng": 138.732028,
+  "official": null,
+  "jawiki": "西沢渓谷と東沢渓谷",
+  "distance_km": 2.3
+ },
+ "kitaseishin": {
+  "qid": "Q6417893",
+  "lat": 35.731228,
+  "lng": 138.354972,
+  "official": null,
+  "jawiki": "北精進ケ滝",
+  "distance_km": 8.5
+ },
+ "kanazakura": {
+  "qid": "Q11647310",
+  "lat": 35.769431,
+  "lng": 138.556056,
+  "official": null,
+  "jawiki": "金櫻神社",
+  "distance_km": 2.5
+ },
+ "shosenkyo": {
+  "qid": "Q9336171",
+  "lat": 35.745,
+  "lng": 138.566389,
+  "official": null,
+  "jawiki": "昇仙峡",
+  "distance_km": 1.4
+ },
+ "tadachi": {
+  "qid": "Q11577218",
+  "lat": 35.629231,
+  "lng": 137.546922,
+  "official": null,
+  "jawiki": "田立の滝",
+  "distance_km": 3.4
+ },
+ "kawaguchi-asama": {
+  "qid": "Q11553669",
+  "lat": 35.531056,
+  "lng": 138.774944,
+  "official": "https://asamajinja.or.jp/",
+  "jawiki": "河口浅間神社",
+  "distance_km": 1.7
+ },
+ "fugaku-fuketsu": {
+  "qid": "Q47492536",
+  "lat": 35.4775,
+  "lng": 138.6575,
+  "official": "https://www.mtfuji-cave.com/contents/wind_cave/",
+  "jawiki": "富岳風穴",
+  "distance_km": 1.0
+ },
+ "arayasan": {
+  "qid": "Q106388142",
+  "lat": 35.46675,
+  "lng": 138.797306,
+  "official": "http://www.yamajinja.jp/",
+  "jawiki": "新屋山神社",
+  "distance_km": 1.0
+ },
+ "yoro-taki": {
+  "qid": "Q3695472",
+  "lat": 35.28,
+  "lng": 136.534,
+  "official": "https://www.yoro-park.com/facility-map/yoro-falls/",
+  "jawiki": "養老の滝",
+  "distance_km": 1.3
+ },
+ "tendaki": {
+  "qid": "Q11442860",
+  "lat": 35.335278,
+  "lng": 134.6075,
+  "official": null,
+  "jawiki": "天滝渓谷",
+  "distance_km": 1.2
+ },
+ "minoo": {
+  "qid": "Q11603215",
+  "lat": 34.853889,
+  "lng": 135.471944,
+  "official": null,
+  "jawiki": "箕面滝",
+  "distance_km": 0.1
+ },
+ "nunobiki": {
+  "qid": "Q3695449",
+  "lat": 34.709722,
+  "lng": 135.193889,
+  "official": null,
+  "jawiki": "布引の滝 (兵庫県)",
+  "distance_km": 0.1
+ },
+ "nanatsugama": {
+  "qid": "Q11353358",
+  "lat": 34.209167,
+  "lng": 136.152778,
+  "official": null,
+  "jawiki": "七ツ釜滝",
+  "distance_km": 2.0
+ },
+ "sasanotaki": {
+  "qid": "Q11602463",
+  "lat": 34.060556,
+  "lng": 135.859444,
+  "official": null,
+  "jawiki": "笹の滝",
+  "distance_km": 15.0
+ },
+ "daisen-taki": {
+  "qid": "Q11434653",
+  "lat": 35.374444,
+  "lng": 133.595,
+  "official": null,
+  "jawiki": "大山滝",
+  "distance_km": 2.0
+ },
+ "kanba": {
+  "qid": "Q11589686",
+  "lat": 35.118611,
+  "lng": 133.678778,
+  "official": null,
+  "jawiki": "神庭の滝",
+  "distance_km": 5.9
+ },
+ "ryuzugataki": {
+  "qid": null
+ },
+ "joseidaki": {
+  "qid": "Q11481440",
+  "lat": 34.863056,
+  "lng": 132.726389,
+  "official": null,
+  "jawiki": "常清滝",
+  "distance_km": 13.4
+ },
+ "amagoi": {
+  "qid": "Q3695481",
+  "lat": 33.950556,
+  "lng": 134.335278,
+  "official": null,
+  "jawiki": "雨乞の滝",
+  "distance_km": 2.1
+ },
+ "shiroi-taki": {
+  "qid": "Q110737628",
+  "lat": 33.759414,
+  "lng": 132.969503,
+  "official": null,
+  "jawiki": "白猪の滝",
+  "distance_km": 6.3
+ },
+ "todoroki-tokushima": {
+  "qid": null
+ },
+ "otaru-kochi": {
+  "qid": "Q11436522",
+  "lat": 33.517264,
+  "lng": 133.244033,
+  "official": null,
+  "jawiki": "大樽の滝",
+  "distance_km": 3.5
+ },
+ "mikaeri": {
+  "qid": "Q11630184",
+  "lat": 33.367778,
+  "lng": 130.039722,
+  "official": null,
+  "jawiki": "見帰りの滝",
+  "distance_km": 5.2
+ },
+ "higashishiiya": {
+  "qid": "Q11527419",
+  "lat": 33.359444,
+  "lng": 131.384167,
+  "official": null,
+  "jawiki": "東椎屋の滝",
+  "distance_km": 8.6
+ },
+ "kikuchi-keikoku": {
+  "qid": "Q11619820",
+  "lat": 33.005,
+  "lng": 130.940944,
+  "official": null,
+  "jawiki": "菊池渓谷",
+  "distance_km": 4.1
+ },
+ "yakenno": {
+  "qid": "Q11584230",
+  "lat": 32.293056,
+  "lng": 131.470556,
+  "official": null,
+  "jawiki": "矢研の滝",
+  "distance_km": 5.9
+ },
+ "sekinoo": {
+  "qid": "Q11655547",
+  "lat": 31.761111,
+  "lng": 130.987222,
+  "official": null,
+  "jawiki": "関之尾滝",
+  "distance_km": 11.9
+ },
+ "ryumon-kagoshima": {
+  "qid": "Q11679423",
+  "lat": 31.7525,
+  "lng": 130.668611,
+  "official": null,
+  "jawiki": "龍門滝",
+  "distance_km": 6.7
+ },
+ "ookawa-yakushima": {
+  "qid": "Q11435119",
+  "lat": 30.299986,
+  "lng": 130.414136,
+  "official": null,
+  "jawiki": "大川の滝",
+  "distance_km": 9.4
+ },
+ "hiji-otaki": {
+  "qid": "Q5760239",
+  "lat": 26.710556,
+  "lng": 128.186389,
+  "official": null,
+  "jawiki": null,
+  "distance_km": 2.6
  }
 }
