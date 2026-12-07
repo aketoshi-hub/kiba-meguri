@@ -560,6 +560,7 @@ def build_spot(s: dict, spots: list[dict]) -> str:
 <section class="blk"><h2>地図（Googleマップ）</h2><iframe class="gmap" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://maps.google.com/maps?q={s['lat']},{s['lng']}&z=15&output=embed" title="{e(s['name'])}の地図"></iframe>
 <p class="note"><a href="{gmap_search(s)}" target="_blank" rel="noopener">Googleマップのアプリで開く</a></p></section>
 <section class="blk"><h2>車で行く人へ</h2><div>{large_badge(s)}</div>{f"<p>{e(s['car'])}</p>" if s['car'] else ""}<p><b>駐車場</b>　{e(s['parking'])}</p>
+{f'<p class="note"><a href="{e(s["parking_map"])}" target="_blank" rel="noopener">駐車場の場所をGoogleマップで開く</a></p>' if s.get("parking_map") else ""}
 {f'<p class="note">{e(s["large_note"])}</p>' if s.get("large_note") else ""}
 {f'<p><b>近くで泊まる・停める</b></p><ul class="plain">{stay}</ul>' if s["stay"] or not nearby_html(s) else ""}{nearby_html(s)}</section>
 <section class="blk"><h2>近くで食べる・買う</h2><ul class="plain">{food}</ul>{f'<p style="margin-top:10px"><b>あわせて</b>　{e(s["local"])}</p>' if s['local'] else ""}</section>
