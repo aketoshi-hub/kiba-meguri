@@ -983,14 +983,6 @@
  ],
  "furumine-jinja": [
   {
-   "src": "images/furumine-jinja/1.jpg",
-   "file": "River 川(かわ) (8137334397).jpg",
-   "author": "TANAKA Juuyoh (田中十洋) from Japan",
-   "license": "CC BY 2.0",
-   "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
-   "page": "https://commons.wikimedia.org/wiki/File:River_%E5%B7%9D(%E3%81%8B%E3%82%8F)_(8137334397).jpg"
-  },
-  {
    "src": "images/furumine-jinja/2.jpg",
    "file": "Two Tengu Masks, Furumine Shrine, Kanuma - Dec 27, 2009.jpg",
    "author": "Happy Come",
@@ -2085,14 +2077,6 @@
    "license": "CC BY-SA 4.0",
    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
    "page": "https://commons.wikimedia.org/wiki/File:R152-424.jpg"
-  },
-  {
-   "src": "images/bunkui-toge/2.jpg",
-   "file": "Route 152 Oshika Japan.jpg",
-   "author": "NEXT-EXIT at Japanese Wikipedia",
-   "license": "CC BY-SA 3.0",
-   "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/",
-   "page": "https://commons.wikimedia.org/wiki/File:Route_152_Oshika_Japan.jpg"
   },
   {
    "src": "images/bunkui-toge/3.jpg",
@@ -5380,14 +5364,6 @@
    "page": "https://commons.wikimedia.org/wiki/File:Autumn_leaves_of_Mishaka_pond.jpg"
   },
   {
-   "src": "images/mishakaike/3.jpg",
-   "file": "Michigaike ponds.jpg",
-   "author": "紫煙",
-   "license": "CC BY-SA 3.0",
-   "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
-   "page": "https://commons.wikimedia.org/wiki/File:Michigaike_ponds.jpg"
-  },
-  {
    "src": "images/mishakaike/4.jpg",
    "file": "Mishaka pond - Jul 25, 2015.jpg",
    "author": "Junpei Abe",
@@ -6014,16 +5990,7 @@
    "page": "https://commons.wikimedia.org/wiki/File:Iya_Soba.jpg"
   }
  ],
- "niko-buchi": [
-  {
-   "src": "images/niko-buchi/1.jpg",
-   "file": "Ikadatsu-2310-r1.jpg",
-   "author": "河川一等兵",
-   "license": "Public domain",
-   "licenseUrl": "",
-   "page": "https://commons.wikimedia.org/wiki/File:Ikadatsu-2310-r1.jpg"
-  }
- ],
+ "niko-buchi": [],
  "ashizuri": [
   {
    "src": "images/ashizuri/1.jpg",
@@ -7578,14 +7545,6 @@
  ],
  "kanba": [
   {
-   "src": "images/kanba/1.jpg",
-   "file": "Japanese Macaques sleeping.JPG",
-   "author": "by Reggaeman",
-   "license": "CC BY-SA 3.0",
-   "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
-   "page": "https://commons.wikimedia.org/wiki/File:Japanese_Macaques_sleeping.JPG"
-  },
-  {
    "src": "images/kanba/2.jpg",
    "file": "Tamadaru Falls.JPG",
    "author": "by Reggaeman",
@@ -7619,14 +7578,6 @@
   }
  ],
  "joseidaki": [
-  {
-   "src": "images/joseidaki/1.jpg",
-   "file": "名勝指定標示板.JPG",
-   "author": "Sankakutentanbou",
-   "license": "CC BY-SA 4.0",
-   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
-   "page": "https://commons.wikimedia.org/wiki/File:%E5%90%8D%E5%8B%9D%E6%8C%87%E5%AE%9A%E6%A8%99%E7%A4%BA%E6%9D%BF.JPG"
-  },
   {
    "src": "images/joseidaki/2.jpg",
    "file": "常清滝 - panoramio (1).jpg",
@@ -7942,14 +7893,6 @@
    "license": "CC BY 3.0",
    "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
    "page": "https://commons.wikimedia.org/wiki/File:Ooko_Falls_08.jpg"
-  },
-  {
-   "src": "images/ookawa-yakushima/2.jpg",
-   "file": "Lush greenery in Yakushima.jpg",
-   "author": "NMaia",
-   "license": "CC BY-SA 4.0",
-   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
-   "page": "https://commons.wikimedia.org/wiki/File:Lush_greenery_in_Yakushima.jpg"
   },
   {
    "src": "images/ookawa-yakushima/3.jpg",

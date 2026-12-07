@@ -1062,12 +1062,8 @@
   "distance_km": 0.1
  },
  "niko-buchi": {
-  "qid": "Q5995307",
-  "lat": 33.5625,
-  "lng": 133.2125,
-  "official": null,
-  "jawiki": "筏津ダム",
-  "distance_km": 13.3
+  "qid": null,
+  "note": "Wikidataの一致が筏津ダム（別の場所）だったため外した"
  },
  "ashizuri": {
   "qid": "Q11636893",
