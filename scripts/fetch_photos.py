@@ -97,6 +97,9 @@ def find_entity(s: dict) -> dict | None:
             co = claim(e, "P625")
             if not co:
                 continue
+            label = e.get("labels", {}).get("ja", {}).get("value", "")
+            if not label or (n not in label and label not in n):
+                continue  # 名前が合わない（川の名前で別のダムを拾う等）
             d = km(s["lat"], s["lng"], co["latitude"], co["longitude"])
             if d <= 20 and (best is None or d < best[0]):
                 best = (d, qid, e, co)
