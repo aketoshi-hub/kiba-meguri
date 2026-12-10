@@ -5,6 +5,7 @@ from __future__ import annotations
 
 import glob
 import json
+import re
 import urllib.parse
 
 import build as B
@@ -65,20 +66,21 @@ def tr(ja: str | None) -> str:
     return f'{e(ja)} <span class="note">(Japanese)</span>'
 
 
-def page(title: str, body: str, *, path: str, desc: str, nav: str = "", extra_head: str = "", depth: int = 0) -> str:
+def page(title: str, body: str, *, path: str, desc: str, nav: str = "", extra_head: str = "", depth: int = 0, ja_path: str | None = None) -> str:
+    jp = path if ja_path is None else ja_path
     base = "../" * depth
     root = "../" * (depth + 1)
     full = f"{title} | {EN_NAME}" if title != EN_NAME else f"{EN_NAME} | {EN_TAG}"
     items = [("", "Find spots", "top"), ("map/", "Map", "map"), ("uranai/", "🧭 Lucky direction", "uranai"), ("about/", "About", "about")]
     navh = "".join(f'<a href="{base}{u}" class="{"on" if k == nav else ""}{" ura-nav" if k == "uranai" else ""}">{t}</a>' for u, t, k in items)
-    navh += f'<a href="{root}{path}" class="lang" lang="ja" hreflang="ja">日本語</a>'
+    navh += f'<a href="{root}{jp}" class="lang" lang="ja" hreflang="ja">日本語</a>'
     url = f"{SITE_URL}/en/{urllib.parse.quote(path)}"
     og = "" if "og:image" in extra_head else f'<meta property="og:image" content="{SITE_URL}/ogp.jpg"><meta name="twitter:card" content="summary_large_image">'
     return f"""<!doctype html><html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{e(full)}</title><meta name="description" content="{e(desc)}">
 <link rel="canonical" href="{url}">
-<link rel="alternate" hreflang="ja" href="{SITE_URL}/{path}"><link rel="alternate" hreflang="en" href="{url}"><link rel="alternate" hreflang="x-default" href="{SITE_URL}/{path}">
+<link rel="alternate" hreflang="ja" href="{SITE_URL}/{urllib.parse.quote(jp)}"><link rel="alternate" hreflang="en" href="{url}"><link rel="alternate" hreflang="x-default" href="{SITE_URL}/{urllib.parse.quote(jp)}">
 <meta property="og:title" content="{e(full)}"><meta property="og:description" content="{e(desc)}"><meta property="og:locale" content="en_US">
 {og}<meta property="og:type" content="website"><meta property="og:url" content="{url}">
 {B.ROBOTS_META}{B.FONTS}<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700&display=swap" rel="stylesheet"><style>{B.CSS}{CSS_EN}</style>{extra_head}</head><body>
@@ -86,7 +88,7 @@ def page(title: str, body: str, *, path: str, desc: str, nav: str = "", extra_he
 <main>{body}</main>
 <footer>{EN_NAME} (パワースポットめぐり) — run by the Power Spot Meguri editorial team, with ki guidance from HULALI.<br>
 Information is as of the date checked. Opening hours and access change, so please confirm on the official site before you go.<br>
-<a href="{base}about/">How we choose</a>　<a href="{root}{path}" lang="ja">日本語版</a></footer>
+<a href="{base}about/">How we choose</a>　<a href="{root}{jp}" lang="ja">日本語版</a></footer>
 </body></html>"""
 
 
@@ -136,6 +138,8 @@ def build_index(spots: list[dict], T: dict) -> str:
     bgs = "".join(f'<div class="bg{" on" if i == 0 else ""}" style="background-image:url(\'/{p["src"]}\')" data-nm="{e(name(s, T))} ({e(PREF_EN[s["pref"]])})" data-cr="{e(p.get("author", ""))} / {e(p.get("license", ""))}" data-url="{e(p.get("page", ""))}" data-href="spots/{s["id"]}/"></div>' for i, (s, p) in enumerate(slides))
     f0 = slides[0] if slides else None
     cards = "".join(card(s, T, "") for s in spots)
+    plinks = "　".join(f'<a href="prefecture/{slug(PREF_EN[x])}/">{e(PREF_EN[x])} ({pref_n[x]})</a>' for x in prefs)
+    tlinks = "　".join(f'<a href="type/{slug(GROUP_EN[g])}/">{e(GROUP_EN[g])} ({kn[g]})</a>' for g, _ in B.KIND_GROUP if kn.get(g))
     body = f"""<div class="hero-slide" id="hs">{bgs}<div class="in">
 <span class="kick">Power spots of Japan · iyashiro-chi</span>
 <h1>Find the place<br>that recharges you.</h1>
@@ -162,6 +166,7 @@ def build_index(spots: list[dict], T: dict) -> str:
 <p class="count"><b id="n">{len(spots)}</b> spots<button class="reset" id="reset" style="display:none">Clear all</button></p>
 <div class="grid" id="grid">{cards}</div>
 <p class="note" id="none" style="display:none">No spot matches this combination yet. Try removing one filter.</p>
+<section class="blk" style="max-width:1100px;margin:24px auto;padding:0 16px"><h2>Power spots by prefecture</h2><p>{plinks}</p><h2>By type</h2><p>{tlinks}</p></section>
 <script>
 (function(){{const bs=[...document.querySelectorAll('#hs .bg')];if(bs.length<2)return;let i=0;
  setInterval(()=>{{bs[i].classList.remove('on');i=(i+1)%bs.length;const b=bs[i];b.classList.add('on');
@@ -232,7 +237,7 @@ def build_spot(s: dict, spots: list[dict], T: dict) -> str:
         og = f'<meta property="og:image" content="{B.abs_img(ph[0]["src"])}"><meta name="twitter:card" content="summary_large_image">'
     head = og + f'<script type="application/ld+json">{json.dumps(ld, ensure_ascii=False)}</script>'
     body = f"""<div class="spot-hero" style="{B.ph_style(s)}"><div class="in">
-<div class="yomi" style="margin-top:14px">{e(pref)} · {e(kind)}　<span lang="ja">{e(s['name'])}</span></div>
+<div class="yomi" style="margin-top:14px"><a href="../../prefecture/{slug(pref)}/" style="color:inherit">{e(pref)}</a> · <a href="../../type/{slug(GROUP_EN.get(B.kind_group(s.get('kind', '')), 'Other'))}/" style="color:inherit">{e(kind)}</a>　<span lang="ja">{e(s['name'])}</span></div>
 <h1>{e(nm)}</h1>
 <div class="lead">{e(t.get('lead') or '')}</div></div></div>
 <div class="actions">
@@ -362,6 +367,52 @@ def build_feed(spots: list[dict], T: dict) -> str:
             + "".join(items) + "</channel></rss>\n")
 
 
+def slug(x: str) -> str:
+    return re.sub(r"[^a-z0-9]+", "-", x.lower()).strip("-")
+
+
+def build_list(title: str, intro: str, ss: list[dict], T: dict, path: str, ja_path: str, desc: str, links: str) -> str:
+    cards = "".join(card(s, T, "../../") for s in ss)
+    body = f"""<section class="blk" style="max-width:1100px;margin:24px auto;padding:0 16px">
+<p class="note"><a href="../../">All power spots</a></p>
+<h1>{e(title)}</h1><p>{e(intro)}</p></section>
+<div class="grid">{cards}</div>
+<section class="blk" style="max-width:1100px;margin:24px auto;padding:0 16px">{links}</section>"""
+    return page(title, body, path=path, ja_path=ja_path, desc=desc, depth=2)
+
+
+def build_lists(spots: list[dict], T: dict, w) -> list[str]:
+    urls = []
+    prefs = sorted({s["pref"] for s in spots}, key=lambda x: B.PREF_ORDER.index(x) if x in B.PREF_ORDER else 99)
+    groups = [g for g, _ in B.KIND_GROUP if any(B.kind_group(s.get("kind", "")) == g for s in spots)]
+    plinks = "<h2>Power spots by prefecture</h2><p>" + "　".join(f'<a href="../../prefecture/{slug(PREF_EN[x])}/">{e(PREF_EN[x])}</a>' for x in prefs) + "</p>"
+    tlinks = "<h2>By type</h2><p>" + "　".join(f'<a href="../../type/{slug(GROUP_EN[g])}/">{e(GROUP_EN[g])}</a>' for g in groups) + "</p>"
+    for x in prefs:
+        ss = [s for s in spots if s["pref"] == x]
+        en = PREF_EN[x]
+        kinds = sorted({GROUP_EN[B.kind_group(s.get("kind", ""))].lower() for s in ss})
+        path = f"prefecture/{slug(en)}/"
+        w(f"en/{path}index.html", build_list(
+            f"Power spots in {en}, Japan ({len(ss)})",
+            f"{len(ss)} hand-picked power spots in {en} ({REGION_EN.get(ss[0]['region'], '')}): {', '.join(kinds)}. Each one comes with a note on why ki gathers there, plus hours, parking and Google Maps directions.",
+            ss, T, path, f"pref/{x}/",
+            f"Power spots in {en}, Japan: {', '.join(name(s, T) for s in ss[:6])}. Why each place is a ki spot, with hours, parking and directions.",
+            tlinks + plinks))
+        urls.append(f"en/{path}")
+    for g in groups:
+        ss = [s for s in spots if B.kind_group(s.get("kind", "")) == g]
+        en = GROUP_EN[g]
+        path = f"type/{slug(en)}/"
+        w(f"en/{path}index.html", build_list(
+            f"{en} of Japan: {len(ss)} power spots",
+            f"{len(ss)} {en.lower()} across Japan where ki gathers, from Hokkaido to Okinawa. Each one comes with a note on its ki, plus hours, parking and directions.",
+            ss, T, path, f"kind/{g}/",
+            f"{len(ss)} power spots in Japan: {en.lower()}. {', '.join(name(s, T) for s in ss[:5])} and more, each explained through ki.",
+            plinks + tlinks))
+        urls.append(f"en/{path}")
+    return urls
+
+
 def build(spots: list[dict], w) -> list[str]:
     global PR
     T = load_en()
@@ -373,4 +424,5 @@ def build(spots: list[dict], w) -> list[str]:
     w("en/map/index.html", build_map(spots, T))
     w("en/about/index.html", build_about())
     w("en/pins.xml", build_feed(spots, T))
-    return ["en/", "en/map/", "en/uranai/", "en/about/"] + [f"en/spots/{s['id']}/" for s in spots]
+    lists = build_lists(spots, T, w)
+    return lists + ["en/", "en/map/", "en/uranai/", "en/about/"] + [f"en/spots/{s['id']}/" for s in spots]
