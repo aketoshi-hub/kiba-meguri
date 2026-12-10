@@ -276,7 +276,7 @@ def build_uranai(spots: list[dict], T: dict) -> str:
 <p class="note">People born near the start of a solar month may have a different star. Auspicious days are calculated estimates. This is a way to pick a destination, not a promise of results.</p>
 <script>const SPOTS={json.dumps(pts, ensure_ascii=False)};</script>
 <script>{js}</script>"""
-    return page("Lucky direction finder (Nine Star Ki)", body, path="uranai/", nav="uranai", depth=1,
+    return page("Nine Star Ki calculator: your lucky direction this month", body, path="uranai/", nav="uranai", depth=1,
                 desc="Enter your birthday and starting point to find Japanese power spots in your lucky direction this month, using Nine Star Ki (kyusei kigaku). Free, on your device.")
 
 
@@ -327,6 +327,25 @@ def build_about() -> str:
     return page("About", body, path="about/", nav="about", depth=1, desc="How Power Spot Meguri chooses Japan's power spots, what ki is, and shrine etiquette for visitors.")
 
 
+def build_feed(spots: list[dict], T: dict) -> str:
+    """英語の写真つきフィード（Pinterest の英語ボード用）"""
+    from email.utils import formatdate
+    import datetime as dt
+    items = []
+    for s in [x for x in spots if x.get("photos")][:150]:
+        t = T.get(s["id"]) or {}
+        u = f"{SITE_URL}/en/spots/{s['id']}/"
+        ph = s["photos"][0]
+        src = B.abs_img(ph["src"])
+        desc = f"{t.get('lead', '')} ({PREF_EN.get(s['pref'], '')}, Japan) Photo: {ph.get('author', '')} / {ph.get('license', '')} (Wikimedia Commons)"
+        items.append(f"<item><title>{e(name(s, T))} | Power spot in {e(PREF_EN.get(s['pref'], ''))}, Japan</title><link>{u}</link><guid isPermaLink=\"true\">{u}</guid>"
+                     f"<pubDate>{formatdate(dt.datetime(2026, 12, 10, tzinfo=dt.timezone.utc).timestamp())}</pubDate><description>{e(desc)}</description>"
+                     f'<enclosure url="{e(src)}" type="image/jpeg" length="0"/><media:content url="{e(src)}" medium="image"/></item>')
+    return ('<?xml version="1.0" encoding="UTF-8"?>\n<rss version="2.0" xmlns:media="http://search.yahoo.com/mrss/"><channel>'
+            f"<title>{EN_NAME} | {EN_TAG}</title><link>{SITE_URL}/en/</link><description>{e(EN_TAG)}</description><language>en</language>"
+            + "".join(items) + "</channel></rss>\n")
+
+
 def build(spots: list[dict], w) -> list[str]:
     global PR
     T = load_en()
@@ -337,4 +356,5 @@ def build(spots: list[dict], w) -> list[str]:
     w("en/uranai/index.html", build_uranai(spots, T))
     w("en/map/index.html", build_map(spots, T))
     w("en/about/index.html", build_about())
+    w("en/pins.xml", build_feed(spots, T))
     return ["en/", "en/map/", "en/uranai/", "en/about/"] + [f"en/spots/{s['id']}/" for s in spots]
