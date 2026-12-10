@@ -14,8 +14,8 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 OUT = ROOT / "public"
 SITE_URL = "https://kiba-meguri.pages.dev"
-SITE_NAME = "気場めぐり"
-TAGLINE = "全国のパワースポット・イヤシロチ"
+SITE_NAME = "パワースポットめぐり"
+TAGLINE = "全国の気場（イヤシロチ）をさがす"
 MIENAI_URL = "https://mienai-health.pages.dev"
 SALON_URL = "https://yoor.jp/door/QigongForest"
 LINE_URL = "https://lin.ee/RR93wuL"
@@ -26,7 +26,7 @@ HULALI_BOX = f"""<section class="blk hulali"><h2>気場から帰ったあとに<
 <p>気場で受け取ったものは、家に帰って三日もすると薄れる。僕はそれを、日々の気功でつなぎ直してきた。旅は入口で、続けるのは毎日の稽古のほうだ。</p>
 <p>HULALIのオンラインサロンでは、その稽古を一緒にやっている。ベーシックは月3,000円で、15分の同時遠隔気功がつく。じっくり話したい人には、個人のオンライン面談つきのKiパーソナル（月9,800円）がある。合うかどうかは、一度のぞいて自分で決めればいい。</p>
 <p class="btns"><a class="hb main" href="{SALON_URL}" target="_blank" rel="noopener">オンラインサロンを見る</a><a class="hb" href="{LINE_URL}" target="_blank" rel="noopener">公式LINEで話を聞く</a><a class="hb" href="{NOTE_URL}" target="_blank" rel="noopener">Noteを読む</a></p>
-<p class="note">仙道気功家・宗像朱利（HULALI）。気場めぐりの気の見立てを担当している。</p></section>"""
+<p class="note">仙道気功家・宗像朱利（HULALI）。パワースポットめぐりの気の見立てを担当している。</p></section>"""
 
 REGIONS = ["北海道", "東北", "関東", "中部", "近畿", "中国", "四国", "九州・沖縄"]
 REGION_COLOR = {
@@ -259,11 +259,11 @@ def page(title: str, body: str, *, path: str, desc: str, nav: str = "", extra_he
 <link rel="alternate" type="application/rss+xml" title="{SITE_NAME}" href="{SITE_URL}/feed.xml">
 <meta name="p:domain_verify" content="e540158bfa4d96a94ab13ba6fc8baf00"/>
 <meta property="og:title" content="{e(full_title)}"><meta property="og:description" content="{e(desc)}">
-<meta property="og:type" content="website"><meta property="og:url" content="{SITE_URL}/{urllib.parse.quote(path)}">
+{"" if "og:image" in extra_head else f'<meta property="og:image" content="{SITE_URL}/ogp.jpg"><meta name="twitter:card" content="summary_large_image">'}<meta property="og:type" content="website"><meta property="og:url" content="{SITE_URL}/{urllib.parse.quote(path)}">
 {ROBOTS_META}{FONTS}<style>{CSS}</style>{extra_head}</head><body>
 <header class="site"><div class="in"><a class="logo" href="{base}">{SITE_NAME}<small>{TAGLINE}</small></a><nav class="main">{navh}</nav></div></header>
 <main>{body}</main>
-<footer>{SITE_NAME}　運営：気場めぐり編集部（運営協力：HULALI）<br>
+<footer>{SITE_NAME}　運営：パワースポットめぐり編集部（運営協力：HULALI）<br>
 掲載情報は確認日時点のものです。参拝時間や御朱印の受付は変わることがあるので、出かける前に電話か公式で確かめてください。<br>
 <a href="{base}sagasu/">県・ご利益・由来から探す</a>　<a href="{MIENAI_URL}">姉妹サイト ミエナイ健康アーカイブ</a>　<a href="{MICHI_CAMP_URL}/">姉妹サイト くるま旅 道の駅しるべ</a>　<a href="{SALON_URL}" target="_blank" rel="noopener">HULALI オンラインサロン</a>　<a href="{LINE_URL}" target="_blank" rel="noopener">公式LINE</a></footer>
 </body></html>"""
@@ -314,7 +314,7 @@ PREF_ORDER = ["北海道", "青森県", "岩手県", "宮城県", "秋田県", "
               "香川県", "愛媛県", "高知県", "福岡県", "佐賀県", "長崎県", "熊本県", "大分県", "宮崎県", "鹿児島県", "沖縄県"]
 
 URANAI_FEAT = """<section class="uranai-feat" id="uranai-feat"><div class="ban9">四九二<br>三五七<br>八一六</div>
-<div class="kick">気場めぐりの看板　九星気学の吉方位占い</div>
+<div class="kick">このサイトの看板　九星気学の吉方位占い</div>
 <h2>行き先に迷ったら、<br>方角に決めてもらう。</h2>
 <div class="why"><div><b>何の占い？</b>九星気学。生まれた年と月の星から、今月あなたが動くとよい方角（吉方位）を読む、日本の暦の知恵。昔の人は旅立ちや引っ越しの前に、方角と日取りを選んできた。</div>
 <div><b>なぜ占う？</b>僕は気場を、どこへ行くかと同じくらい、いつ・どちらへ向かうかで選んできた。全国に193か所あると、人は迷って動けなくなる。だから方角に背中を押してもらう。迷う時間を減らして、まず出かける。そのための占い。</div></div>
@@ -410,7 +410,7 @@ document.getElementById('prefsel').onchange=ev=>{{const v=ev.target.value;docume
 apply();
 document.getElementById('reset').onclick=()=>{{for(const k in sel)delete sel[k];document.querySelectorAll('.filters .chip.on').forEach(x=>x.classList.remove('on'));apply()}};
 </script>"""
-    return page(SITE_NAME, body, path="", desc=f"{TAGLINE}。滝・山・巨石・湖・森・社など全国のパワースポットを、気の目線の解説、時間・駐車場（大型車の可否）・近くの道の駅、九星気学の吉方位占いつきで紹介。", nav="top")
+    return page(SITE_NAME, body, path="", desc=f"全国のパワースポット・イヤシロチ（気場）をさがす。滝・山・巨石・湖・森・社など全国のパワースポットを、気の目線の解説、時間・駐車場（大型車の可否）・近くの道の駅、九星気学の吉方位占いつきで紹介。", nav="top")
 
 
 def _load_points(name: str) -> list[dict]:
@@ -677,7 +677,7 @@ def build_map(spots: list[dict]) -> str:
 <p><button class="btn" id="near" style="width:100%;margin-top:12px;cursor:pointer">現在地から近い順に並べる</button></p>
 <ol id="list" class="plain"></ol>
 <div class="side" style="margin:14px 0"><b>Googleマップに全部入れる</b><br>
-<a href="/kiba-meguri.kml" download>気場めぐりの全スポット（KMLファイル）</a>をダウンロードして、<a href="https://www.google.com/maps/d/" target="_blank" rel="noopener">Googleマイマップ</a>で「新しい地図を作成」→「インポート」で読み込むと、Googleマップのアプリの「保存済み」→「マップ」からいつでも見られる。</div>
+<a href="/kiba-meguri.kml" download>パワースポットめぐりの全スポット（KMLファイル）</a>をダウンロードして、<a href="https://www.google.com/maps/d/" target="_blank" rel="noopener">Googleマイマップ</a>で「新しい地図を作成」→「インポート」で読み込むと、Googleマップのアプリの「保存済み」→「マップ」からいつでも見られる。</div>
 <p class="note">地図：<a href="https://maps.gsi.go.jp/development/ichiran.html" target="_blank" rel="noopener">地理院タイル</a>（国土地理院）</p>
 <script>
 const P={json.dumps(pts, ensure_ascii=False)};
@@ -736,9 +736,9 @@ def build_about() -> str:
 <p>場所で何を感じるかは、人によって本当に違う。同じ人でも、その日の体と心で受け取り方が変わる。ここに書いた見立ては、行き先を選ぶ手がかりとして読んでほしい。</p></section>
 <section class="blk"><h2>駐車場と大型車</h2><p>キャンピングカーやマイクロバスで行く人のために、駐車場に大型車が停められるかを印で示している。「大型車OK」は公式や自治体の案内で大型・バスの区画が確かめられた場所。「条件付き」は台数が少ない、時期で規制がかかる、手前の駐車場から歩くなどの場合。印のない場所は確認中。</p></section>
 <section class="blk"><h2>参拝について</h2><p>参拝の作法は、それぞれの寺社の決まりに従ってほしい。撮影禁止の場所では撮らない。積み石や御神木には触れない。</p></section>
-<section class="blk"><h2>運営について</h2><p>気場めぐり編集部が運営している。気の見立てには、仙道気功家・宗像朱利（HULALI）が協力している。</p>
+<section class="blk"><h2>運営について</h2><p>パワースポットめぐり編集部が運営している。気の見立てには、仙道気功家・宗像朱利（HULALI）が協力している。</p>
 <p><a href="https://yoor.jp/door/QigongForest">HULALI オンラインサロン</a>　<a href="https://lin.ee/RR93wuL">HULALI 公式LINE</a>　<a href="https://note.com/qigongforest">Note</a>　<a href="https://mienai-health.pages.dev">姉妹サイト ミエナイ健康アーカイブ</a></p></section>"""
-    return page("選び方", body, path="about/", desc="気場めぐりの選び方、駐車場の印、運営について。", nav="about", depth=1)
+    return page("選び方", body, path="about/", desc="パワースポットめぐりの選び方、駐車場の印、運営について。", nav="about", depth=1)
 
 
 def build_feed(spots: list[dict], pins: bool) -> str:
@@ -767,6 +767,33 @@ def build_feed(spots: list[dict], pins: bool) -> str:
     return ('<?xml version="1.0" encoding="UTF-8"?>\n<rss version="2.0" xmlns:media="http://search.yahoo.com/mrss/"><channel>'
             f"<title>{SITE_NAME}｜{TAGLINE}</title><link>{SITE_URL}/</link><description>{e(TAGLINE)}。気の目線で選んだ全国の気場。</description>"
             "<language>ja</language>" + "".join(items) + "</channel></rss>\n")
+
+
+def make_ogp(path: Path) -> None:
+    """トップ用のOGP画像（1200x630）。華厳の滝の写真に名前を重ねる。"""
+    try:
+        from PIL import Image, ImageDraw, ImageFont, ImageFilter
+    except ImportError:
+        return
+    src = ROOT / "images" / "kegon" / "1.jpg"
+    fonts = ["/usr/share/fonts/truetype/wqy/wqy-zenhei.ttc", "/usr/share/fonts/opentype/noto/NotoSansCJK-Bold.ttc"]
+    font = next((f for f in fonts if Path(f).exists()), None)
+    if not src.exists() or not font:
+        return
+    im = Image.open(src).convert("RGB")
+    w, h = im.size; r = max(1200 / w, 630 / h)
+    im = im.resize((round(w * r), round(h * r)))
+    l, t = (im.width - 1200) // 2, (im.height - 630) // 2
+    im = im.crop((l, t, l + 1200, t + 630))
+    sh = Image.new("RGBA", (1200, 630), (0, 0, 0, 0)); d = ImageDraw.Draw(sh)
+    for y in range(630):
+        d.line([(0, y), (1200, y)], fill=(10, 20, 30, int(40 + 150 * y / 630)))
+    im = Image.alpha_composite(im.convert("RGBA"), sh)
+    d = ImageDraw.Draw(im)
+    d.text((70, 330), SITE_NAME, font=ImageFont.truetype(font, 92), fill="white", stroke_width=2, stroke_fill=(0, 0, 0))
+    d.text((74, 455), TAGLINE, font=ImageFont.truetype(font, 46), fill=(240, 217, 160), stroke_width=1, stroke_fill=(0, 0, 0))
+    d.text((74, 530), "滝・山・巨石・湖・森・社　九星気学の吉方位占いつき", font=ImageFont.truetype(font, 30), fill="white")
+    im.convert("RGB").save(path, "JPEG", quality=85)
 
 
 def main() -> None:
@@ -814,6 +841,7 @@ def main() -> None:
     w("kiba-meguri.kml", f'<?xml version="1.0" encoding="UTF-8"?><kml xmlns="http://www.opengis.net/kml/2.2"><Document><name>{SITE_NAME}</name>{pm}</Document></kml>')
     if (ROOT / "images").exists():
         shutil.copytree(ROOT / "images", OUT / "images")
+    make_ogp(OUT / "ogp.jpg")
     if PRIVATE:
         w("robots.txt", "User-agent: *\nDisallow: /\n")
     else:
