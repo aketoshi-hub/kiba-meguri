@@ -112,7 +112,7 @@ URANAI_FEAT = """<section class="uranai-feat" id="uranai-feat"><div class="ban9"
 <div class="kick">Our signature feature: Nine Star Ki lucky directions</div>
 <h2>Can't decide where to go?<br>Let the direction decide.</h2>
 <div class="why"><div><b>What is it?</b>Nine Star Ki (kyusei kigaku) is a Japanese calendar tradition. From the stars of your birth year and month, it reads which directions are lucky for you to travel this month. People in Japan have long chosen the day and direction before a journey or a move.</div>
-<div><b>Why use it?</b>With nearly two hundred spots across Japan, it is easy to freeze. Our ki advisor has always chosen power spots by when and which way to go as much as by where. Let the direction give you a push, spend less time deciding, and just go.</div></div>
+<div><b>Why use it?</b>With so many spots across Japan, it is easy to freeze. Our ki advisor has always chosen power spots by when and which way to go as much as by where. Let the direction give you a push, spend less time deciding, and just go.</div></div>
 <div class="steps"><div><b>1</b>Enter your birthday</div><div><b>2</b>Pick where you start (your location or any prefecture)</div><div><b>3</b>Get spots in your lucky direction, plus lucky days</div></div>
 <a class="go" href="uranai/">Try it free →</a>
 <p style="font-size:12px;margin:12px 0 0;opacity:.8">Your birthday is calculated on your device and never sent anywhere. It is a way to pick a destination, not a promise of results.</p></section>"""
