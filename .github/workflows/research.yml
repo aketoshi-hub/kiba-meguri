@@ -1,0 +1,32 @@
+name: 候補地を下調べする（Wikipedia）
+
+on:
+  push:
+    paths:
+      - data/candidates/*.txt
+      - scripts/research_candidates.py
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: research
+  cancel-in-progress: false
+
+jobs:
+  research:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python scripts/research_candidates.py
+      - name: 結果を保存
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898283+github-actions[bot]@users.noreply.github.com"
+          git add data/candidates/out
+          git diff --cached --quiet || (git commit -m "候補地の下調べ結果" && git pull --rebase && git push)
