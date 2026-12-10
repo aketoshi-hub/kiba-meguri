@@ -158,6 +158,7 @@ background:radial-gradient(90% 120% at 100% 0%,#7a5aa6 0%,transparent 55%),radia
 .uranai-feat .why b{display:block;color:#f0d9a0;font-size:15px;margin-bottom:2px}
 .hero-slide .ura{display:inline-flex;align-items:center;gap:8px;margin-top:16px;background:linear-gradient(135deg,#f0d9a0,#e7b765);color:#2a2238;font-weight:700;padding:12px 20px;border-radius:999px;text-decoration:none;box-shadow:0 6px 20px rgba(0,0,0,.3);font-size:15px}
 .hero-slide .ura small{font-weight:400;font-size:12px}
+nav.main a.lang{border:1px solid var(--line);font-weight:700;letter-spacing:.05em}
 nav.main a.ura-nav{background:#3a2c55;color:#f0d9a0 !important;border-radius:999px;padding-left:12px;padding-right:12px}
 .uranai-feat .go{display:inline-block;background:#f0d9a0;color:#2a2238;font-weight:700;padding:12px 22px;border-radius:999px;text-decoration:none}
 .uranai-feat .ban9{position:absolute;right:-30px;top:-30px;width:170px;opacity:.13;font-size:40px;line-height:1.3;font-family:"Noto Serif JP",serif;text-align:center;pointer-events:none}
@@ -253,11 +254,17 @@ def page(title: str, body: str, *, path: str, desc: str, nav: str = "", extra_he
     full_title = f"{title}｜{SITE_NAME}" if title != SITE_NAME else f"{SITE_NAME}｜{TAGLINE}"
     items = [("", "気場をさがす", "top"), ("map/", "地図", "map"), ("uranai/", "🧭吉方位占い", "uranai"), ("about/", "選び方", "about")]
     navh = "".join(f'<a href="{base}{u}" class="{"on" if k == nav else ""}{" ura-nav" if k == "uranai" else ""}">{t}</a>' for u, t, k in items)
+    has_en = path in ("", "map/", "uranai/", "about/") or path.startswith("spots/")
+    alt = ""
+    if has_en:
+        navh += f'<a href="{base}en/{path}" class="lang" lang="en" hreflang="en">EN</a>'
+        alt = (f'<link rel="alternate" hreflang="ja" href="{SITE_URL}/{path}"><link rel="alternate" hreflang="en" href="{SITE_URL}/en/{path}">'
+               f'<link rel="alternate" hreflang="x-default" href="{SITE_URL}/{path}">')
     return f"""<!doctype html><html lang="ja"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{e(full_title)}</title><meta name="description" content="{e(desc)}">
 <link rel="canonical" href="{SITE_URL}/{urllib.parse.quote(path)}">
-<link rel="alternate" type="application/rss+xml" title="{SITE_NAME}" href="{SITE_URL}/feed.xml">
+<link rel="alternate" type="application/rss+xml" title="{SITE_NAME}" href="{SITE_URL}/feed.xml">{alt}
 <meta name="p:domain_verify" content="e540158bfa4d96a94ab13ba6fc8baf00"/>
 <meta property="og:title" content="{e(full_title)}"><meta property="og:description" content="{e(desc)}">
 {"" if "og:image" in extra_head else f'<meta property="og:image" content="{SITE_URL}/ogp.jpg"><meta name="twitter:card" content="summary_large_image">'}<meta property="og:type" content="website"><meta property="og:url" content="{SITE_URL}/{urllib.parse.quote(path)}">
@@ -797,7 +804,7 @@ def make_ogp(path: Path) -> None:
     im.convert("RGB").save(path, "JPEG", quality=85)
 
 
-def main() -> None:
+def load_spots() -> list[dict]:
     spots = json.loads((ROOT / "data" / "spots.json").read_text(encoding="utf-8"))
     geo = json.loads((ROOT / "data" / "geo.json").read_text(encoding="utf-8")) if (ROOT / "data" / "geo.json").exists() else {}
     photos = json.loads((ROOT / "data" / "photos.json").read_text(encoding="utf-8")) if (ROOT / "data" / "photos.json").exists() else {}
@@ -809,6 +816,11 @@ def main() -> None:
             s["official"] = g["official"]
         s["jawiki"] = g.get("jawiki")
         s["photos"] = s.get("photos") or photos.get(s["id"]) or []
+    return spots
+
+
+def main() -> None:
+    spots = load_spots()
     if OUT.exists():
         shutil.rmtree(OUT)
     OUT.mkdir()
@@ -836,6 +848,9 @@ def main() -> None:
     w("feed.xml", build_feed(spots, pins=False))
     w("pins.xml", build_feed(spots, pins=True))
     w(f"{INDEXNOW_KEY}.txt", INDEXNOW_KEY)
+    sys.path.insert(0, str(ROOT / "scripts"))
+    import build_en
+    urls += build_en.build(spots, w)
     w("sitemap.xml", '<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'
       + "".join(f"<url><loc>{SITE_URL}/{u}</loc></url>" for u in urls) + "</urlset>")
     pm = "".join(f"<Placemark><name>{e(s['name'])}</name><description>{e(s['pref'])}　{e(s['lead'])} {SITE_URL}/spots/{s['id']}/</description><Point><coordinates>{s['lng']},{s['lat']},0</coordinates></Point></Placemark>" for s in spots)
