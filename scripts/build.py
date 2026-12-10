@@ -152,6 +152,12 @@ background:radial-gradient(90% 120% at 100% 0%,#7a5aa6 0%,transparent 55%),radia
 .uranai-feat .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:14px 0 18px}
 .uranai-feat .steps div{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.18);border-radius:12px;padding:8px 10px;font-size:13px;line-height:1.5}
 .uranai-feat .steps b{display:block;color:#f0d9a0;font-size:12px;letter-spacing:.1em}
+.uranai-feat .why{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:10px;margin:6px 0 4px}
+.uranai-feat .why div{background:rgba(255,255,255,.08);border-radius:14px;padding:12px 14px;font-size:14px;line-height:1.75;color:#efe8f5}
+.uranai-feat .why b{display:block;color:#f0d9a0;font-size:15px;margin-bottom:2px}
+.hero-slide .ura{display:inline-flex;align-items:center;gap:8px;margin-top:16px;background:linear-gradient(135deg,#f0d9a0,#e7b765);color:#2a2238;font-weight:700;padding:12px 20px;border-radius:999px;text-decoration:none;box-shadow:0 6px 20px rgba(0,0,0,.3);font-size:15px}
+.hero-slide .ura small{font-weight:400;font-size:12px}
+nav.main a.ura-nav{background:#3a2c55;color:#f0d9a0 !important;border-radius:999px;padding-left:12px;padding-right:12px}
 .uranai-feat .go{display:inline-block;background:#f0d9a0;color:#2a2238;font-weight:700;padding:12px 22px;border-radius:999px;text-decoration:none}
 .uranai-feat .ban9{position:absolute;right:-30px;top:-30px;width:170px;opacity:.13;font-size:40px;line-height:1.3;font-family:"Noto Serif JP",serif;text-align:center;pointer-events:none}
 .explain{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px;margin:16px 0 22px}
@@ -244,8 +250,8 @@ FONTS = ('<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="
 def page(title: str, body: str, *, path: str, desc: str, nav: str = "", extra_head: str = "", depth: int = 0) -> str:
     base = "../" * depth
     full_title = f"{title}｜{SITE_NAME}" if title != SITE_NAME else f"{SITE_NAME}｜{TAGLINE}"
-    items = [("", "気場をさがす", "top"), ("map/", "地図", "map"), ("uranai/", "今行くならここ", "uranai"), ("about/", "選び方", "about")]
-    navh = "".join(f'<a href="{base}{u}" class="{"on" if k == nav else ""}">{t}</a>' for u, t, k in items)
+    items = [("", "気場をさがす", "top"), ("map/", "地図", "map"), ("uranai/", "🧭吉方位占い", "uranai"), ("about/", "選び方", "about")]
+    navh = "".join(f'<a href="{base}{u}" class="{"on" if k == nav else ""}{" ura-nav" if k == "uranai" else ""}">{t}</a>' for u, t, k in items)
     return f"""<!doctype html><html lang="ja"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{e(full_title)}</title><meta name="description" content="{e(desc)}">
@@ -307,13 +313,14 @@ PREF_ORDER = ["北海道", "青森県", "岩手県", "宮城県", "秋田県", "
               "滋賀県", "京都府", "大阪府", "兵庫県", "奈良県", "和歌山県", "鳥取県", "島根県", "岡山県", "広島県", "山口県", "徳島県",
               "香川県", "愛媛県", "高知県", "福岡県", "佐賀県", "長崎県", "熊本県", "大分県", "宮崎県", "鹿児島県", "沖縄県"]
 
-URANAI_FEAT = """<section class="uranai-feat"><div class="ban9">四九二<br>三五七<br>八一六</div>
-<div class="kick">九星気学 × 気場</div>
-<h2>今月、どの方角へ行くか。<br>生年月日で決める。</h2>
-<p>九星気学は、生まれた年と月の星から、その月に動くとよい方角（吉方位）を読む日本の暦の知恵。昔の人は大事な旅や引っ越しの前に、方角と日取りを選んできた。その考え方で、今のあなたにとっての吉方位を出し、その方角にある気場を近い順に並べる。</p>
-<div class="steps"><div><b>1</b>生年月日を入れる</div><div><b>2</b>出発地を選ぶ</div><div><b>3</b>吉方位の気場と吉日が出る</div></div>
-<a class="go" href="{base}uranai/">今行くならここ、を占う</a>
-<p style="font-size:12px;margin:12px 0 0;opacity:.8">無料。生年月日は端末の中で計算し、どこにも送らない。</p></section>"""
+URANAI_FEAT = """<section class="uranai-feat" id="uranai-feat"><div class="ban9">四九二<br>三五七<br>八一六</div>
+<div class="kick">気場めぐりの看板　九星気学の吉方位占い</div>
+<h2>行き先に迷ったら、<br>方角に決めてもらう。</h2>
+<div class="why"><div><b>何の占い？</b>九星気学。生まれた年と月の星から、今月あなたが動くとよい方角（吉方位）を読む、日本の暦の知恵。昔の人は旅立ちや引っ越しの前に、方角と日取りを選んできた。</div>
+<div><b>なぜ占う？</b>僕は気場を、どこへ行くかと同じくらい、いつ・どちらへ向かうかで選んできた。全国に193か所あると、人は迷って動けなくなる。だから方角に背中を押してもらう。迷う時間を減らして、まず出かける。そのための占い。</div></div>
+<div class="steps"><div><b>1</b>生年月日を入れる</div><div><b>2</b>出発地を選ぶ（現在地か47都道府県）</div><div><b>3</b>吉方位の気場と吉日が出る</div></div>
+<a class="go" href="{base}uranai/">無料で占う　→</a>
+<p style="font-size:12px;margin:12px 0 0;opacity:.8">生年月日は端末の中で計算し、どこにも送らない。占いは行き先を選ぶきっかけで、結果を約束するものではない。</p></section>"""
 
 
 def build_index(spots: list[dict]) -> str:
@@ -347,8 +354,10 @@ def build_index(spots: list[dict]) -> str:
 <span class="kick">全国のパワースポット・イヤシロチ</span>
 <h1>あなたのイヤシロチが<br>見つかる。</h1>
 <p>滝、山、巨石、湖、森、古い社。気が満ちる場所を全国から{len(spots)}か所。種類で、地方で、生年月日の吉方位で探せる。</p>
+<a class="ura" href="uranai/">🧭 吉方位の気場を占う <small>無料・生年月日だけ</small></a><br>
 <a class="nmtag" id="hsnm" href="{"spots/" + first[0]["id"] + "/" if first else "#"}" style="color:#fff;text-decoration:none">📍 {e(first[0]["name"]) + "（" + e(first[0]["pref"]) + "）" if first else ""}</a>
 </div><div class="credit">写真：<a id="hscr" href="{e(first[1].get("page", "")) if first else "#"}" target="_blank" rel="noopener">{e(first[1].get("author", "")) + " / " + e(first[1].get("license", "")) if first else ""}</a>（Wikimedia Commons）</div></div>
+{URANAI_FEAT.replace("{base}", "")}
 <section class="about-box">
 <h2>このサイトについて</h2>
 <p>厳選した気場（イヤシロチ）と、今のあなたにとって気が強く働く場所を探せるサイト。イヤシロチは、昭和の研究者・楢崎皐月が、草木がよく育ち、人が心地よく過ごせる土地を呼んだ言葉。パワースポットと呼ばれてきた場所を、気の流れという目でもう一度選び直し、なぜそこが気場なのかを一か所ずつ書いた。</p>
@@ -358,7 +367,6 @@ def build_index(spots: list[dict]) -> str:
 <div style="--c:#3f8f3a"><b>車で行ける情報</b>時間、駐車場と大型車の可否、近くの道の駅・温泉・店まで。</div>
 </div></section>
 <div class="kinds-big" id="kb">{kinds_big}</div>
-{URANAI_FEAT.replace("{base}", "")}
 <div class="filters">
 <div class="lab">地方</div><div class="chips">{rg}</div>
 <div class="lab">種類</div><div class="chips">{kinds_row}</div>
@@ -693,7 +701,7 @@ def build_uranai(spots: list[dict]) -> str:
     pts = [{"id": s["id"], "name": s["name"], "pref": s["pref"], "lat": s["lat"], "lng": s["lng"], "ki": s["ki_tags"], "kigan": s["kigan"]} for s in spots]
     js = (ROOT / "site" / "kyusei.js").read_text(encoding="utf-8")
     body = f"""<div class="hero" style="padding-bottom:16px"><h1>今行くなら、ここ。</h1>
-<p>生年月日を入れるだけで、今月あなたが動くとよい方角を出し、その方角にある気場を近い順に選ぶ。迷ったら、方角に決めてもらえばいい。</p></div>
+<p>使うのは九星気学。生まれた年と月の星から、今月あなたが動くとよい方角（吉方位）を出し、その方角にある気場を近い順に選ぶ。行き先に迷って動けないくらいなら、方角に決めてもらえばいい。僕はそうやって出かけてきた。</p></div>
 
 <div class="form">
 <label for="bd">生年月日</label><input type="date" id="bd" value="1970-01-01">
