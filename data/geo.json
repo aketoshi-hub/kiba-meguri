@@ -1518,5 +1518,422 @@
   "official": null,
   "jawiki": null,
   "distance_km": 2.6
+ },
+ "ashiribetsu": {
+  "qid": "Q17191314",
+  "lat": 42.917014,
+  "lng": 141.372389,
+  "official": null,
+  "jawiki": "アシリベツの滝",
+  "distance_km": 0.0
+ },
+ "inkura": {
+  "qid": "Q11287327",
+  "lat": 42.637828,
+  "lng": 141.336386,
+  "official": null,
+  "jawiki": "インクラの滝",
+  "distance_km": 0.0
+ },
+ "garo": {
+  "qid": "Q11634928",
+  "lat": 42.597167,
+  "lng": 139.996139,
+  "official": null,
+  "jawiki": "賀老の滝",
+  "distance_km": 0.0
+ },
+ "kurokuma": {
+  "qid": "Q11265725",
+  "lat": 40.6295,
+  "lng": 140.110472,
+  "official": null,
+  "jawiki": "くろくまの滝",
+  "distance_km": 0.0
+ },
+ "fudo-hachimantai": {
+  "qid": null
+ },
+ "komagata-jinja": {
+  "qid": "Q11668370",
+  "lat": 39.136614,
+  "lng": 141.138014,
+  "official": "https://komagata.iwate.jp/",
+  "jawiki": "駒形神社",
+  "distance_km": 0.0
+ },
+ "omonoimi-fukura": {
+  "qid": "Q135194453",
+  "lat": 39.075283,
+  "lng": 139.878929,
+  "official": null,
+  "jawiki": null,
+  "distance_km": 0.0
+ },
+ "namegawa-otaki": {
+  "qid": "Q11565006",
+  "lat": 37.778889,
+  "lng": 140.220833,
+  "official": null,
+  "jawiki": "滑川大滝",
+  "distance_km": 0.0
+ },
+ "choshigataki-koriyama": {
+  "qid": "Q11650209",
+  "lat": 37.581111,
+  "lng": 140.268056,
+  "official": null,
+  "jawiki": "銚子ケ滝",
+  "distance_km": 0.0
+ },
+ "otsujigataki": {
+  "qid": "Q11369924",
+  "lat": 37.247778,
+  "lng": 140.391667,
+  "official": null,
+  "jawiki": "乙字ケ滝",
+  "distance_km": 0.0
+ },
+ "jofu": {
+  "qid": "Q38276689",
+  "lat": 36.645,
+  "lng": 138.563556,
+  "official": null,
+  "jawiki": "常布の滝",
+  "distance_km": 0.0
+ },
+ "tanashita-fudo": {
+  "qid": "Q11538993",
+  "lat": 36.571639,
+  "lng": 139.059083,
+  "official": null,
+  "jawiki": "棚下不動滝",
+  "distance_km": 0.0
+ },
+ "nukisaki": {
+  "qid": "Q10863796",
+  "lat": 36.255142,
+  "lng": 138.857875,
+  "official": "http://www.nukisaki.or.jp/index.html",
+  "jawiki": "一之宮貫前神社",
+  "distance_km": 0.0
+ },
+ "marugami": {
+  "qid": "Q11368412",
+  "lat": 35.994161,
+  "lng": 138.882092,
+  "official": null,
+  "jawiki": "丸神の滝",
+  "distance_km": 0.3
+ },
+ "hikawa-omiya": {
+  "qid": "Q703633",
+  "lat": 35.917037,
+  "lng": 139.629461,
+  "official": "https://musashiichinomiya-hikawa.or.jp/",
+  "jawiki": "氷川神社",
+  "distance_km": 0.0
+ },
+ "shasui": {
+  "qid": "Q38154",
+  "lat": 35.3525,
+  "lng": 139.061667,
+  "official": null,
+  "jawiki": "洒水の滝",
+  "distance_km": 0.0
+ },
+ "suzaki-jinja": {
+  "qid": "Q11556513",
+  "lat": 34.968122,
+  "lng": 139.758306,
+  "official": null,
+  "jawiki": "洲崎神社",
+  "distance_km": 0.0
+ },
+ "awa-jinja": {
+  "qid": "Q705547",
+  "lat": 34.922224,
+  "lng": 139.836581,
+  "official": "http://www.awajinjya.org/",
+  "jawiki": "安房神社",
+  "distance_km": 0.0
+ },
+ "suzugataki": {
+  "qid": "Q11648347",
+  "lat": 38.343889,
+  "lng": 139.665194,
+  "official": null,
+  "jawiki": "鈴ヶ滝",
+  "distance_km": 0.0
+ },
+ "sanbondaki": {
+  "qid": "Q11355746",
+  "lat": 36.118556,
+  "lng": 137.593639,
+  "official": null,
+  "jawiki": "三本滝",
+  "distance_km": 0.0
+ },
+ "neo-taki": {
+  "qid": "Q11536285",
+  "lat": 35.932222,
+  "lng": 137.370833,
+  "official": null,
+  "jawiki": "根尾の滝",
+  "distance_km": 0.0
+ },
+ "kehi-jingu": {
+  "qid": "Q11129346",
+  "lat": 35.654716,
+  "lng": 136.074733,
+  "official": "http://kehijingu.jp",
+  "jawiki": "氣比神宮",
+  "distance_km": 0.0
+ },
+ "wakasahime": {
+  "qid": "Q11616630",
+  "lat": 35.466083,
+  "lng": 135.778472,
+  "official": null,
+  "jawiki": "若狭彦神社",
+  "distance_km": 0.0
+ },
+ "otodome": {
+  "qid": null
+ },
+ "abe-otaki": {
+  "qid": "Q37476",
+  "lat": 35.299722,
+  "lng": 138.351667,
+  "official": null,
+  "jawiki": "安倍の大滝",
+  "distance_km": 0.1
+ },
+ "atera-nanataki": {
+  "qid": "Q11657385",
+  "lat": 34.950246,
+  "lng": 137.645589,
+  "official": null,
+  "jawiki": "阿寺の七滝",
+  "distance_km": 0.4
+ },
+ "okuni-jinja": {
+  "qid": "Q421597",
+  "lat": 34.8475,
+  "lng": 137.899167,
+  "official": "http://www.okunijinja.or.jp/",
+  "jawiki": "小国神社",
+  "distance_km": 0.0
+ },
+ "kotonomama": {
+  "qid": "Q11371148",
+  "lat": 34.798404,
+  "lng": 138.075484,
+  "official": "http://kotonomama.org/",
+  "jawiki": "事任八幡宮",
+  "distance_km": 0.0
+ },
+ "saruo": {
+  "qid": "Q11572094",
+  "lat": 35.433889,
+  "lng": 134.614444,
+  "official": null,
+  "jawiki": "猿尾滝",
+  "distance_km": 0.0
+ },
+ "hara-fudo": {
+  "qid": "Q11409374",
+  "lat": 35.197983,
+  "lng": 134.501839,
+  "official": null,
+  "jawiki": "原不動滝",
+  "distance_km": 0.0
+ },
+ "hiraoka-jinja": {
+  "qid": "Q32422",
+  "lat": 34.669953,
+  "lng": 135.65107,
+  "official": "http://www.hiraoka-jinja.org/",
+  "jawiki": "枚岡神社",
+  "distance_km": 0.0
+ },
+ "izawa-jinja": {
+  "qid": "Q11379325",
+  "lat": 34.473302,
+  "lng": 136.875478,
+  "official": null,
+  "jawiki": "伊射波神社",
+  "distance_km": 0.1
+ },
+ "izanagi-jingu": {
+  "qid": "Q10884977",
+  "lat": 34.460204,
+  "lng": 134.852498,
+  "official": "https://kuniuminoshima.jp/%e4%bc%8a%e5%bc%89%e8%ab%be%e7%a5%9e%e5%ae%ae/",
+  "jawiki": "伊弉諾神宮",
+  "distance_km": 0.0
+ },
+ "niutsuhime": {
+  "qid": "Q705154",
+  "lat": 34.262893,
+  "lng": 135.521848,
+  "official": "https://niutsuhime.or.jp/",
+  "jawiki": "丹生都比売神社",
+  "distance_km": 0.0
+ },
+ "fudo-nanae": {
+  "qid": "Q11361589",
+  "lat": 34.096278,
+  "lng": 135.954028,
+  "official": null,
+  "jawiki": "不動七重の滝",
+  "distance_km": 0.0
+ },
+ "kuwanoki": {
+  "qid": "Q17216692",
+  "lat": 33.722222,
+  "lng": 135.936,
+  "official": null,
+  "jawiki": "桑ノ木の滝",
+  "distance_km": 0.0
+ },
+ "haso": {
+  "qid": "Q11391733",
+  "lat": 33.646111,
+  "lng": 135.478611,
+  "official": null,
+  "jawiki": "八草の滝",
+  "distance_km": 0.0
+ },
+ "mizuwakasu": {
+  "qid": "Q11549109",
+  "lat": 36.280128,
+  "lng": 133.248989,
+  "official": null,
+  "jawiki": "水若酢神社",
+  "distance_km": 0.0
+ },
+ "dangyo": {
+  "qid": "Q11429459",
+  "lat": 36.240556,
+  "lng": 133.236111,
+  "official": null,
+  "jawiki": "壇鏡の滝",
+  "distance_km": 0.0
+ },
+ "yurahime": {
+  "qid": "Q11577626",
+  "lat": 36.092034,
+  "lng": 132.987866,
+  "official": null,
+  "jawiki": "由良比女神社",
+  "distance_km": 0.0
+ },
+ "goryu-jakuchi": {
+  "qid": "Q11455668",
+  "lat": 34.430714,
+  "lng": 132.055511,
+  "official": null,
+  "jawiki": "寂地峡",
+  "distance_km": 0.0
+ },
+ "oasahiko": {
+  "qid": "Q723417",
+  "lat": 34.170749,
+  "lng": 134.502561,
+  "official": "http://www.ooasahikojinja.jp/",
+  "jawiki": "大麻比古神社",
+  "distance_km": 0.0
+ },
+ "ryuo-taki": {
+  "qid": "Q11679302",
+  "lat": 33.768231,
+  "lng": 133.761228,
+  "official": null,
+  "jawiki": "龍王の滝",
+  "distance_km": 0.0
+ },
+ "yukiwa": {
+  "qid": "Q11659948",
+  "lat": 33.200328,
+  "lng": 132.647697,
+  "official": null,
+  "jawiki": "雪輪の滝",
+  "distance_km": 0.0
+ },
+ "kannon-karatsu": {
+  "qid": null
+ },
+ "yodohime": {
+  "qid": "Q11613317",
+  "lat": 33.326271,
+  "lng": 130.268291,
+  "official": "http://yodohime.area9.jp/",
+  "jawiki": "與止日女神社",
+  "distance_km": 0.0
+ },
+ "kora-taisha": {
+  "qid": "Q715647",
+  "lat": 33.301583,
+  "lng": 130.565482,
+  "official": "http://www.kourataisya.or.jp/",
+  "jawiki": "高良大社",
+  "distance_km": 0.0
+ },
+ "shindo": {
+  "qid": "Q11660657",
+  "lat": 33.169139,
+  "lng": 131.225556,
+  "official": null,
+  "jawiki": "震動の滝",
+  "distance_km": 0.0
+ },
+ "mukabaki": {
+  "qid": "Q11279537",
+  "lat": 32.625278,
+  "lng": 131.581111,
+  "official": null,
+  "jawiki": "むかばきの滝",
+  "distance_km": 0.0
+ },
+ "sendan-todoro": {
+  "qid": "Q11536189",
+  "lat": 32.52317,
+  "lng": 130.89296,
+  "official": null,
+  "jawiki": "栴檀轟の滝",
+  "distance_km": 0.0
+ },
+ "kaname": {
+  "qid": "Q11677247",
+  "lat": 32.193889,
+  "lng": 130.694444,
+  "official": null,
+  "jawiki": "鹿目の滝",
+  "distance_km": 0.0
+ },
+ "kagoshima-jingu": {
+  "qid": "Q704695",
+  "lat": 31.753712,
+  "lng": 130.737873,
+  "official": "https://kagoshima-jingu.jp/",
+  "jawiki": "鹿児島神宮",
+  "distance_km": 0.0
+ },
+ "hirakiki": {
+  "qid": "Q3136198",
+  "lat": 31.207946,
+  "lng": 130.539631,
+  "official": null,
+  "jawiki": "枚聞神社",
+  "distance_km": 0.0
+ },
+ "naminoue": {
+  "qid": "Q704636",
+  "lat": 26.220636,
+  "lng": 127.671352,
+  "official": "http://naminouegu.jp/",
+  "jawiki": "波上宮",
+  "distance_km": 0.0
  }
 }
