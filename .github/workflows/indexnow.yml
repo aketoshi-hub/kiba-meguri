@@ -2,7 +2,7 @@ name: 更新をBingに知らせる（IndexNow）
 on:
   push:
     branches: [claude/project-thread-a75vhc]
-    paths: [data/spots.json, scripts/build.py]
+    paths: [data/spots.json, data/photos.json, scripts/build.py, scripts/build_en.py, "data/en/**"]
   workflow_dispatch:
 jobs:
   ping:
