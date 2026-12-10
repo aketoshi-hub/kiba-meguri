@@ -101,7 +101,7 @@ def card(s: dict, T: dict, base: str) -> str:
     tags = "".join(f'<span class="tag ki">{KI_EN.get(x, x)}</span>' for x in s["ki_tags"])
     if s.get("large") == "可":
         tags += '<span class="tag" style="background:#e3f0e3;border-color:#b7d3b7;color:#2f6b3a">Large vehicles OK</span>'
-    data = {"region": REGION_EN.get(s["region"]), "kind": GROUP_EN.get(g), "ki": [KI_EN.get(x, x) for x in s["ki_tags"]]}
+    data = {"region": REGION_EN.get(s["region"]), "pref": PREF_EN.get(s["pref"], s["pref"]), "kind": GROUP_EN.get(g), "ki": [KI_EN.get(x, x) for x in s["ki_tags"]]}
     return f"""<a class="card" style="--c:{c}" href="{base}spots/{s['id']}/" data-f='{e(json.dumps(data))}'>
 <div class="ph" style="{B.ph_style(s)}"><span class="pf"><span class="dot">{e(REGION_EN.get(s['region'], ''))}</span>{e(PREF_EN.get(s['pref'], s['pref']))} · {e(KIND_EN.get(s.get('kind', ''), s.get('kind', '')))}</span>
 <span class="nm">{e(name(s, T))}</span></div>
@@ -123,6 +123,11 @@ def build_index(spots: list[dict], T: dict) -> str:
     present = {B.kind_group(s.get("kind", "")) for s in spots}
     rg = "".join(f'<button class="chip rg" style="--c:{B.REGION_ACCENT[r]}" data-k="region" data-v="{e(REGION_EN[r])}">{e(REGION_EN[r])}</button>' for r in regions)
     kd = "".join(f'<button class="chip kd" style="--c:{B.KIND_COLOR[g]}" data-k="kind" data-v="{e(GROUP_EN[g])}">{B.KIND_ICON.get(g, "")} {e(GROUP_EN[g])}</button>' for g, _ in B.KIND_GROUP if g in present)
+    prefs = sorted({s["pref"] for s in spots}, key=lambda x: B.PREF_ORDER.index(x) if x in B.PREF_ORDER else 99)
+    pref_n = {x: sum(1 for s in spots if s["pref"] == x) for x in prefs}
+    pref_r = {s["pref"]: s["region"] for s in spots}
+    pf = "".join(f'<button class="chip pf" style="--c:{B.REGION_ACCENT.get(pref_r[x], "#555")}" data-k="pref" data-v="{e(PREF_EN[x])}" data-r="{e(REGION_EN[pref_r[x]])}">{e(PREF_EN[x])}<small style="opacity:.6"> {pref_n[x]}</small></button>' for x in prefs)
+    prefopts = '<option value="">All prefectures</option>' + "".join(f'<option value="{e(PREF_EN[x])}">{e(PREF_EN[x])} ({pref_n[x]})</option>' for x in prefs)
     ki = "".join(f'<button class="chip kk" data-k="ki" data-v="{v}">{v}</button>' for v in KI_EN.values())
     kn = {g: sum(1 for s in spots if B.kind_group(s.get("kind", "")) == g) for g, _ in B.KIND_GROUP}
     big = "".join(f'<button style="--c:{B.KIND_COLOR[g]}" data-kind="{e(GROUP_EN[g])}"><span class="ic">{B.KIND_ICON.get(g, "")}</span>{e(GROUP_EN[g])}<small>{kn[g]} spots</small></button>' for g, _ in B.KIND_GROUP if kn.get(g))
@@ -150,6 +155,7 @@ def build_index(spots: list[dict], T: dict) -> str:
 <div class="kinds-big" id="kb">{big}</div>
 <div class="filters">
 <div class="lab">Region</div><div class="chips">{rg}</div>
+<div class="lab">Prefecture</div><div class="chips" id="prefs"><select id="prefsel" style="padding:7px 10px;border-radius:999px;border:1px solid var(--line);font-size:14px;font-family:inherit;background:#fff">{prefopts}</select>{pf}</div>
 <div class="lab">Type</div><div class="chips">{kd}</div>
 <div class="lab">Quality of ki</div><div class="chips">{ki}</div>
 </div>
@@ -162,17 +168,27 @@ def build_index(spots: list[dict], T: dict) -> str:
   const nm=document.getElementById('hsnm');nm.textContent='📍 '+b.dataset.nm;nm.href=b.dataset.href;
   const cr=document.getElementById('hscr');cr.textContent=b.dataset.cr;cr.href=b.dataset.url}},6000)}})();
 const sel={{}};
-function apply(){{let n=0;document.querySelectorAll('#grid .card').forEach(c=>{{const f=JSON.parse(c.dataset.f);
- const ok=Object.entries(sel).every(([k,v])=>Array.isArray(f[k])?f[k].includes(v):f[k]===v);c.style.display=ok?'':'none';if(ok)n++}});
+function apply(){{
+ document.querySelectorAll('#prefs .chip').forEach(p=>{{p.style.display=(sel.region&&p.dataset.r===sel.region)?'':'none'}});
+ const ps=document.getElementById('prefsel');ps.style.display=sel.region?'none':'';ps.value=sel.region?'':(sel.pref||'');
+ let n=0;document.querySelectorAll('#grid .card').forEach(c=>{{const f=JSON.parse(c.dataset.f);
+  const ok=Object.entries(sel).every(([k,v])=>Array.isArray(f[k])?f[k].includes(v):f[k]===v);c.style.display=ok?'':'none';if(ok)n++}});
  document.getElementById('n').textContent=n;document.getElementById('none').style.display=n?'none':'';
  document.getElementById('reset').style.display=Object.keys(sel).length?'':'none'}}
 document.querySelectorAll('.filters .chip').forEach(b=>b.addEventListener('click',()=>{{const k=b.dataset.k,v=b.dataset.v;
- if(sel[k]===v){{delete sel[k];b.classList.remove('on')}}else{{document.querySelectorAll('.chip[data-k="'+k+'"]').forEach(x=>x.classList.remove('on'));sel[k]=v;b.classList.add('on')}}apply()}}));
+ if(sel[k]===v){{delete sel[k];b.classList.remove('on')}}else{{document.querySelectorAll('.chip[data-k="'+k+'"]').forEach(x=>x.classList.remove('on'));sel[k]=v;b.classList.add('on')}}
+ if(k==='region'&&sel.pref){{const pc=document.querySelector('.chip[data-k="pref"].on');if(pc&&sel.region&&pc.dataset.r!==sel.region){{pc.classList.remove('on');delete sel.pref}}}}
+ if(k==='region'&&!sel.region&&sel.pref){{document.querySelectorAll('.chip[data-k="pref"].on').forEach(x=>x.classList.remove('on'));delete sel.pref}}
+ if(k==='pref'&&sel.pref){{const r=b.dataset.r;if(sel.region!==r){{document.querySelectorAll('.chip[data-k="region"]').forEach(x=>x.classList.toggle('on',x.dataset.v===r));sel.region=r}}}}
+ apply()}}));
+document.getElementById('prefsel').onchange=ev=>{{const v=ev.target.value;document.querySelectorAll('.filters .chip.on').forEach(x=>x.classList.remove('on'));for(const k in sel)delete sel[k];
+ if(v){{sel.pref=v;document.querySelectorAll('.chip[data-k="pref"]').forEach(x=>x.classList.toggle('on',x.dataset.v===v))}}apply();ev.target.value=v}};
 document.querySelectorAll('#kb button').forEach(b=>b.addEventListener('click',()=>{{
  const c=document.querySelector('.chip[data-k="kind"][data-v="'+b.dataset.kind+'"]');if(c)c.click();
  document.querySelectorAll('#kb button').forEach(x=>x.classList.toggle('on',x===b&&c&&c.classList.contains('on')));
  document.querySelector('.count').scrollIntoView({{behavior:'smooth',block:'start'}})}}));
 document.getElementById('reset').onclick=()=>{{for(const k in sel)delete sel[k];document.querySelectorAll('.filters .chip.on').forEach(x=>x.classList.remove('on'));apply()}};
+apply();
 </script>"""
     return page(EN_NAME, body, path="", nav="top", depth=0,
                 desc=f"A curated guide to {len(spots)} power spots in Japan: waterfalls, sacred mountains, giant rocks, lakes, forests and shrines, each explained through ki. With photos, hours, parking, Google Maps and a free Nine Star Ki lucky-direction finder.")
