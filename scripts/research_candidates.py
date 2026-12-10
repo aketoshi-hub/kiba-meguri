@@ -43,11 +43,47 @@ def research(name, pref):
             "categories": [c["title"].replace("Category:", "") for c in p.get("categories", [])],
             "pref_in_text": bool(pref) and pref in text, "text": text[:6000]}
 
+def wikidata_fill(rows):
+    """座標が記事から取れなかった行を Wikidata（P625・P131）で補う"""
+    need = [r for r in rows if r.get("found") and r.get("qid") and (r.get("lat") is None or "admin" not in r)]
+    for i in range(0, len(need), 40):
+        chunk = need[i:i + 40]
+        q = urllib.parse.urlencode({"action": "wbgetentities", "ids": "|".join(r["qid"] for r in chunk), "props": "claims|labels", "languages": "ja", "format": "json"})
+        try:
+            with urllib.request.urlopen(urllib.request.Request("https://www.wikidata.org/w/api.php?" + q, headers=UA), timeout=60) as res:
+                ents = json.load(res).get("entities", {})
+        except Exception as ex:
+            print("wikidata", ex, file=sys.stderr); continue
+        admins = {}
+        for r in chunk:
+            c = ents.get(r["qid"], {}).get("claims", {})
+            if r.get("lat") is None and c.get("P625"):
+                v = c["P625"][0]["mainsnak"].get("datavalue", {}).get("value", {})
+                r["lat"], r["lng"] = v.get("latitude"), v.get("longitude")
+            a = c.get("P131", [{}])[0].get("mainsnak", {}).get("datavalue", {}).get("value", {}).get("id")
+            r["admin_qid"] = a
+            if a:
+                admins[a] = None
+        if admins:
+            q = urllib.parse.urlencode({"action": "wbgetentities", "ids": "|".join(admins), "props": "labels", "languages": "ja", "format": "json"})
+            try:
+                with urllib.request.urlopen(urllib.request.Request("https://www.wikidata.org/w/api.php?" + q, headers=UA), timeout=60) as res:
+                    al = json.load(res).get("entities", {})
+            except Exception:
+                al = {}
+            for r in chunk:
+                r["admin"] = (al.get(r.get("admin_qid") or "", {}).get("labels", {}).get("ja") or {}).get("value", "")
+        time.sleep(1)
+
+
 def main():
     out = ROOT / "data" / "candidates" / "out"; out.mkdir(parents=True, exist_ok=True)
     for f in sorted((ROOT / "data" / "candidates").glob("*.txt")):
         dst = out / (f.stem + ".json")
         if dst.exists():
+            rows = json.loads(dst.read_text(encoding="utf-8"))
+            wikidata_fill(rows)
+            dst.write_text(json.dumps(rows, ensure_ascii=False, indent=1), encoding="utf-8")
             continue
         rows = []
         for line in f.read_text(encoding="utf-8").splitlines():
@@ -55,6 +91,7 @@ def main():
                 continue
             name, _, pref = line.partition("|")
             rows.append(research(name.strip(), pref.strip())); time.sleep(1)
+        wikidata_fill(rows)
         dst.write_text(json.dumps(rows, ensure_ascii=False, indent=1), encoding="utf-8")
         print(f.stem, len(rows), "found", sum(r["found"] for r in rows))
 
