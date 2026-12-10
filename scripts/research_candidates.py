@@ -6,7 +6,7 @@ import json, sys, time, urllib.parse, urllib.request
 from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 API = "https://ja.wikipedia.org/w/api.php"
-UA = {"User-Agent": "kiba-meguri-research/1.0 (static site build)"}
+UA = {"User-Agent": "kiba-meguri-research/1.1 (https://github.com/aketoshi-hub/kiba-meguri; low-volume batch)", "Api-User-Agent": "kiba-meguri-research/1.1"}
 
 def get(params):
     params = {**params, "format": "json", "formatversion": "2"}
@@ -16,7 +16,7 @@ def get(params):
             with urllib.request.urlopen(req, timeout=30) as r:
                 return json.load(r)
         except Exception as ex:
-            print("retry", ex, file=sys.stderr); time.sleep(3 * (i + 1))
+            print("retry", ex, file=sys.stderr); time.sleep(20 * (i + 1))
     return {}
 
 def page(title):
@@ -90,7 +90,7 @@ def main():
             if not line.strip():
                 continue
             name, _, pref = line.partition("|")
-            rows.append(research(name.strip(), pref.strip())); time.sleep(1)
+            rows.append(research(name.strip(), pref.strip())); time.sleep(3)
         wikidata_fill(rows)
         dst.write_text(json.dumps(rows, ensure_ascii=False, indent=1), encoding="utf-8")
         print(f.stem, len(rows), "found", sum(r["found"] for r in rows))
