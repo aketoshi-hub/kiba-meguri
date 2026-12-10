@@ -120,7 +120,7 @@ font-size:13px;cursor:pointer;font-family:inherit}
 .hero-slide .in{position:relative;z-index:2;padding:0 16px 34px;max-width:1080px;margin:0 auto;width:100%}
 .hero-slide .kick{display:inline-block;font-size:13px;letter-spacing:.18em;background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.45);padding:4px 12px;border-radius:999px;backdrop-filter:blur(4px)}
 .hero-slide .sname{font-family:"Noto Serif JP",serif;font-weight:700;font-size:clamp(28px,8.6vw,84px);line-height:1.15;letter-spacing:.02em;white-space:nowrap;margin:0 0 12px;text-shadow:0 3px 22px rgba(0,0,0,.5)}
-.hero-slide h1{font-family:"Noto Serif JP",serif;font-size:clamp(22px,5.6vw,38px);line-height:1.35;margin:14px 0 10px;letter-spacing:.04em;text-shadow:0 2px 18px rgba(0,0,0,.35)}
+.hero-slide h1{font-family:"Noto Serif JP",serif;font-size:clamp(32px,7.5vw,58px);line-height:1.3;margin:14px 0 10px;letter-spacing:.04em;text-shadow:0 2px 18px rgba(0,0,0,.35)}
 .hero-slide p{margin:0;max-width:640px;font-size:clamp(15px,3.6vw,17px);text-shadow:0 1px 8px rgba(0,0,0,.4)}
 .hero-slide .credit{position:absolute;right:10px;bottom:6px;z-index:3;font-size:10px;opacity:.75}
 .hero-slide .credit a{color:#fff}
@@ -352,8 +352,7 @@ def build_index(spots: list[dict]) -> str:
     kn = {g: sum(1 for s in spots if kind_group(s.get("kind", "")) == g) for g, _ in KIND_GROUP}
     kinds_big = "".join(f'<button style="--c:{KIND_COLOR[g]}" data-kind="{e(g)}"><span class="ic">{KIND_ICON.get(g, "")}</span>{e(g)}<small>{kn[g]}か所</small></button>' for g, _ in KIND_GROUP if kn.get(g))
     body = f"""<div class="hero-slide" id="hs">{bgs}<div class="in">
-<div class="sname">{SITE_NAME}</div>
-<span class="kick">{TAGLINE}</span>
+<span class="kick">全国のパワースポット・イヤシロチ</span>
 <h1>あなたのイヤシロチが<br>見つかる。</h1>
 <p>滝、山、巨石、湖、森、古い社。気が満ちる場所を全国から{len(spots)}か所。種類で、地方で、生年月日の吉方位で探せる。</p>
 <a class="ura" href="uranai/">🧭 吉方位の気場を占う <small>無料・生年月日だけ</small></a><br>
