@@ -9928,12 +9928,12 @@
  ],
  "saiko-yamanashi": [
   {
-   "src": "images/saiko-yamanashi/1.jpg",
-   "file": "Aokigahara and Misak Mountains s2.jpg",
+   "src": "images/saiko-yamanashi/6.jpg",
+   "file": "Lake Sai and Aokigahara from Koyodai.jpg",
    "author": "Alpsdake",
-   "license": "CC BY-SA 4.0",
-   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
-   "page": "https://commons.wikimedia.org/wiki/File:Aokigahara_and_Misak_Mountains_s2.jpg"
+   "license": "CC BY-SA 3.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Lake_Sai_and_Aokigahara_from_Koyodai.jpg"
   },
   {
    "src": "images/saiko-yamanashi/2.jpg",
@@ -9942,14 +9942,6 @@
    "license": "CC BY-SA 4.0",
    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
    "page": "https://commons.wikimedia.org/wiki/File:Aokigahara_and_Misaka_Mountains.JPG"
-  },
-  {
-   "src": "images/saiko-yamanashi/3.jpg",
-   "file": "Fuji, assorted - FujiAssorted6853.jpg",
-   "author": "lumoplank",
-   "license": "CC0",
-   "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
-   "page": "https://commons.wikimedia.org/wiki/File:Fuji,_assorted_-_FujiAssorted6853.jpg"
   },
   {
    "src": "images/saiko-yamanashi/4.jpg",
@@ -9966,14 +9958,6 @@
    "license": "CC BY 4.0",
    "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
    "page": "https://commons.wikimedia.org/wiki/File:Lake_Sai_alt_2022_Aug_27_05-22PM.jpeg"
-  },
-  {
-   "src": "images/saiko-yamanashi/6.jpg",
-   "file": "Lake Sai and Aokigahara from Koyodai.jpg",
-   "author": "Alpsdake",
-   "license": "CC BY-SA 3.0",
-   "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
-   "page": "https://commons.wikimedia.org/wiki/File:Lake_Sai_and_Aokigahara_from_Koyodai.jpg"
   }
  ],
  "shojiko": [
@@ -10010,14 +9994,6 @@
    "page": "https://commons.wikimedia.org/wiki/File:Lake_Sh%C5%8Dji_from_Panoramadai.JPG"
   },
   {
-   "src": "images/shojiko/5.jpg",
-   "file": "Mount Ashiwada and Aokigahara.jpg",
-   "author": "Alpsdake",
-   "license": "CC BY-SA 4.0",
-   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
-   "page": "https://commons.wikimedia.org/wiki/File:Mount_Ashiwada_and_Aokigahara.jpg"
-  },
-  {
    "src": "images/shojiko/6.jpg",
    "file": "Mount Sanpobun from Lake Shoji s2.JPG",
    "author": "Alpsdake",
@@ -10042,49 +10018,9 @@
    "license": "CC BY 3.0",
    "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
    "page": "https://commons.wikimedia.org/wiki/File:A_Portrait_(108003307).jpeg"
-  },
-  {
-   "src": "images/motosuko/3.jpg",
-   "file": "Aokigahara and Tenshi Mountains from Mount Ashiwada.jpg",
-   "author": "Alpsdake",
-   "license": "CC BY-SA 4.0",
-   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
-   "page": "https://commons.wikimedia.org/wiki/File:Aokigahara_and_Tenshi_Mountains_from_Mount_Ashiwada.jpg"
-  },
-  {
-   "src": "images/motosuko/4.jpg",
-   "file": "Aokigahara.JPG",
-   "author": "Alpsdake",
-   "license": "CC BY-SA 4.0",
-   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
-   "page": "https://commons.wikimedia.org/wiki/File:Aokigahara.JPG"
-  },
-  {
-   "src": "images/motosuko/5.jpg",
-   "file": "Jumping into Lake Motosu - 2018 (43570190795).jpg",
-   "author": "Big Ben in Japan from Kawasaki, Japan",
-   "license": "CC BY-SA 2.0",
-   "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
-   "page": "https://commons.wikimedia.org/wiki/File:Jumping_into_Lake_Motosu_-_2018_(43570190795).jpg"
-  },
-  {
-   "src": "images/motosuko/6.jpg",
-   "file": "Jumping into Lake Motosu - 2018 (43570194855).jpg",
-   "author": "Big Ben in Japan from Kawasaki, Japan",
-   "license": "CC BY-SA 2.0",
-   "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
-   "page": "https://commons.wikimedia.org/wiki/File:Jumping_into_Lake_Motosu_-_2018_(43570194855).jpg"
   }
  ],
  "yamanakako": [
-  {
-   "src": "images/yamanakako/1.jpg",
-   "file": "020419山中湖 - panoramio.jpg",
-   "author": "daizukan",
-   "license": "CC BY 3.0",
-   "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
-   "page": "https://commons.wikimedia.org/wiki/File:020419%E5%B1%B1%E4%B8%AD%E6%B9%96_-_panoramio.jpg"
-  },
   {
    "src": "images/yamanakako/2.jpg",
    "file": "170505 Lake Yamanaka Japan01o.jpg",
