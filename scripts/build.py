@@ -729,7 +729,7 @@ def build_uranai(spots: list[dict]) -> str:
 <label for="ki">求めているもの（任意）</label>
 <select id="ki"><option value="">とくになし</option><option>澄む</option><option>満ちる</option><option>鎮まる</option><option>立ち上がる</option><option>流れる</option></select>
 <button class="btn pri" id="go" style="cursor:pointer">占う</button>
-<p class="note" style="margin-top:12px">生年月日はこの端末の中だけで計算し、どこにも送らない。</p>
+<p class="note" style="margin-top:12px">生年月日はこの端末の中だけで計算・保存し、どこにも送らない。</p>
 </div>
 <div class="res" id="res"></div>
 <div class="explain">

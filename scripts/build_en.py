@@ -288,7 +288,7 @@ def build_uranai(spots: list[dict], T: dict) -> str:
 <label for="ki">What you are looking for (optional)</label>
 <select id="ki"><option value="">Anything</option>{kis}</select>
 <button class="btn pri" id="go" style="cursor:pointer">Find my spots</button>
-<p class="note" style="margin-top:12px">Your birthday is calculated on this device only and is never sent anywhere.</p>
+<p class="note" style="margin-top:12px">Your birthday is calculated and saved on this device only, and is never sent anywhere.</p>
 </div>
 <div class="res" id="res"></div>
 <div class="explain">

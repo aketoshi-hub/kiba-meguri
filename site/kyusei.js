@@ -88,7 +88,7 @@ function grid(j,c){
     return `<div class="${cls}"><span>${DN(d)}</span><b>${SN2(r.star)}</b>${r.bad.length?'<span>'+BN(r.bad[0])+'</span>':(r.good?'<span>'+(EN?'Lucky':'吉')+'</span>':'')}</div>`};
   return `<div class="ban">${cell('SE')}${cell('S')}${cell('SW')}${cell('E')}<div class="c"><span>${EN?'Center':'中央'}</span><b>${SN2(c)}</b></div>${cell('W')}${cell('NE')}${cell('N')}${cell('NW')}</div>`;
 }
-function run(lat,lng){
+function run(lat,lng,quiet){
   const v=document.getElementById('bd').value; if(!v)return;
   const [by,bm,bdd]=v.split('-').map(Number);
   const h=yearStar(kiYear(by,bm,bdd));
@@ -123,15 +123,34 @@ function run(lat,lng){
   const kj=kichijitsu(new Date(ny,nm-1,nd),60);
   html+=`<h2 class="serif" style="margin-top:26px">${EN?'Auspicious days in the next 60 days':'これから60日の吉日'}</h2><p>`+(kj.map(k=>EN?`<span class="pill">${k.m}/${k.d} (${WD_EN['日月火水木金土'.indexOf(k.w)]}) ${k.tags.map(x=>TAG_EN[x]).join(' / ')}</span>`:`<span class="pill">${k.m}/${k.d}（${k.w}）${k.tags.join('・')}</span>`).join(' ')||(EN?'none':'なし'))+`</p>`;
   document.getElementById('res').innerHTML=html;
-  document.getElementById('res').scrollIntoView({behavior:'smooth'});
+  if(!quiet)document.getElementById('res').scrollIntoView({behavior:'smooth'});
 }
-document.getElementById('go').addEventListener('click',()=>{
+const KEY='kiba-uranai';
+function go(quiet){
   const f=document.getElementById('from').value;
   if(f==='geo'){
-    if(!navigator.geolocation){run(...CITY.tokyo);return}
-    navigator.geolocation.getCurrentPosition(p=>run(p.coords.latitude,p.coords.longitude),
-      ()=>{document.getElementById('res').innerHTML=(EN?'<p>Could not get your location, so we calculated from Tokyo.</p>':'<p>現在地を取得できなかったので、東京から計算した。</p>');run(...CITY.tokyo)});
-  }else run(...CITY[f]);
+    if(!navigator.geolocation){run(...CITY.tokyo,quiet);return}
+    navigator.geolocation.getCurrentPosition(p=>run(p.coords.latitude,p.coords.longitude,quiet),
+      ()=>{document.getElementById('res').innerHTML=(EN?'<p>Could not get your location, so we calculated from Tokyo.</p>':'<p>現在地を取得できなかったので、東京から計算した。</p>');run(...CITY.tokyo,quiet)});
+  }else run(...CITY[f],quiet);
+}
+function showSaved(on){
+  let m=document.getElementById('saved');
+  if(!m){m=document.createElement('p');m.id='saved';m.className='note';m.style.marginTop='8px';document.getElementById('go').after(m)}
+  m.innerHTML=on?(EN?'Your birthday is saved on this device. <a href="#" id="forget">Forget it</a>':'生年月日はこの端末に保存した。次からは開くだけで結果が出る。<a href="#" id="forget">保存を消す</a>'):'';
+  const fg=document.getElementById('forget');
+  if(fg)fg.onclick=ev=>{ev.preventDefault();try{localStorage.removeItem(KEY)}catch(e){};showSaved(false)};
+}
+document.getElementById('go').addEventListener('click',()=>{
+  try{localStorage.setItem(KEY,JSON.stringify({bd:document.getElementById('bd').value,from:document.getElementById('from').value,ki:document.getElementById('ki').value}));showSaved(true)}catch(e){}
+  go(false);
 });
+(function(){let v=null;try{v=JSON.parse(localStorage.getItem(KEY)||'null')}catch(e){}
+  if(!v||!v.bd)return;
+  document.getElementById('bd').value=v.bd;
+  const fr=document.getElementById('from');if(v.from&&[...fr.options].some(o=>o.value===v.from))fr.value=v.from;
+  const k=document.getElementById('ki');if(v.ki!=null&&[...k.options].some(o=>o.value===v.ki))k.value=v.ki;
+  showSaved(true);go(true);
+})();
 window.__kyusei={yearStar,monthStar,sekki,kiYear,board,judge,kichijitsu,sunLon};
 })();
