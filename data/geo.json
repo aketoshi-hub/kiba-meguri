@@ -1935,5 +1935,45 @@
   "official": "http://naminouegu.jp/",
   "jawiki": "波上宮",
   "distance_km": 0.0
+ },
+ "kawaguchiko": {
+  "qid": "Q577372",
+  "lat": 35.515,
+  "lng": 138.756667,
+  "official": "http://www.fujisan.ne.jp/",
+  "jawiki": "河口湖",
+  "distance_km": 0.3
+ },
+ "saiko-yamanashi": {
+  "qid": "Q1152394",
+  "lat": 35.498333,
+  "lng": 138.685278,
+  "official": "http://www.saiko-kankou.jp/",
+  "jawiki": "西湖 (富士五湖)",
+  "distance_km": 0.2
+ },
+ "shojiko": {
+  "qid": "Q11190939",
+  "lat": 35.488889,
+  "lng": 138.609722,
+  "official": "https://shojiko-kanko.com/",
+  "jawiki": "精進湖",
+  "distance_km": 0.2
+ },
+ "motosuko": {
+  "qid": "Q1262329",
+  "lat": 35.463889,
+  "lng": 138.585556,
+  "official": "http://motosuko.com/",
+  "jawiki": "本栖湖",
+  "distance_km": 0.0
+ },
+ "yamanakako": {
+  "qid": "Q1203756",
+  "lat": 35.416667,
+  "lng": 138.875,
+  "official": "http://www.yamanakako.gr.jp/",
+  "jawiki": "山中湖",
+  "distance_km": 0.0
  }
 }
