@@ -318,7 +318,7 @@ def card(s: dict, base: str) -> str:
         "region": s["region"], "pref": s["pref"], "kind": kind_group(s.get("kind", "")), "origin": s["origin_tags"], "kigan": s["kigan"], "ki": s["ki_tags"],
         "large": "可" if s.get("large") == "可" else "",
     }
-    return f"""<a class="card" style="--c:{c}" href="{base}spots/{s['id']}/" data-f='{e(json.dumps(data, ensure_ascii=False))}' data-q="{e(qnorm(" ".join([s['name'], s.get('yomi', ''), s['pref'], s.get('city', ''), s.get('address', ''), s.get('kind', '')])))}">
+    return f"""<a class="card" style="--c:{c}" href="{base}spots/{s['id']}/" data-f='{e(json.dumps(data, ensure_ascii=False))}' data-q="{e(qnorm(" ".join([s['name'], s.get('yomi', ''), s['pref'], s.get('city', ''), s.get('address', ''), s.get('kind', ''), s.get('lead', '')])))}">
 <div class="ph" style="{ph_style(s)}"><span class="pf"><span class="dot">{e(s['region'])}</span>{e(s['pref'])}・{e(s.get('kind', ''))}</span><span class="badge {cls}">{lab}</span>
 <span class="nm">{e(s['name'])}</span></div>
 <div class="bd">{e(s['lead'])}<div class="tags">{tags}</div></div></a>"""
