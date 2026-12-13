@@ -108,6 +108,7 @@ font-size:13px;cursor:pointer;font-family:inherit}
 .chip.kg{border-color:#e3b9ae;color:var(--accent)}.chip.kg.on{background:var(--accent);border-color:var(--accent);color:#fff}
 .chip.kk{border-color:#dcc89c;color:var(--gold)}.chip.kk.on{background:var(--gold);border-color:var(--gold);color:#fff}
 .chip.pf{font-size:12px;padding:4px 10px}
+.qbox{max-width:1100px;margin:18px auto 0;padding:0 16px}.qbox input{width:100%;box-sizing:border-box;padding:12px 16px;font-size:16px;border:2px solid var(--line);border-radius:999px;font-family:inherit;background:#fff}.qbox input:focus{outline:none;border-color:#1f78c8}
 .chip.kd{background:color-mix(in srgb,var(--c) 12%,#fff);border-color:color-mix(in srgb,var(--c) 45%,#fff);color:var(--c);font-weight:700}
 .chip.kd.on{background:var(--c);border-color:var(--c);color:#fff}
 .chip.or{background:#eef2f9}.chip.kg{background:#fbefeb}.chip.kk{background:#f8f1df}
@@ -298,6 +299,13 @@ def large_badge(s: dict) -> str:
     return f'<span class="park {cls}">{lab}</span>'
 
 
+def qnorm(x: str) -> str:
+    import re, unicodedata
+    x = unicodedata.normalize("NFKC", x or "").lower()
+    x = re.sub(r"\s+", "", x)
+    return "".join(chr(ord(c) - 0x60) if "\u30a1" <= c <= "\u30f6" else c for c in x)
+
+
 def card(s: dict, base: str) -> str:
     lab, cls = status_label(s)
     c = REGION_ACCENT.get(s["region"], "#888")
@@ -310,7 +318,7 @@ def card(s: dict, base: str) -> str:
         "region": s["region"], "pref": s["pref"], "kind": kind_group(s.get("kind", "")), "origin": s["origin_tags"], "kigan": s["kigan"], "ki": s["ki_tags"],
         "large": "可" if s.get("large") == "可" else "",
     }
-    return f"""<a class="card" style="--c:{c}" href="{base}spots/{s['id']}/" data-f='{e(json.dumps(data, ensure_ascii=False))}'>
+    return f"""<a class="card" style="--c:{c}" href="{base}spots/{s['id']}/" data-f='{e(json.dumps(data, ensure_ascii=False))}' data-q="{e(qnorm(" ".join([s['name'], s.get('yomi', ''), s['pref'], s.get('city', ''), s.get('address', ''), s.get('kind', '')])))}">
 <div class="ph" style="{ph_style(s)}"><span class="pf"><span class="dot">{e(s['region'])}</span>{e(s['pref'])}・{e(s.get('kind', ''))}</span><span class="badge {cls}">{lab}</span>
 <span class="nm">{e(s['name'])}</span></div>
 <div class="bd">{e(s['lead'])}<div class="tags">{tags}</div></div></a>"""
@@ -375,6 +383,7 @@ def build_index(spots: list[dict]) -> str:
 <div style="--c:#3f8f3a"><b>車で行ける情報</b>時間、駐車場と大型車の可否、近くの道の駅・温泉・店まで。</div>
 </div></section>
 <div class="kinds-big" id="kb">{kinds_big}</div>
+<div class="qbox"><input id="q" type="search" placeholder="名前で探す（例：本栖湖、華厳の滝、ほんすこ）" autocomplete="off" enterkeyhint="search"></div>
 <div class="filters">
 <div class="lab">地方</div><div class="chips">{rg}</div>
 <div class="lab">種類</div><div class="chips">{kinds_row}</div>
@@ -395,16 +404,18 @@ document.querySelectorAll('#kb button').forEach(b=>b.addEventListener('click',()
  const c=document.querySelector('.chip[data-k="kind"][data-v="'+b.dataset.kind+'"]');if(c)c.click();
  document.querySelectorAll('#kb button').forEach(x=>x.classList.toggle('on',x===b&&c&&c.classList.contains('on')));
  document.querySelector('.count').scrollIntoView({{behavior:'smooth',block:'start'}})}}));
-const sel={{}};
+const sel={{}};const qn=x=>x.normalize('NFKC').toLowerCase().replace(/\\s+/g,'').replace(/[\\u30a1-\\u30f6]/g,c=>String.fromCharCode(c.charCodeAt(0)-0x60));
+document.getElementById('q').addEventListener('input',()=>apply());
 function apply(){{
  document.querySelectorAll('#prefs .chip').forEach(p=>{{p.style.display=(sel.region&&p.dataset.r===sel.region)?'':'none'}});
  const ps=document.getElementById('prefsel');ps.style.display=sel.region?'none':'';ps.value=sel.region?'':(sel.pref||'');
+ const q=qn(document.getElementById('q').value);
  let n=0;document.querySelectorAll('#grid .card').forEach(c=>{{const f=JSON.parse(c.dataset.f);
-  const ok=Object.entries(sel).every(([k,v])=>Array.isArray(f[k])?f[k].includes(v):f[k]===v);
+  const ok=Object.entries(sel).every(([k,v])=>Array.isArray(f[k])?f[k].includes(v):f[k]===v)&&(!q||c.dataset.q.includes(q));
   c.style.display=ok?'':'none';if(ok)n++}});
  document.getElementById('n').textContent=n;
  document.getElementById('none').style.display=n?'none':'';
- document.getElementById('reset').style.display=Object.keys(sel).length?'':'none';
+ document.getElementById('reset').style.display=(Object.keys(sel).length||q)?'':'none';
 }}
 document.querySelectorAll('.filters .chip').forEach(b=>b.addEventListener('click',()=>{{
  const k=b.dataset.k,v=b.dataset.v;
@@ -416,7 +427,7 @@ document.querySelectorAll('.filters .chip').forEach(b=>b.addEventListener('click
 document.getElementById('prefsel').onchange=ev=>{{const v=ev.target.value;document.querySelectorAll('.filters .chip.on').forEach(x=>x.classList.remove('on'));for(const k in sel)delete sel[k];
  if(v){{sel.pref=v;document.querySelectorAll('.chip[data-k="pref"]').forEach(x=>x.classList.toggle('on',x.dataset.v===v))}}apply();ev.target.value=v}};
 apply();
-document.getElementById('reset').onclick=()=>{{for(const k in sel)delete sel[k];document.querySelectorAll('.filters .chip.on').forEach(x=>x.classList.remove('on'));apply()}};
+document.getElementById('reset').onclick=()=>{{document.getElementById('q').value='';for(const k in sel)delete sel[k];document.querySelectorAll('.filters .chip.on').forEach(x=>x.classList.remove('on'));apply()}};
 </script>"""
     return page(SITE_NAME, body, path="", desc=f"全国のパワースポット・イヤシロチ（気場）をさがす。滝・山・巨石・湖・森・社など全国のパワースポットを、気の目線の解説、時間・駐車場（大型車の可否）・近くの道の駅、九星気学の吉方位占いつきで紹介。", nav="top")
 

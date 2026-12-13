@@ -104,7 +104,7 @@ def card(s: dict, T: dict, base: str) -> str:
     if s.get("large") == "可":
         tags += '<span class="tag" style="background:#e3f0e3;border-color:#b7d3b7;color:#2f6b3a">Large vehicles OK</span>'
     data = {"region": REGION_EN.get(s["region"]), "pref": PREF_EN.get(s["pref"], s["pref"]), "kind": GROUP_EN.get(g), "ki": [KI_EN.get(x, x) for x in s["ki_tags"]]}
-    return f"""<a class="card" style="--c:{c}" href="{base}spots/{s['id']}/" data-f='{e(json.dumps(data))}'>
+    return f"""<a class="card" style="--c:{c}" href="{base}spots/{s['id']}/" data-f='{e(json.dumps(data))}' data-q="{e(B.qnorm(" ".join([name(s, T), s['name'], s.get('yomi', ''), PREF_EN.get(s['pref'], ''), s['pref'], KIND_EN.get(s.get('kind', ''), '')])))}">
 <div class="ph" style="{B.ph_style(s)}"><span class="pf"><span class="dot">{e(REGION_EN.get(s['region'], ''))}</span>{e(PREF_EN.get(s['pref'], s['pref']))} · {e(KIND_EN.get(s.get('kind', ''), s.get('kind', '')))}</span>
 <span class="nm">{e(name(s, T))}</span></div>
 <div class="bd">{e(t.get('lead') or '')}<div class="tags">{tags}</div></div></a>"""
@@ -157,6 +157,7 @@ def build_index(spots: list[dict], T: dict) -> str:
 <div style="--c:#3f8f3a"><b>Practical</b>Hours, fees, parking, Google Maps directions and photos for every spot.</div>
 </div></section>
 <div class="kinds-big" id="kb">{big}</div>
+<div class="qbox"><input id="q" type="search" placeholder="Search by name (e.g. Lake Motosu, Kegon Falls)" autocomplete="off" enterkeyhint="search"></div>
 <div class="filters">
 <div class="lab">Region</div><div class="chips">{rg}</div>
 <div class="lab">Prefecture</div><div class="chips" id="prefs"><select id="prefsel" style="padding:7px 10px;border-radius:999px;border:1px solid var(--line);font-size:14px;font-family:inherit;background:#fff">{prefopts}</select>{pf}</div>
@@ -172,14 +173,15 @@ def build_index(spots: list[dict], T: dict) -> str:
  setInterval(()=>{{bs[i].classList.remove('on');i=(i+1)%bs.length;const b=bs[i];b.classList.add('on');
   const nm=document.getElementById('hsnm');nm.textContent='📍 '+b.dataset.nm;nm.href=b.dataset.href;
   const cr=document.getElementById('hscr');cr.textContent=b.dataset.cr;cr.href=b.dataset.url}},6000)}})();
-const sel={{}};
-function apply(){{
+const sel={{}};const qn=x=>x.normalize('NFKC').toLowerCase().replace(/\\s+/g,'').replace(/[\\u30a1-\\u30f6]/g,c=>String.fromCharCode(c.charCodeAt(0)-0x60));
+document.getElementById('q').addEventListener('input',()=>apply());
+function apply(){{ const q=qn(document.getElementById('q').value);
  document.querySelectorAll('#prefs .chip').forEach(p=>{{p.style.display=(sel.region&&p.dataset.r===sel.region)?'':'none'}});
  const ps=document.getElementById('prefsel');ps.style.display=sel.region?'none':'';ps.value=sel.region?'':(sel.pref||'');
  let n=0;document.querySelectorAll('#grid .card').forEach(c=>{{const f=JSON.parse(c.dataset.f);
-  const ok=Object.entries(sel).every(([k,v])=>Array.isArray(f[k])?f[k].includes(v):f[k]===v);c.style.display=ok?'':'none';if(ok)n++}});
+  const ok=Object.entries(sel).every(([k,v])=>Array.isArray(f[k])?f[k].includes(v):f[k]===v)&&(!q||c.dataset.q.includes(q));c.style.display=ok?'':'none';if(ok)n++}});
  document.getElementById('n').textContent=n;document.getElementById('none').style.display=n?'none':'';
- document.getElementById('reset').style.display=Object.keys(sel).length?'':'none'}}
+ document.getElementById('reset').style.display=(Object.keys(sel).length||q)?'':'none'}}
 document.querySelectorAll('.filters .chip').forEach(b=>b.addEventListener('click',()=>{{const k=b.dataset.k,v=b.dataset.v;
  if(sel[k]===v){{delete sel[k];b.classList.remove('on')}}else{{document.querySelectorAll('.chip[data-k="'+k+'"]').forEach(x=>x.classList.remove('on'));sel[k]=v;b.classList.add('on')}}
  if(k==='region'&&sel.pref){{const pc=document.querySelector('.chip[data-k="pref"].on');if(pc&&sel.region&&pc.dataset.r!==sel.region){{pc.classList.remove('on');delete sel.pref}}}}
@@ -192,7 +194,7 @@ document.querySelectorAll('#kb button').forEach(b=>b.addEventListener('click',()
  const c=document.querySelector('.chip[data-k="kind"][data-v="'+b.dataset.kind+'"]');if(c)c.click();
  document.querySelectorAll('#kb button').forEach(x=>x.classList.toggle('on',x===b&&c&&c.classList.contains('on')));
  document.querySelector('.count').scrollIntoView({{behavior:'smooth',block:'start'}})}}));
-document.getElementById('reset').onclick=()=>{{for(const k in sel)delete sel[k];document.querySelectorAll('.filters .chip.on').forEach(x=>x.classList.remove('on'));apply()}};
+document.getElementById('reset').onclick=()=>{{document.getElementById('q').value='';for(const k in sel)delete sel[k];document.querySelectorAll('.filters .chip.on').forEach(x=>x.classList.remove('on'));apply()}};
 apply();
 </script>"""
     return page(EN_NAME, body, path="", nav="top", depth=0,
