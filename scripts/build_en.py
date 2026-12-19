@@ -145,6 +145,7 @@ def build_index(spots: list[dict], T: dict) -> str:
 <h1>Find the place<br>that recharges you.</h1>
 <p>Waterfalls, sacred mountains, giant rocks, lakes, forests and ancient shrines. {len(spots)} places across Japan where ki, the life energy of qigong, gathers. Search by type, by region, or by your lucky direction.</p>
 <a class="ura" href="uranai/">🧭 Find your lucky-direction spot <small>free · birthday only</small></a><br>
+<p style="margin:10px 0 0;font-size:14px"><a href="ki/" style="color:#fff">What is ki?</a>　<a href="trips/day-trips-from-tokyo/" style="color:#fff">Day trips from Tokyo</a>　<a href="trips/around-mount-fuji/" style="color:#fff">Around Mt. Fuji</a>　<a href="trips/kyoto-and-nara/" style="color:#fff">Kyoto &amp; Nara</a></p>
 <a class="nmtag" id="hsnm" href="{"spots/" + f0[0]["id"] + "/" if f0 else "#"}" style="color:#fff;text-decoration:none">📍 {e(name(f0[0], T)) + " (" + e(PREF_EN[f0[0]["pref"]]) + ")" if f0 else ""}</a>
 </div><div class="credit">Photo: <a id="hscr" href="{e(f0[1].get("page", "")) if f0 else "#"}" target="_blank" rel="noopener">{e(f0[1].get("author", "")) + " / " + e(f0[1].get("license", "")) if f0 else ""}</a> (Wikimedia Commons)</div></div>
 {URANAI_FEAT}
@@ -337,7 +338,7 @@ def build_about() -> str:
 <li>Legends rooted in the land, such as dragons, water or the myth of the Heavenly Rock Cave, have been handed down for a long time.</li>
 <li>There are times or corners where you can stand quietly without crowds.</li>
 <li>You can get there, or park nearby and walk.</li></ul></section>
-<section class="blk"><h2>What is ki?</h2><p>Ki (気, qi in Chinese) is the life energy that qigong works with. Our ki readings come from Modern New Qigong, rooted in the Liang Yinquan method. We call places where ki feels clear, full, calm, rising or flowing “ki spots”.</p>
+<section class="blk"><h2>What is ki?</h2><p>(<a href="../ki/">More on ki, with a one-minute practice</a>) Ki (気, qi in Chinese) is the life energy that qigong works with. Our ki readings come from Modern New Qigong, rooted in the Liang Yinquan method. We call places where ki feels clear, full, calm, rising or flowing “ki spots”.</p>
 <p>Iyashiro-chi is a word used by the researcher Kozo Narasaki for land where people and crops thrive. What you feel at a place really does vary from person to person, and even for one person it changes with the day. Read our notes as a guide for choosing where to go.</p></section>
 <section class="blk"><h2>Visiting shrines and temples</h2><ul class="plain">
 <li>Bow once at the torii gate before entering, and walk along the side of the path; the center is said to be for the gods.</li>
@@ -415,6 +416,62 @@ def build_lists(spots: list[dict], T: dict, w) -> list[str]:
     return urls
 
 
+TRIPS = [
+    ("day-trips-from-tokyo", "Power spots for a day trip from Tokyo", "Tokyo Station", 35.6812, 139.7671, 150,
+     "Power spots within about 150 km of Tokyo Station, nearest first: shrines in deep cedar forests, waterfalls, sacred mountains and lakes. Many can be reached by train and bus in a day; some in the mountains are easier by car, so check “How to visit” on each page."),
+    ("around-mount-fuji", "Power spots around Mt. Fuji", "the summit of Mt. Fuji", 35.3606, 138.7274, 40,
+     "Lakes, springs, lava caves, waterfalls and the shrines that have worshipped Mt. Fuji for centuries, all within about 40 km of the summit. Several are part of the Fujisan World Heritage site."),
+    ("kyoto-and-nara", "Power spots near Kyoto and Nara", "Kyoto Station", 34.9858, 135.7588, 70,
+     "Ancient shrines, sacred mountains and waterfalls within about 70 km of Kyoto Station, including the Nara basin and Lake Biwa. A good add-on to a Kyoto stay, away from the busiest temples."),
+]
+
+
+def build_trips(spots: list[dict], T: dict, w) -> list[str]:
+    urls = []
+    links = "<h2>More ways to explore</h2><p>" + "　".join(f'<a href="../../trips/{sl}/">{e(t)}</a>' for sl, t, *_ in TRIPS) + '　<a href="../../ki/">What is ki?</a></p>'
+    for sl, title, frm, la, ln, r, intro in TRIPS:
+        ss = sorted(((B.km(la, ln, x["lat"], x["lng"]) if hasattr(B, "km") else _km(la, ln, x["lat"], x["lng"]), x) for x in spots), key=lambda t: t[0])
+        ss = [x for d, x in ss if d <= r]
+        dist = {x["id"]: _km(la, ln, x["lat"], x["lng"]) for x in ss}
+        cards = "".join(card(x, T, "../../").replace('<div class="tags">', f'<div class="note" style="margin:6px 0 0">About {round(dist[x["id"]])} km from {e(frm)} (straight line)</div><div class="tags">', 1) for x in ss)
+        body = f"""<section class="blk" style="max-width:1100px;margin:24px auto;padding:0 16px">
+<p class="note"><a href="../../">All power spots</a></p>
+<h1>{e(title)} ({len(ss)})</h1><p>{e(intro)}</p></section>
+<div class="grid">{cards}</div>
+<section class="blk" style="max-width:1100px;margin:24px auto;padding:0 16px">{links}</section>"""
+        path = f"trips/{sl}/"
+        w(f"en/{path}index.html", page(f"{title} ({len(ss)})", body, path=path, ja_path="", depth=2,
+                                    desc=f"{intro} {', '.join(name(x, T) for x in ss[:5])} and more."))
+        urls.append(f"en/{path}")
+    return urls
+
+
+def _km(a, b, c, d):
+    import math
+    r = math.radians
+    x = math.sin(r(c - a) / 2) ** 2 + math.cos(r(a)) * math.cos(r(c)) * math.sin(r(d - b) / 2) ** 2
+    return 2 * 6371 * math.asin(math.sqrt(x))
+
+
+def build_ki() -> str:
+    body = """<div class="hero" style="padding-bottom:8px"><h1>What is ki?</h1><p>The energy you may know from anime is an old idea, and people in Japan still train with it today.</p></div>
+<section class="blk"><h2>Ki in everyday Japanese</h2><p>Ki (気, qi in Chinese) is one of the most common words in Japanese. Genki means healthy, literally “original ki”. Ki ga au, “our ki match”, means two people get along. Long before it became a power-up in anime and games, ki was a way of talking about life, mood and the air of a place.</p>
+<p>Qigong is the practice of working with ki through breath, posture and attention. It comes from China and has been practiced in Japan for generations. In anime, ki is fired as a beam. In real qigong, nothing flies across the room: you learn to notice it, settle it and let it move.</p></section>
+<section class="blk"><h2>Why places matter</h2><p>In Japan, waterfalls, giant rocks, old forests and mountain lakes have been treated as sacred for a very long time, often with a shrine built beside them. On this site we look at each place through ki: where water falls and keeps moving, where hard rock rises out of the ground, where a forest closes around you and sound drops away. For every spot we write “why ki gathers here” in plain words.</p>
+<p>What you feel at a place differs from person to person, and changes with the day and your own state. Treat our notes as a way of choosing where to go, not as a promise.</p></section>
+<section class="blk"><h2>Try it: one minute, two hands</h2><ol>
+<li>Stand or sit with your back straight. Let your shoulders drop.</li>
+<li>Rub your palms together for ten seconds.</li>
+<li>Hold them facing each other, a few centimeters apart. Breathe slowly through your nose.</li>
+<li>Move them slowly apart and back together, as if holding a soft ball.</li>
+<li>Notice whatever is there: warmth, tingling, a slight push, or nothing yet. All of these are fine.</li>
+</ol><p>Do it once at home, then again beside a waterfall or under a giant cedar, and compare.</p></section>
+<section class="blk"><h2>Where to go next</h2><p><a href="../">Browse all power spots</a>　<a href="../trips/day-trips-from-tokyo/">Day trips from Tokyo</a>　<a href="../trips/around-mount-fuji/">Around Mt. Fuji</a>　<a href="../trips/kyoto-and-nara/">Kyoto and Nara</a>　<a href="../uranai/">Find your lucky direction</a></p>
+<p class="note">Our ki readings come from Modern New Qigong, rooted in the Liang Yinquan method, with the help of Juri Munakata (HULALI). <a href="../about/">About this site</a></p></section>"""
+    return page("What is ki? The real energy behind the anime idea", body, path="ki/", ja_path="about/", depth=1,
+                desc="Ki (qi) is the life energy qigong works with, and the idea behind the ki you may know from anime. What it means in everyday Japanese, why some places feel special, and a one-minute practice you can try.")
+
+
 def build(spots: list[dict], w) -> list[str]:
     global PR
     T = load_en()
@@ -426,5 +483,7 @@ def build(spots: list[dict], w) -> list[str]:
     w("en/map/index.html", build_map(spots, T))
     w("en/about/index.html", build_about())
     w("en/pins.xml", build_feed(spots, T))
-    lists = build_lists(spots, T, w)
+    lists = build_lists(spots, T, w) + build_trips(spots, T, w)
+    w("en/ki/index.html", build_ki())
+    lists.append("en/ki/")
     return lists + ["en/", "en/map/", "en/uranai/", "en/about/"] + [f"en/spots/{s['id']}/" for s in spots]
