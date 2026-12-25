@@ -1,0 +1,423 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#0b1410">
+<title>森の気配AR（見本）</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Zen+Old+Mincho:wght@400;700&family=Zen+Kaku+Gothic+New:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#f4efe2;--dim:rgba(244,239,226,.62);--gold:#e8c873;--leaf:#9fe3b5;--bg:#0b1410}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html,body{height:100%;background:var(--bg);color:var(--ink);font-family:"Zen Kaku Gothic New",system-ui,sans-serif;overflow:hidden;overscroll-behavior:none;touch-action:none}
+#cam,#gl,#forest{position:fixed;inset:0;width:100%;height:100%}
+#cam{object-fit:cover;opacity:0;transition:opacity 1.2s}
+#cam.on{opacity:1}
+#forest{background:
+  radial-gradient(120% 70% at 50% 110%,#1f3a26 0%,transparent 60%),
+  repeating-linear-gradient(90deg,transparent 0 7vw,rgba(0,0,0,.35) 7vw 8.5vw,transparent 8.5vw 19vw),
+  linear-gradient(#0e1d16,#16301f 55%,#0b1410);opacity:0;transition:opacity 1.2s}
+#forest.on{opacity:1}
+#gl{pointer-events:none}
+.hud{position:fixed;left:0;right:0;pointer-events:none;text-align:center;padding:0 16px}
+#top{top:calc(env(safe-area-inset-top) + 12px);display:flex;justify-content:space-between;align-items:center;text-align:left}
+#top .t{font-family:"Zen Old Mincho",serif;font-size:15px;letter-spacing:.12em;text-shadow:0 1px 6px #000}
+#dots{display:flex;gap:8px}
+#dots i{width:11px;height:11px;border-radius:50%;border:1px solid var(--gold);display:block;box-shadow:0 0 6px rgba(232,200,115,.4)}
+#dots i.got{background:var(--gold);box-shadow:0 0 12px var(--gold)}
+#hint{white-space:pre-line;bottom:calc(env(safe-area-inset-bottom) + 22px);font-size:14px;line-height:1.7;text-shadow:0 1px 8px #000,0 0 2px #000;transition:opacity .6s}
+#dist{bottom:calc(env(safe-area-inset-bottom) + 74px);font-family:"Zen Old Mincho",serif;font-size:22px;letter-spacing:.08em;text-shadow:0 1px 8px #000}
+#ring{position:fixed;left:50%;top:50%;width:74px;height:74px;margin:-37px 0 0 -37px;pointer-events:none;opacity:.55;transition:opacity .4s}
+#ring circle{fill:none;stroke-width:2}
+#arrow{position:fixed;width:34px;height:34px;margin:-17px 0 0 -17px;pointer-events:none;opacity:0;transition:opacity .4s;filter:drop-shadow(0 0 6px rgba(232,200,115,.9))}
+#modeBtn{position:fixed;right:14px;top:calc(env(safe-area-inset-top) + 44px);pointer-events:auto;font:12px "Zen Kaku Gothic New";color:var(--ink);background:rgba(0,0,0,.35);border:1px solid rgba(255,255,255,.25);border-radius:20px;padding:6px 12px;backdrop-filter:blur(6px)}
+/* start */
+#start{position:fixed;inset:0;display:flex;flex-direction:column;justify-content:center;align-items:center;padding:28px 24px calc(env(safe-area-inset-bottom) + 28px);background:radial-gradient(90% 60% at 50% 35%,rgba(70,120,80,.35),transparent 70%),linear-gradient(#08110d,#0f2117 60%,#08110d);z-index:10;transition:opacity .9s}
+#start.hide{opacity:0;pointer-events:none}
+#start h1{font-family:"Zen Old Mincho",serif;font-weight:700;font-size:34px;letter-spacing:.2em;margin-bottom:6px;text-shadow:0 0 24px rgba(159,227,181,.45)}
+#start .sub{font-size:12px;letter-spacing:.3em;color:var(--leaf);margin-bottom:26px}
+#start p.lead{font-family:"Zen Old Mincho",serif;font-size:15px;line-height:2;text-align:center;color:var(--dim);margin-bottom:26px}
+.field{width:100%;max-width:320px;margin-bottom:14px}
+.field label{display:block;font-size:12px;color:var(--dim);margin-bottom:6px;letter-spacing:.1em}
+.field input{width:100%;font:16px "Zen Kaku Gothic New";color:var(--ink);background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.2);border-radius:10px;padding:11px 12px;color-scheme:dark}
+.btns{width:100%;max-width:320px;display:flex;flex-direction:column;gap:10px;margin-top:10px}
+.btn{font:500 16px "Zen Kaku Gothic New";letter-spacing:.12em;color:#10180f;background:linear-gradient(#f1d78f,#d9b55c);border:0;border-radius:30px;padding:14px 10px;box-shadow:0 0 24px rgba(232,200,115,.35)}
+.btn.ghost{background:transparent;color:var(--ink);border:1px solid rgba(255,255,255,.3);box-shadow:none;font-size:14px}
+#start small{margin-top:20px;font-size:11px;color:rgba(244,239,226,.42);line-height:1.7;text-align:center;max-width:320px}
+/* card */
+#card{position:fixed;inset:0;display:flex;align-items:flex-end;justify-content:center;z-index:20;background:rgba(4,8,6,.45);opacity:0;pointer-events:none;transition:opacity .6s}
+#card.show{opacity:1;pointer-events:auto}
+#card .in{width:100%;max-width:460px;max-height:86vh;overflow:auto;margin:0 10px calc(env(safe-area-inset-bottom) + 10px);padding:26px 22px 20px;border-radius:22px;background:linear-gradient(170deg,rgba(28,40,30,.94),rgba(12,18,14,.96));border:1px solid rgba(232,200,115,.35);box-shadow:0 0 50px rgba(232,200,115,.18);transform:translateY(30px);transition:transform .6s cubic-bezier(.2,.8,.2,1)}
+#card.show .in{transform:none}
+#card .who{font-size:12px;letter-spacing:.3em;color:var(--gold)}
+#card h2{font-family:"Zen Old Mincho",serif;font-size:26px;letter-spacing:.12em;margin:6px 0 16px}
+#card .msg{font-family:"Zen Old Mincho",serif;font-size:16px;line-height:2.05;white-space:pre-line}
+#card .luck{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:18px 0 8px}
+#card .luck div{text-align:center;border:1px solid rgba(255,255,255,.14);border-radius:12px;padding:9px 4px}
+#card .luck b{display:block;font-weight:400;font-size:10px;letter-spacing:.2em;color:var(--dim);margin-bottom:3px}
+#card .luck span{font-family:"Zen Old Mincho",serif;font-size:15px}
+#card .note{font-size:11px;color:rgba(244,239,226,.45);line-height:1.7;margin:10px 0 14px}
+#card .btn{width:100%}
+#flash{position:fixed;inset:0;background:radial-gradient(circle at 50% 50%,rgba(255,240,200,.75),transparent 60%);opacity:0;pointer-events:none;transition:opacity 1.2s;z-index:5}
+</style>
+<script type="importmap">{"imports":{"three":"./lib/three.module.min.js"}}</script>
+</head>
+<body>
+<div id="forest"></div>
+<video id="cam" playsinline muted autoplay></video>
+<canvas id="gl"></canvas>
+<div id="flash"></div>
+
+<div class="hud" id="top"><span class="t">森の気配</span><span id="dots"><i></i><i></i><i></i></span></div>
+<button id="modeBtn" hidden>この場で出す</button>
+<svg id="ring" viewBox="0 0 74 74"><circle cx="37" cy="37" r="30" stroke="rgba(255,255,255,.35)"/><circle id="ringP" cx="37" cy="37" r="30" stroke="#e8c873" stroke-dasharray="188.5" stroke-dashoffset="188.5" transform="rotate(-90 37 37)"/></svg>
+<svg id="arrow" viewBox="0 0 34 34"><path d="M17 3 L29 27 L17 21 L5 27 Z" fill="#e8c873"/></svg>
+<div class="hud" id="dist"></div>
+<div class="hud" id="hint"></div>
+
+<section id="start">
+  <h1>森の気配</h1>
+  <div class="sub">MORI NO KEHAI · AR</div>
+  <p class="lead">スマホをかざして、森を歩く。<br>光を見つめると、山の神や妖精が姿を見せ、<br>あなたにだけ言葉をくれる。</p>
+  <div class="field"><label>呼び名（なくても大丈夫）</label><input id="nm" maxlength="12" placeholder="あけ"></div>
+  <div class="field"><label>生年月日（占いに使う。端末の外には出しません）</label><input id="bd" type="date" value="1975-01-01"></div>
+  <div class="btns">
+    <button class="btn" id="goHere">この場で始める</button>
+    <button class="btn ghost" id="goWalk">歩いて探す（まわり3か所に置く）</button>
+  </div>
+  <small>カメラ・向き・位置の許可を求めます。映像はどこにも送りません。<br>見本のため、言葉は用意した文の組み合わせです。本番ではAIが一人ずつ書きます。<br>歩くときは足元と周りに気をつけてください。</small>
+</section>
+
+<section id="card"><div class="in">
+  <div class="who" id="cWho"></div>
+  <h2 id="cTitle"></h2>
+  <div class="msg" id="cMsg"></div>
+  <div class="luck" id="cLuck"></div>
+  <div class="note" id="cNote"></div>
+  <button class="btn" id="cBtn">次の気配を探す</button>
+</div></section>
+
+<script type="module">
+import * as THREE from 'three';
+
+/* ───────── 占い（九星） ───────── */
+const STAR=['','一白水星','二黒土星','三碧木星','四緑木星','五黄土星','六白金星','七赤金星','八白土星','九紫火星'];
+const EL={1:'水',2:'土',3:'木',4:'木',5:'土',6:'金',7:'金',8:'土',9:'火'};
+function sunLon(ms){const r=Math.PI/180,jd=ms/864e5+2440587.5,T=(jd-2451545)/36525,L0=280.46646+36000.76983*T,M=(357.52911+35999.05029*T)*r,C=(1.914602-.004817*T)*Math.sin(M)+.019993*Math.sin(2*M);return(((L0+C-.00569)%360)+360)%360}
+function honmei(y,m,d){ // 立春前は前の年
+  const lon=sunLon(Date.UTC(y,m-1,d,14,59));
+  const before=(m<=2)&&lon>=270&&lon<315;
+  const Y=before?y-1:y; const s=(11-(Y%9))%9; return s===0?9:s;
+}
+function hash(str){let h=2166136261;for(const c of str){h^=c.codePointAt(0);h=Math.imul(h,16777619)}return h>>>0}
+function rng(seed){let s=seed||1;return()=>((s=Math.imul(s^s>>>15,1|s)+0x6D2B79F5|0,((s^s>>>7)>>>0)%100000)/100000)}
+
+/* ───────── 精霊 ───────── */
+const SPIRITS=[
+ {id:'yosei',name:'森の妖精',kana:'こだまの子',color:[0.62,1.0,0.72],kind:0,
+  greet:'葉っぱのかげで、ずっと見てたよ。',
+  el:{'水':'水の人は、まわりの音をよく聞いてる。今日は自分の声も、少し大きめに出していい日。',
+      '木':'木の人は、のびる方へ迷わず手を出せる。気になっていたことに、今日ひとつ触れてみて。',
+      '火':'火の人は、そこにいるだけで場が明るい。今日は笑った回数を数えてみて。',
+      '土':'土の人は、だれかの足場になれる人。今日は自分の足場にも水をあげて。',
+      '金':'金の人は、きれいに整えるのが上手。今日はひとつ、手ばなしてみるのも粋。'}},
+ {id:'mizu',name:'水の精',kana:'みずはのひめ',color:[0.55,0.82,1.0],kind:2,
+  greet:'流れる水は、同じ形を二度としないの。',
+  el:{'水':'あなたは流れそのもの。止まったと感じる日は、ただ深くなっているだけ。',
+      '木':'根に水が届く季節。人の話を聞くほど、あなたの枝がのびていく。',
+      '火':'熱を持つ人ほど、ときどき冷たい水がおいしい。今日は静かな時間をひとつ。',
+      '土':'ためこんだものが、そろそろ泉になる。言いそびれた「ありがとう」を流してみて。',
+      '金':'澄んだ水に、金はよく映る。今日のあなたの言葉は、まっすぐ届く。'}},
+ {id:'kami',name:'山の神',kana:'やまつみ',color:[1.0,0.86,0.5],kind:1,
+  greet:'よう来た。山はずっと、ここで待っておった。',
+  el:{'水':'低いところへ流れる水が、いちばん遠くまで行く。焦らずともよい。',
+      '木':'若木よ、空を見上げよ。伸びる先は、もう決まっておる。',
+      '火':'その火で、だれかの道を照らせ。照らした分だけ、おぬしの足元も明るくなる。',
+      '土':'山も土からできておる。おぬしの積み重ねは、すでに峰の形をしておる。',
+      '金':'石の中で光るものを、山は見ておる。磨くのは、今日のひと手間からじゃ。'}}
+];
+const COLORS=['若草色','藍色','山吹色','桜色','白練','深緑','茜色','瑠璃色','生成り'];
+const DIRS=['北','北東','東','南東','南','南西','西','北西'];
+const ACTS=['湧き水にふれる','大きな木に手をあてる','三回ゆっくり息をはく','空を見上げる','鳥の声を数える','苔のにおいをかぐ','石をひとつ拾って戻す','来た道をふり返る','だれかに手をふる'];
+
+function reading(sp){
+  const [y,m,d]=(bd.value||'1975-01-01').split('-').map(Number);
+  const star=honmei(y,m,d), el=EL[star];
+  const today=new Date(); const key=`${today.getFullYear()}-${today.getMonth()}-${today.getDate()}|${star}|${sp.id}|${nm.value}`;
+  const r=rng(hash(key));
+  const pick=a=>a[Math.floor(r()*a.length)];
+  const who=nm.value.trim()?`${nm.value.trim()}さん、`:'';
+  return {star:STAR[star],msg:`${who}${sp.greet}\n\n${sp.el[el]}`,
+    luck:[['いろ',pick(COLORS)],['ほうがく',pick(DIRS)],['しぐさ',pick(ACTS)]]};
+}
+
+/* ───────── three.js ───────── */
+const canvas=document.getElementById('gl');
+const renderer=new THREE.WebGLRenderer({canvas,alpha:true,antialias:false,powerPreference:'high-performance'});
+renderer.setPixelRatio(Math.min(devicePixelRatio,2));
+const scene=new THREE.Scene();
+const camera=new THREE.PerspectiveCamera(62,1,0.05,200);
+camera.position.set(0,1.5,0);
+function resize(){renderer.setSize(innerWidth,innerHeight,false);camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix()}
+addEventListener('resize',resize);resize();
+
+const ADD={blending:THREE.CustomBlending,blendSrc:THREE.OneFactor,blendDst:THREE.OneFactor,blendSrcAlpha:THREE.OneFactor,blendDstAlpha:THREE.OneFactor};
+const VERT=`
+uniform float uTime,uWake,uKind,uPx;
+attribute vec4 aR;
+varying float vA;
+float h(float n){return fract(sin(n)*43758.5453);}
+void main(){
+  float t=uTime, k=uKind, s=aR.x, u=aR.y, v=aR.z, w=aR.w;
+  vec3 p; float size;
+  if(k<0.5){ // 妖精：小さな体と羽ばたく二枚の羽、まわりに光の粉
+    if(w<0.18){ p=vec3((u-.5)*.07,(v-.5)*.16,(s-.5)*.07); size=4.;}
+    else if(w<0.82){
+      float side=sign(u-.5); float a=v*6.2831; float rr=sqrt(s);
+      vec2 e=vec2(cos(a)*.22,sin(a)*.13)*rr; e.x+=.2; e.y+=.05+ (w<0.5?.04:-.1);
+      float flap=sin(t*11.)*.9+.2;
+      p=vec3(side*e.x*cos(flap), e.y, -e.x*sin(flap)*.9); size=3.5;
+    } else { float a=t*.6+u*6.28; float r=.35+v*.5; p=vec3(cos(a)*r,(fract(s+t*.08)-.4)*1.1,sin(a)*r); size=2.5+3.*h(s*91.);}
+    p.y+=sin(t*1.7)*.06; p.x+=sin(t*.9)*.04;
+  } else if(k<1.5){ // 山の神：光の柱、頭上の光輪、昇る火の粉
+    if(w<0.45){ float a=u*6.2831; float y=v*2.4-.9; float r=.16+.1*sin(y*2.+t)+.05*s;
+      p=vec3(cos(a+t*.3)*r,y,sin(a+t*.3)*r); size=4.;}
+    else if(w<0.75){ float a=u*6.2831+t*.4; float r=.48+.02*sin(a*12.+t*3.);
+      p=vec3(cos(a)*r,1.75+sin(a*3.+t)*.02,sin(a)*r*.35); size=3.;}
+    else { float y=fract(v+t*.12)*3.2-1.; float a=u*6.28+y*2.; float r=.25+y*.15;
+      p=vec3(cos(a)*r,y,sin(a)*r); size=3.+3.*s;}
+  } else { // 水の精：ねじれて昇る水の帯と雫
+    if(w<0.7){ float y=fract(v+t*.15)*2.2-.8; float a=y*5.+t*1.2+(u<.5?0.:3.1416);
+      float r=.28+.08*sin(y*3.+t); p=vec3(cos(a)*r+(s-.5)*.05,y,sin(a)*r+(s-.5)*.05); size=3.5;}
+    else { float a=u*6.28+t*.5; float r=.5+v*.4; p=vec3(cos(a)*r,sin(t*1.3+s*6.)*.5+.3,sin(a)*r); size=2.+2.*s;}
+  }
+  float grow=mix(.55,1.,uWake);
+  p*=grow;
+  vec4 mv=modelViewMatrix*vec4(p,1.);
+  gl_Position=projectionMatrix*mv;
+  gl_PointSize=size*uPx*(1.+uWake*.6)*(3.5/-mv.z);
+  vA=.55+.45*sin(t*3.+s*40.);
+}`;
+const FRAG=`
+uniform vec3 uCol; uniform float uWake,uFade;
+varying float vA;
+void main(){
+  vec2 c=gl_PointCoord-.5; float d=length(c);
+  float a=smoothstep(.5,0.,d); a*=a;
+  vec3 col=mix(uCol,vec3(1.),smoothstep(.25,0.,d)*.7);
+  float k=a*vA*(.5+uWake*.9)*uFade; gl_FragColor=vec4(col*k,min(k,1.));
+}`;
+const GLOWF=`uniform vec3 uCol; uniform float uWake,uFade,uTime; varying vec2 vUv;
+void main(){ float d=length(vUv-.5)*2.; float a=exp(-d*d*4.)*.55+exp(-d*d*30.)*.6;
+  a*=(.6+.4*sin(uTime*2.))*(.35+uWake*.8)*uFade; gl_FragColor=vec4(uCol*a,min(a,1.));}`;
+const GLOWV=`varying vec2 vUv; void main(){vUv=uv; gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}`;
+
+function makeSpirit(sp){
+  const N=sp.kind===1?2600:sp.kind===2?2000:1600;
+  const g=new THREE.BufferGeometry();
+  const pos=new Float32Array(N*3), r=new Float32Array(N*4);
+  for(let i=0;i<N*4;i++)r[i]=Math.random();
+  g.setAttribute('position',new THREE.BufferAttribute(pos,3));
+  g.setAttribute('aR',new THREE.BufferAttribute(r,4));
+  g.boundingSphere=new THREE.Sphere(new THREE.Vector3(),4);
+  const u={uTime:{value:0},uWake:{value:0},uFade:{value:0},uKind:{value:sp.kind},uPx:{value:renderer.getPixelRatio()},uCol:{value:new THREE.Color(...sp.color)}};
+  const pts=new THREE.Points(g,new THREE.ShaderMaterial({uniforms:u,vertexShader:VERT,fragmentShader:FRAG,transparent:true,depthWrite:false,...ADD}));
+  const glow=new THREE.Mesh(new THREE.PlaneGeometry(2.6,2.6),new THREE.ShaderMaterial({uniforms:u,vertexShader:GLOWV,fragmentShader:GLOWF,transparent:true,depthWrite:false,...ADD}));
+  glow.position.y=sp.kind===1?.5:0;
+  const grp=new THREE.Group(); grp.add(glow,pts); grp.visible=false; scene.add(grp);
+  return {sp,grp,glow,u,state:'hidden',gaze:0,yaw:0,dist:5,height:sp.kind===1?.9:1.4,got:false,geo:null};
+}
+const spirits=SPIRITS.map(makeSpirit);
+
+/* 漂う光の粒（いつも少しだけ） */
+{
+  const N=500,g=new THREE.BufferGeometry(),p=new Float32Array(N*3),r=new Float32Array(N*4);
+  for(let i=0;i<N;i++){const a=Math.random()*6.28,d=2+Math.random()*10;p.set([Math.cos(a)*d,Math.random()*4-.5,Math.sin(a)*d],i*3)}
+  for(let i=0;i<N*4;i++)r[i]=Math.random();
+  g.setAttribute('position',new THREE.BufferAttribute(p,3));g.setAttribute('aR',new THREE.BufferAttribute(r,4));
+  var dust=new THREE.Points(g,new THREE.ShaderMaterial({uniforms:{uTime:{value:0},uPx:{value:renderer.getPixelRatio()}},
+    vertexShader:`uniform float uTime,uPx; attribute vec4 aR; varying float vA;
+      void main(){vec3 p=position; p.y+=fract(aR.x+uTime*.02*(.5+aR.y))*1.5; p.x+=sin(uTime*.3+aR.z*6.)*.3;
+      vec4 mv=modelViewMatrix*vec4(p,1.); gl_Position=projectionMatrix*mv; gl_PointSize=uPx*(1.5+aR.w*2.5)*(6./-mv.z);
+      vA=.3+.7*pow(.5+.5*sin(uTime*(1.+aR.y)+aR.w*30.),3.);}`,
+    fragmentShader:`varying float vA; void main(){float d=length(gl_PointCoord-.5); float a=smoothstep(.5,0.,d); float k=a*a*vA*.55; gl_FragColor=vec4(vec3(1.,.95,.7)*k,k);}`,
+    transparent:true,depthWrite:false,...ADD}));
+  dust.position.y=1.2; scene.add(dust);
+}
+
+/* ───────── 向き（ジャイロ）とドラッグ ───────── */
+const qDev=new THREE.Quaternion(), euler=new THREE.Euler(), q0=new THREE.Quaternion(), q1=new THREE.Quaternion(-Math.sqrt(.5),0,0,Math.sqrt(.5)), zee=new THREE.Vector3(0,0,1);
+let hasGyro=false, heading=null, dragYaw=0, dragPitch=0;
+function onOri(e){
+  if(e.alpha==null)return; hasGyro=true;
+  const o=(screen.orientation&&screen.orientation.angle)||window.orientation||0, r=Math.PI/180;
+  euler.set(e.beta*r,e.alpha*r,-e.gamma*r,'YXZ'); qDev.setFromEuler(euler); qDev.multiply(q1); qDev.multiply(q0.setFromAxisAngle(zee,-o*r));
+  if(typeof e.webkitCompassHeading==='number'&&e.webkitCompassHeading>=0)heading=e.webkitCompassHeading;
+}
+addEventListener('deviceorientationabsolute',e=>{if(e.alpha!=null)heading=(360-e.alpha)%360});
+let px=null,py=null;
+addEventListener('pointerdown',e=>{px=e.clientX;py=e.clientY});
+addEventListener('pointermove',e=>{if(px==null||hasGyro)return;dragYaw+=(e.clientX-px)*.005;dragPitch=Math.max(-1.2,Math.min(1.2,dragPitch+(e.clientY-py)*.005));px=e.clientX;py=e.clientY});
+addEventListener('pointerup',()=>{px=null});
+function camYaw(){const f=new THREE.Vector3(0,0,-1).applyQuaternion(camera.quaternion);return Math.atan2(-f.x,-f.z)}
+
+/* ───────── 位置（歩いて探す） ───────── */
+let mode='here', me=null, northOff=null;
+function dest(lat,lng,brg,m){const R=6371000,r=Math.PI/180,d=m/R,b=brg*r,la=lat*r,lo=lng*r;
+  const la2=Math.asin(Math.sin(la)*Math.cos(d)+Math.cos(la)*Math.sin(d)*Math.cos(b));
+  const lo2=lo+Math.atan2(Math.sin(b)*Math.sin(d)*Math.cos(la),Math.cos(d)-Math.sin(la)*Math.sin(la2));return[la2/r,lo2/r]}
+function distBrg(a,b){const r=Math.PI/180,R=6371000,dl=(b[0]-a[0])*r,dn=(b[1]-a[1])*r;
+  const x=Math.sin(dl/2)**2+Math.cos(a[0]*r)*Math.cos(b[0]*r)*Math.sin(dn/2)**2;
+  const y=Math.sin(dn)*Math.cos(b[0]*r),z=Math.cos(a[0]*r)*Math.sin(b[0]*r)-Math.sin(a[0]*r)*Math.cos(b[0]*r)*Math.cos(dn);
+  return[2*R*Math.asin(Math.sqrt(x)),((Math.atan2(y,z)/r)+360)%360]}
+
+/* ───────── 音 ───────── */
+let ac=null;
+function chime(base=880,big=false){
+  if(!ac)return; const t=ac.currentTime, out=ac.createGain(); out.gain.value=.22; out.connect(ac.destination);
+  [1,2.01,3.02,4.2].forEach((m,i)=>{const o=ac.createOscillator(),g=ac.createGain();o.type='sine';o.frequency.value=base*m;
+    g.gain.setValueAtTime(0,t+i*.04);g.gain.linearRampToValueAtTime(.5/(i+1),t+i*.04+.01);g.gain.exponentialRampToValueAtTime(.0001,t+(big?4:2.2));
+    o.connect(g);g.connect(out);o.start(t+i*.04);o.stop(t+5)});
+}
+
+/* ───────── 進行 ───────── */
+const $=id=>document.getElementById(id);
+const nm=$('nm'), bd=$('bd'), hint=$('hint'), ringP=$('ringP'), arrow=$('arrow'), distEl=$('dist');
+try{const s=JSON.parse(localStorage.getItem('kehai')||'{}');if(s.nm)nm.value=s.nm;if(s.bd)bd.value=s.bd}catch{}
+let cur=0, active=null, started=false;
+function say(t){hint.textContent=t}
+
+async function begin(m){
+  localStorage.setItem('kehai',JSON.stringify({nm:nm.value,bd:bd.value}));
+  mode=m;
+  try{ac=new (window.AudioContext||window.webkitAudioContext)();ac.resume()}catch{}
+  if(window.DeviceOrientationEvent&&typeof DeviceOrientationEvent.requestPermission==='function'){
+    try{await DeviceOrientationEvent.requestPermission()}catch{}
+  }
+  addEventListener('deviceorientation',onOri);
+  try{
+    const st=await navigator.mediaDevices.getUserMedia({video:{facingMode:{ideal:'environment'},width:{ideal:1280},height:{ideal:720}},audio:false});
+    const v=$('cam'); v.srcObject=st; await v.play(); v.classList.add('on');
+  }catch{ $('forest').classList.add('on') }
+  if(mode==='walk'){
+    say('いまの場所を確かめています…');
+    try{
+      me=await new Promise((ok,ng)=>navigator.geolocation.getCurrentPosition(p=>ok([p.coords.latitude,p.coords.longitude]),ng,{enableHighAccuracy:true,timeout:15000}));
+      const h0=heading??0;
+      [[h0+15,35],[h0+135,60],[h0-120,85]].forEach(([b,m],i)=>spirits[i].geo=dest(me[0],me[1],b,m));
+      navigator.geolocation.watchPosition(p=>{me=[p.coords.latitude,p.coords.longitude]},()=>{},{enableHighAccuracy:true,maximumAge:2000});
+      $('modeBtn').hidden=false;
+    }catch{ mode='here'; say('位置が取れなかったので、この場で出します'); }
+  }
+  $('start').classList.add('hide'); started=true;
+  setTimeout(()=>next(),hasGyro?600:1200);
+}
+$('goHere').onclick=()=>begin('here');
+$('goWalk').onclick=()=>begin('walk');
+$('modeBtn').onclick=()=>{mode='here';$('modeBtn').hidden=true;distEl.textContent='';if(active)place(active)};
+
+function place(s){ // この場モード：今の向きから少しずらした所に置く
+  const offs=[.35,-1.9,2.3];
+  s.yaw=camYaw()+offs[cur%3]; s.dist=4.2;
+}
+function next(){
+  if(cur>=spirits.length){finale();return}
+  active=spirits[cur]; active.state='seek'; active.gaze=0; active.grp.visible=true; active.u.uWake.value=0;
+  if(mode==='here'){place(active); say('ゆっくり見回して、光の気配を探して');}
+  else say('矢印の方へ歩いて、気配に近づいて');
+}
+function wake(s){
+  s.state='awake'; chime(s.sp.kind===1?392:s.sp.kind===2?660:880,true);
+  $('flash').style.opacity=1; setTimeout(()=>$('flash').style.opacity=0,250);
+  say(`${s.sp.name}が姿を見せた\n画面にふれて、言葉を受け取って`);
+}
+function openCard(s){
+  s.state='done'; s.got=true; document.querySelectorAll('#dots i')[cur].classList.add('got');
+  const rd=reading(s.sp);
+  $('cWho').textContent=`${s.sp.kana}　·　${rd.star}のあなたへ`;
+  $('cTitle').textContent=s.sp.name;
+  $('cMsg').textContent=rd.msg;
+  $('cLuck').innerHTML=''; rd.luck.forEach(([k,v])=>{const d=document.createElement('div');d.innerHTML='<b></b><span></span>';d.querySelector('b').textContent=k;d.querySelector('span').textContent=v;$('cLuck').append(d)});
+  $('cNote').textContent='今日のあなたの星と、この場所の精から。言葉は日ごと・人ごとに変わります。';
+  $('cBtn').textContent=cur<spirits.length-1?'次の気配を探す':'森の結びへ';
+  $('card').classList.add('show'); chime(1320);
+}
+$('cBtn').onclick=e=>{
+  e.stopPropagation(); $('card').classList.remove('show');
+  if($('cBtn').dataset.end){location.reload();return}
+  const s=active; s.state='leave'; cur++; setTimeout(next,1400);
+};
+function finale(){
+  const [y,m,d]=(bd.value||'1975-01-01').split('-').map(Number); const st=STAR[honmei(y,m,d)];
+  $('cWho').textContent='三つの気配をめぐって';
+  $('cTitle').textContent='森の結び';
+  $('cMsg').textContent=`妖精、水の精、山の神。三つの言葉は、${st}のあなたの今日のために並んだもの。\n\n明日来れば、また違う言葉になる。季節が変われば、出てくる精も変わる。森は何度来ても、同じ顔を見せない。`;
+  $('cLuck').innerHTML='';
+  $('cNote').textContent='見本はここまで。本番では、場所ごとの精・季節や時刻で変わる出現・スタンプ帳・AIが一人ずつ書く言葉・地域のお店のクーポンなどを組み込めます。';
+  $('cBtn').textContent='もう一度';$('cBtn').dataset.end=1;
+  $('card').classList.add('show'); chime(523,true);
+  say('');
+}
+addEventListener('click',e=>{ if(started&&active&&active.state==='awake'&&!$('card').classList.contains('show'))openCard(active) });
+
+/* ───────── ループ ───────── */
+const clock=new THREE.Clock(); const qs=new THREE.Quaternion(); const v3=new THREE.Vector3();
+const C=188.5;
+function loop(){
+  requestAnimationFrame(loop);
+  const t=clock.getElapsedTime();
+  if(hasGyro){qs.slerp(qDev,.35);camera.quaternion.copy(qs)}
+  else camera.quaternion.setFromEuler(new THREE.Euler(-dragPitch,-dragYaw,0,'YXZ'));
+  dust.material.uniforms.uTime.value=t;
+  // 真北のずれ（歩くモード）
+  if(heading!=null){const off=camYaw()+heading*Math.PI/180; northOff=northOff==null?off:northOff+Math.atan2(Math.sin(off-northOff),Math.cos(off-northOff))*.05}
+  let showRing=false;
+  for(const s of spirits){
+    s.u.uTime.value=t;
+    if(!s.grp.visible)continue;
+    let near=true;
+    if(mode==='walk'&&s.geo&&me&&(s.state==='seek')){
+      const [dm,brg]=distBrg(me,s.geo);
+      s.yaw=(northOff??0)-brg*Math.PI/180; s.dist=Math.max(3.5,Math.min(9,dm*.15));
+      near=dm<22;
+      if(s===active)distEl.textContent=near?'':`気配まで あと ${Math.round(dm)} m`;
+    }
+    const tf = s.state==='leave'?0:(near?1:.0);
+    s.u.uFade.value+= (tf-s.u.uFade.value)*.04;
+    if(s.state==='leave'&&s.u.uFade.value<.02){s.grp.visible=false;continue}
+    const tw = s.state==='awake'||s.state==='done'?1:0;
+    s.u.uWake.value+=(tw-s.u.uWake.value)*.05;
+    const dd = s.state==='awake'||s.state==='done' ? s.dist*(s.sp.kind===1?.95:.62) : s.dist;
+    const bob=Math.sin(t*.8)*.08;
+    s.grp.position.set(-Math.sin(s.yaw)*dd, s.height+bob, -Math.cos(s.yaw)*dd);
+    s.grp.lookAt(camera.position.x,s.grp.position.y,camera.position.z);
+    s.glow.quaternion.copy(camera.quaternion); s.glow.quaternion.premultiply(s.grp.quaternion.clone().invert());
+    if(s===active&&s.state==='seek'&&near){
+      v3.copy(s.grp.position).sub(camera.position).normalize();
+      const f=new THREE.Vector3(0,0,-1).applyQuaternion(camera.quaternion);
+      const ang=Math.acos(Math.min(1,f.dot(v3)));
+      if(ang<.2){s.gaze+=1/60;showRing=true}else s.gaze=Math.max(0,s.gaze-1/90);
+      ringP.style.strokeDashoffset=C*(1-Math.min(1,s.gaze/1.3));
+      if(s.gaze>1.3)wake(s);
+    }
+  }
+  $('ring').style.opacity=showRing?.95:.35;
+  // 画面外の矢印
+  if(active&&(active.state==='seek'||active.state==='awake')){
+    v3.copy(active.grp.position).project(camera);
+    const behind=v3.z>1, off=behind||Math.abs(v3.x)>.92||Math.abs(v3.y)>.92;
+    if(off){
+      let x=v3.x,y=v3.y; if(behind){x=-x;y=-y}
+      const a=Math.atan2(y,x), m=.82; const k=1/Math.max(Math.abs(Math.cos(a)),Math.abs(Math.sin(a)));
+      const sx=(Math.cos(a)*k*m*.5+.5)*innerWidth, sy=(-Math.sin(a)*k*m*.5+.5)*innerHeight;
+      arrow.style.left=sx+'px';arrow.style.top=sy+'px';arrow.style.transform=`rotate(${90-a*180/Math.PI}deg)`;arrow.style.opacity=1;
+    } else arrow.style.opacity=0;
+  } else arrow.style.opacity=0;
+  renderer.render(scene,camera);
+}
+loop();
+</script>
+</body>
+</html>
