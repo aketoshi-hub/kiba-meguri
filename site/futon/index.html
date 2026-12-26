@@ -1,0 +1,519 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
+<meta name="robots" content="noindex">
+<title>ふとん気功</title>
+<meta name="description" content="ふとんの中で横になったまま、本当に手を握って遊ぶ気功のリズムゲーム。カメラで手の握り・開きを見る声なしモードと、右・左・両方を声に出す声ありモード。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@500;700;800&family=Zen+Kaku+Gothic+New:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#0a0a0b;--ink:#f1ece2;--dim:#8f8a80;--L:#e9b35f;--R:#4fc4b0}
+*{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;height:100%;background:var(--bg);color:var(--ink);font:16px/1.6 "Zen Kaku Gothic New",system-ui,sans-serif;overflow:hidden;user-select:none;-webkit-user-select:none;touch-action:manipulation}
+canvas#cv{position:fixed;inset:0;width:100%;height:100%;display:block}
+.scr{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:max(28px,env(safe-area-inset-top)) 22px max(24px,env(safe-area-inset-bottom));text-align:center;transition:opacity .5s ease}
+.hide{opacity:0;pointer-events:none}
+.min{font-family:"Shippori Mincho",serif;font-weight:800}
+h1{font-size:46px;line-height:1.05;margin:0;letter-spacing:.08em}
+h2{margin:0;font-size:26px;line-height:1.3}
+.lead{color:var(--dim);margin:0;max-width:24em;font-size:15px}
+button{font:inherit;color:var(--ink);background:#1a1918;border:1px solid #34312c;border-radius:16px;padding:14px 18px;min-height:46px;cursor:pointer}
+button:focus-visible{outline:2px solid var(--L);outline-offset:3px}
+button[disabled]{opacity:.35;cursor:default}
+.go{background:var(--ink);color:#141210;font-weight:700;border:0;padding:16px 34px;font-size:17px}
+.credit{font-size:12px;color:#6d6860;line-height:1.7;margin:2px 0 0}
+#top{justify-content:flex-end;pointer-events:none}
+#top>*{pointer-events:auto}
+#top .head{position:absolute;top:max(8vh,44px);left:0;right:0}
+.modes{display:grid;gap:10px;width:min(400px,100%)}
+.modes button{display:flex;flex-direction:column;align-items:flex-start;text-align:left;padding:13px 18px;gap:1px}
+.modes b{font-size:17px}.modes span{font-size:13px;color:var(--dim)}
+.modes .cam{border-color:#7a6236}
+#setup,#map{background:var(--bg)}
+#map{justify-content:flex-start;overflow-y:auto;padding-top:max(22px,env(safe-area-inset-top))}
+.lv{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px;width:min(440px,100%)}
+.lv button{display:flex;flex-direction:column;align-items:center;gap:2px;padding:11px 6px;border-radius:14px}
+.lv .no{font-family:"Shippori Mincho",serif;font-size:21px;font-weight:800;line-height:1.1}
+.lv .nm{font-size:12px;color:var(--dim);line-height:1.35}
+.lv .st{font-size:13px;letter-spacing:2px;color:var(--L)}
+.lv button.next{border-color:var(--R);box-shadow:0 0 0 1px var(--R) inset}
+.lv button.brain .no::after{content:"脳";font-size:10px;margin-left:3px;color:var(--R);vertical-align:top}
+#pv{width:min(64vw,280px);aspect-ratio:3/4;border-radius:20px;overflow:hidden;position:relative;background:#141312;border:1px solid #2b2925}
+#pv video,#mini video{width:100%;height:100%;object-fit:cover;transform:scaleX(-1)}
+#pv canvas,#mini canvas{position:absolute;inset:0;width:100%;height:100%;transform:scaleX(-1)}
+.hs{display:flex;gap:12px;justify-content:center;font-size:14px;color:var(--dim)}
+.hs i{display:inline-block;width:10px;height:10px;border-radius:50%;background:#3a3732;margin-right:6px;vertical-align:-1px}
+.hs .on i{background:currentColor}
+#mL{color:var(--L)}#mR{color:var(--R)}
+#mini{position:fixed;left:10px;top:max(10px,env(safe-area-inset-top));width:64px;height:86px;border-radius:12px;overflow:hidden;opacity:.6;transition:opacity .4s}
+#vu{width:min(280px,70vw);height:10px;border-radius:5px;background:#1f1d1b;overflow:hidden}
+#vu i{display:block;height:100%;width:0;background:var(--R);transition:width .05s}
+#card{pointer-events:none;justify-content:flex-start;padding-top:max(12vh,60px)}
+#card .n{font-size:13px;color:var(--dim);letter-spacing:.1em}
+#card h2{font-size:30px}
+#card p{margin:0;color:var(--dim);font-size:15px;max-width:19em}
+#hud{position:fixed;top:max(14px,env(safe-area-inset-top));left:80px;right:80px;pointer-events:none;transition:opacity .5s}
+#dots{display:flex;gap:6px;justify-content:center;margin-bottom:10px;flex-wrap:wrap}
+#dots i{width:7px;height:7px;border-radius:50%;border:1px solid #8f8a80}
+#dots i.on{background:var(--ink);border-color:var(--ink)}
+#ttl{font-size:22px;line-height:1.3;margin:0}
+#sub{font-size:13px;color:var(--dim);margin:2px 0 0}
+#quit{position:fixed;top:max(8px,env(safe-area-inset-top));right:6px;background:transparent;border:0;color:#5f5a53;font-size:13px;padding:12px}
+#res{background:rgba(10,10,11,.85)}
+#res .stars{font-size:44px;letter-spacing:8px;color:var(--L);line-height:1}
+#res .stars span{color:#3a3732}
+#res .big{font-size:46px;line-height:1}
+.stats{display:flex;gap:20px;justify-content:center;color:var(--dim);font-size:13px;flex-wrap:wrap}.stats b{display:block;color:var(--ink);font-size:20px}
+.row{display:flex;gap:10px;flex-wrap:wrap;justify-content:center}
+.small{font-size:13px;padding:10px 14px;min-height:40px}
+#tip{position:fixed;left:0;right:0;top:30%;text-align:center;pointer-events:none;font-family:"Shippori Mincho",serif;font-weight:700;font-size:24px;transition:opacity .4s}
+@media (prefers-reduced-motion:reduce){.scr{transition:none}}
+</style>
+</head>
+<body>
+<canvas id="cv"></canvas>
+<div id="mini" class="hide"></div>
+<div id="hud" class="hide"><div id="dots"></div><p id="ttl" class="min"></p><p id="sub"></p></div>
+<div id="tip" class="hide"></div>
+<button id="quit" class="hide">やめる</button>
+
+<section id="top" class="scr">
+  <div class="head">
+    <h1 class="min">ふとん気功</h1>
+    <p class="lead" style="margin:12px auto 0">本当に手をにぎる、気のリズム。</p>
+  </div>
+  <div class="modes">
+    <button class="cam" data-m="cam"><b>声なし　手をにぎる</b><span>カメラが手の握り・開きを見て判定。となりで人が寝ていても大丈夫</span></button>
+    <button data-m="voice"><b>声あり　右・左・両方と言う</b><span>手をにぎりながら声に出す。声のタイミングを採点</span></button>
+    <button data-m="tap"><b>画面を押す</b><span>カメラもマイクも使わない練習用</span></button>
+  </div>
+  <p class="credit">監修 宗像朱利（HULALI／梁蔭全メソッド認定 仙道気功家）<br>制作 未来エージェンシー株式会社</p>
+</section>
+
+<section id="setup" class="scr hide">
+  <h2 class="min" id="suT"></h2>
+  <p class="lead" id="suD"></p>
+  <div id="pv"></div>
+  <div class="hs" id="hs"><span id="mL"><i></i>左手</span><span id="mR"><i></i>右手</span></div>
+  <div id="vu"><i></i></div>
+  <p class="lead" id="suS">準備しています…</p>
+  <div class="row"><button class="go" id="suGo" disabled>レベルへ</button><button class="small" id="flip">左右が逆なら</button><button class="small" id="suBack">もどる</button></div>
+</section>
+
+<section id="map" class="scr hide">
+  <h2 class="min">レベルをえらぶ</h2>
+  <p class="lead" id="mapsub"></p>
+  <div class="lv" id="lv"></div>
+  <div class="row"><button class="small" id="back">モードをかえる</button></div>
+</section>
+
+<section id="card" class="scr hide"><span class="n" id="cn"></span><h2 class="min" id="ct"></h2><p id="cd"></p></section>
+
+<section id="res" class="scr hide">
+  <p class="lead" id="rl"></p>
+  <div class="stars" id="rst"></div>
+  <div class="big min" id="rs"></div>
+  <div class="stats" id="rstats"></div>
+  <p class="lead" id="rm"></p>
+  <div class="row"><button class="go" id="next">つぎへ</button><button id="again">もう一度</button><button id="tomap">レベル一覧</button></div>
+</section>
+
+<script>
+{
+const cv=document.getElementById('cv'),cx=cv.getContext('2d'),$=i=>document.getElementById(i);
+const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+let W=0,H=0;
+function fit(){const d=Math.min(2,devicePixelRatio||1);W=innerWidth;H=innerHeight;cv.width=W*d;cv.height=H*d;cx.setTransform(d,0,0,d,0,0)}
+addEventListener('resize',fit);fit();
+const COL=[[233,179,95],[79,196,176]];
+const now=()=>performance.now()/1000;
+const vis=id=>!$(id).classList.contains('hide');
+const ease=x=>1-Math.pow(1-x,3);
+
+/* ---------- レベル ---------- */
+function mk(fn){const a=[];fn((b,l,len)=>{if(l===2){a.push({b,l:0,len:len||0,both:1});a.push({b,l:1,len:len||0,both:1})}else a.push({b,l,len:len||0})});return a}
+const LV=[
+ {n:'右手だけ',q:'光が輪に重なったら、右手をにぎって、開く。',bpm:60,c:mk(p=>{for(let i=0;i<12;i++)p(i*1.5,1)})},
+ {n:'左手だけ',q:'こんどは左。利き手じゃないほうは、少し遅れる。',bpm:60,c:mk(p=>{for(let i=0;i<12;i++)p(i*1.5,0)})},
+ {n:'左右交互に',q:'右、左、右、左。歩くように。',bpm:66,c:mk(p=>{for(let i=0;i<18;i++)p(i*1.5,i%2)})},
+ {n:'左右同時に',q:'両手でいっしょに、ぎゅっ。',bpm:60,c:mk(p=>{for(let i=0;i<10;i++)p(i*2,2)})},
+ {n:'ぎゅっと、ひらく',q:'長い光のあいだ、にぎり続ける。光が終わったら、ぱっと開く。',bpm:60,c:mk(p=>{let b=0;for(let i=0;i<7;i++){p(b,i%2,2.5);b+=4}})},
+ {n:'交互に、ときどき裏拍',q:'リズムがずれる瞬間に、気が集まる。',bpm:72,c:mk(p=>{let b=0;for(let i=0;i<22;i++){p(b,i%2);b+=(i%6==4)?.75:(i%6==5?2.25:1.5)}})},
+ {n:'右メイン、左はアクセント',q:'右で刻んで、左はときどき。',bpm:72,c:mk(p=>{for(let i=0;i<20;i++){p(i*1.5,1);if(i%4==3)p(i*1.5+.75,0)}})},
+ {n:'左メイン、右はアクセント',q:'利き手じゃないほうで刻む。',bpm:72,c:mk(p=>{for(let i=0;i<20;i++){p(i*1.5,0);if(i%4==1)p(i*1.5+.75,1)}})},
+ {n:'だんだん速く',q:'速くなっても、肩はゆるめたまま。',bpm:60,c:mk(p=>{let b=0;for(let i=0;i<28;i++){p(b,i%2);b+=1.6-Math.min(.75,i*.03)}})},
+ {n:'左右で、ちがう拍',q:'右は2つ、左は3つ。左右、別々に動かせる？',bpm:40,brain:1,c:mk(p=>{for(let m=0;m<6;m++){for(let k=0;k<2;k++)p(m*2+k,1);for(let k=0;k<3;k++)p(m*2+k*2/3,0)}})},
+ {n:'息とにぎる',q:'長い光で吸いながら、にぎる。離して、吐きながら開く。',bpm:60,breath:1,c:mk(p=>{for(let i=0;i<6;i++){p(i*8,2,4)}})},
+ {n:'逆の手',q:'「右」の光で、左手。「左」の光で、右手。頭が一瞬とまる。',bpm:54,inv:1,brain:1,c:mk(p=>{const s=[1,1,0,1,0,0,1,0,1,1,0,1,0,0,1,0];s.forEach((l,i)=>p(i*1.6,l))})},
+ {n:'気の玉をつくる',q:'ここまでの全部。てのひらの間に、玉がある。',bpm:72,c:mk(p=>{let b=0;for(let i=0;i<12;i++){p(b,i%2);b+=1.2}p(b+.6,2,2.5);b+=5;for(let i=0;i<9;i++){p(b,1);if(i%3==2)p(b+.6,0);b+=1.2}p(b+.6,0,2);p(b+3.6,1,2);b+=7;for(let i=0;i<6;i++){p(b,2);b+=1.5}})}
+];
+
+/* ---------- 保存 ---------- */
+let save={stars:{},last:'',streak:0,flip:false};
+try{Object.assign(save,JSON.parse(localStorage.getItem('futon-kiko3')||'{}'))}catch(e){}
+function store(){try{localStorage.setItem('futon-kiko3',JSON.stringify(save))}catch(e){}}
+
+/* ---------- 音 ---------- */
+let ac=null,master=null,dr=null;
+function audio(){if(ac)return;try{ac=new (window.AudioContext||window.webkitAudioContext)();master=ac.createGain();master.gain.value=.6;master.connect(ac.destination)}catch(e){ac=null}}
+function drone(on){
+  if(!ac)return;
+  if(on&&!dr){const g=ac.createGain();g.gain.value=0;g.connect(master);const os=[136.1,204.15,272.2].map((f,i)=>{const o=ac.createOscillator();o.frequency.value=f;const q=ac.createGain();q.gain.value=[.12,.04,.03][i];o.connect(q).connect(g);o.start();return o});g.gain.setTargetAtTime(mode==='voice'?.25:.6,ac.currentTime,1.5);dr={g,os}}
+  if(!on&&dr){const d=dr;dr=null;d.g.gain.setTargetAtTime(0,ac.currentTime,.6);setTimeout(()=>d.os.forEach(o=>o.stop()),3000)}
+}
+const SC=[0,3,5,7,10,12,15,17];
+function bell(lane,k,vol=.3){if(!ac)return;if(mode==='voice')vol*=.4;const t=ac.currentTime,f=(lane?392:261.6)*Math.pow(2,SC[k%SC.length]/12);
+  [1,2.4,4.1].forEach((m,i)=>{const o=ac.createOscillator(),g=ac.createGain();o.frequency.value=f*m;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(vol*[1,.3,.1][i],t+.006);g.gain.exponentialRampToValueAtTime(.0001,t+1.6/(i+1));o.connect(g).connect(master);o.start(t);o.stop(t+1.7)})}
+function tick(at,acc){const o=ac.createOscillator(),g=ac.createGain(),v=mode==='voice'?.5:1;o.frequency.setValueAtTime(acc?110:90,at);o.frequency.exponentialRampToValueAtTime(45,at+.12);g.gain.setValueAtTime(0,at);g.gain.linearRampToValueAtTime((acc?.22:.13)*v,at+.004);g.gain.exponentialRampToValueAtTime(.0001,at+.18);o.connect(g).connect(master);o.start(at);o.stop(at+.2)}
+function swell(up,dur){if(!ac)return null;const t=ac.currentTime,o=ac.createOscillator(),g=ac.createGain();o.type='triangle';o.frequency.setValueAtTime(up?220:330,t);o.frequency.exponentialRampToValueAtTime(up?330:220,t+dur);g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(.07,t+.3);g.gain.linearRampToValueAtTime(0,t+dur);o.connect(g).connect(master);o.start(t);o.stop(t+dur+.05);return g}
+function missSnd(){if(!ac)return;const t=ac.currentTime,o=ac.createOscillator(),g=ac.createGain();o.type='triangle';o.frequency.value=150;g.gain.setValueAtTime(.08,t);g.gain.exponentialRampToValueAtTime(.0001,t+.2);o.connect(g).connect(master);o.start(t);o.stop(t+.22)}
+function buzz(ms){try{navigator.vibrate&&navigator.vibrate(ms)}catch(e){}}
+
+/* ---------- 状態 ---------- */
+let mode='cam',gen=0,li=0,notes=[],run=false,spb=1,t0=0,score=0,maxS=0,combo=0,best=0,perf=0,ki=1,beatsTo=0,nextTick=0,words=0,wordsOK=0;
+const gripT=[-9,-9],press=[0,0],curl=[0,0],flash=[0,0],held=[null,null],real=[0,0],seen=[0,0];
+let fx=[],parts=[],judge=null,orb=0,failed=false,tipEnd=0;
+const TRAVEL=2.2;
+// 入力の遅れと判定の幅（モードごと）
+const WIN={tap:{lag:0,p:.07,g:.16,c:.22},cam:{lag:.12,p:.14,g:.28,c:.36},voice:{lag:.08,p:.12,g:.26,c:.34}};
+function show(id,on){$(id).classList.toggle('hide',!on)}
+function screen(id){['top','setup','map','card','res'].forEach(s=>show(s,s===id))}
+
+/* ---------- カメラ（手の握り） ---------- */
+let video=null,lmk=null,lastVT=-1,camReady=false,ovl=null;
+async function startCam(){
+  $('suS').textContent='カメラと手の見分けを準備しています…（初回は少しかかる）';
+  try{
+    if(!video){
+      video=document.createElement('video');video.playsInline=true;video.muted=true;video.setAttribute('playsinline','');
+      const st=await navigator.mediaDevices.getUserMedia({video:{facingMode:'user',width:{ideal:640},height:{ideal:480}},audio:false});
+      video.srcObject=st;await video.play();
+      ovl=document.createElement('canvas');
+    }
+    $('pv').replaceChildren(video,ovl);
+    if(!lmk){
+      const v=await import('./lib/vision_bundle.mjs');
+      const fs=await v.FilesetResolver.forVisionTasks(new URL('./lib',location.href).href);
+      const opt=d=>({baseOptions:{modelAssetPath:'./lib/hand_landmarker.task',delegate:d},runningMode:'VIDEO',numHands:2,minHandDetectionConfidence:.5,minHandPresenceConfidence:.5,minTrackingConfidence:.5});
+      try{lmk=await v.HandLandmarker.createFromOptions(fs,opt('GPU'))}catch(e){lmk=await v.HandLandmarker.createFromOptions(fs,opt('CPU'))}
+    }
+    camReady=true;$('suS').textContent='両手をカメラに見せて、2回にぎって開いて。';
+  }catch(e){
+    $('suS').textContent='カメラが使えなかった（'+(e.name||'エラー')+'）。「画面を押す」で遊べる。';
+  }
+}
+// 指4本の曲がり具合 0=開く 1=にぎる（向きに関係なく、手首からの距離の比で見る）
+function gripOf(p){
+  const d=(a,b)=>Math.hypot(p[a].x-p[b].x,p[a].y-p[b].y,(p[a].z-p[b].z)*.6);
+  let s=0;for(const [m,pp,t] of [[5,6,8],[9,10,12],[13,14,16],[17,18,20]]){const r=d(t,0)/Math.max(1e-4,d(pp,0));s+=Math.min(1,Math.max(0,(1.25-r)/.45))}
+  return s/4;
+}
+const closed=[false,false];let okGrips=0;
+function camFrame(){
+  if(!camReady||!video||video.readyState<2||video.currentTime===lastVT)return;
+  lastVT=video.currentTime;
+  let r;try{r=lmk.detectForVideo(video,performance.now())}catch(e){return}
+  const got=[false,false];
+  const oc=ovl.getContext('2d');ovl.width=video.videoWidth;ovl.height=video.videoHeight;oc.clearRect(0,0,ovl.width,ovl.height);
+  (r.landmarks||[]).forEach((p,i)=>{
+    const lab=r.handednesses?.[i]?.[0]?.categoryName||r.handedness?.[i]?.[0]?.categoryName;
+    // 前カメラの映像は鏡になっていないので、ラベルは入れかわる
+    let lane=lab==='Left'?1:0;if(save.flip)lane=1-lane;
+    if(got[lane])return;got[lane]=true;
+    const g=gripOf(p);real[lane]=g;
+    oc.fillStyle=`rgb(${COL[lane]})`;for(const q of p){oc.beginPath();oc.arc(q.x*ovl.width,q.y*ovl.height,3.5,0,7);oc.fill()}
+    if(!closed[lane]&&g>.62){closed[lane]=true;okGrips++;act(lane,true,WIN.cam.lag)}
+    else if(closed[lane]&&g<.38){closed[lane]=false;act(lane,false,WIN.cam.lag)}
+  });
+  for(let l=0;l<2;l++){seen[l]=got[l]?now():seen[l];if(!got[l]&&closed[l]&&now()-seen[l]>.4){closed[l]=false;act(l,false,0)}}
+  $('mL').classList.toggle('on',now()-seen[0]<.5);$('mR').classList.toggle('on',now()-seen[1]<.5);
+  if(vis('setup')&&mode==='cam'&&okGrips>=2){$('suGo').disabled=false;$('suS').textContent='見えている。手を握ると、絵の手も握る。';}
+}
+
+/* ---------- マイク（声） ---------- */
+let mic=null,an=null,buf=null,floor=.01,vOn=false,vOff=0,vLast=-9,rec=null,wordQ=[];
+async function startMic(){
+  $('suS').textContent='マイクを準備しています…';
+  try{
+    audio();await ac.resume();
+    if(!mic){
+      const st=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:true,noiseSuppression:true,autoGainControl:false}});
+      mic=ac.createMediaStreamSource(st);an=ac.createAnalyser();an.fftSize=1024;buf=new Float32Array(an.fftSize);mic.connect(an);
+    }
+    startRec();
+    $('suS').textContent='「みぎ」「ひだり」と2回言ってみて。';
+  }catch(e){$('suS').textContent='マイクが使えなかった（'+(e.name||'エラー')+'）。「画面を押す」で遊べる。'}
+}
+let vCount=0;
+function micFrame(){
+  if(!an)return;
+  an.getFloatTimeDomainData(buf);let s=0;for(const x of buf)s+=x*x;const rms=Math.sqrt(s/buf.length);
+  if(!vOn)floor+= (Math.min(rms,.05)-floor)*.02;
+  const thr=Math.max(.02,floor*3.2);
+  $('vu').firstElementChild.style.width=Math.min(100,rms/thr*50)+'%';
+  const T=now();
+  if(!vOn&&rms>thr&&T-vLast>.2){vOn=true;vLast=T;vOff=0;vCount++;voiceHit(T)}
+  else if(vOn){if(rms<thr*.55){vOff=vOff||T;if(T-vOff>.12){vOn=false;voiceRel()}}else vOff=0}
+  if(vis('setup')&&mode==='voice'&&vCount>=2){$('suGo').disabled=false;$('suS').textContent='聞こえている。手もにぎりながら言う。'}
+}
+function startRec(){
+  const SR=window.SpeechRecognition||window.webkitSpeechRecognition;if(!SR||rec)return;
+  try{rec=new SR();rec.lang='ja-JP';rec.continuous=true;rec.interimResults=true;
+    const used={};
+    rec.onresult=e=>{for(let i=e.resultIndex;i<e.results.length;i++){const t=e.results[i][0].transcript;const toks=t.match(/みぎ|右|ひだり|左|りょうほう|両方|両/g)||[];const u=used[i]||0;toks.slice(u).forEach(k=>word(/みぎ|右/.test(k)?1:/ひだり|左/.test(k)?0:2));used[i]=toks.length}};
+    rec.onend=()=>{if(mode==='voice'&&(run||vis('setup')||vis('card')))try{rec.start()}catch(e){}};
+    rec.start();
+  }catch(e){rec=null}
+}
+function word(w){const T=now();wordQ=wordQ.filter(q=>T-q.t<3);const q=wordQ.shift();if(!q)return;words++;if(q.want===w){wordsOK++;judge={t:T,q:3,lane:q.lane}}}
+
+/* ---------- 判定 ---------- */
+function laneWant(l){return LV[li]&&LV[li].inv?1-l:l}
+function act(lane,down,lag){ // lane=実際に動かした手
+  if(down){press[lane]=1;gripT[lane]=now();if(!vis('top'))flash[lane]=Math.max(flash[lane],.5)}else press[lane]=0;
+  if(!run)return;
+  const T=now()-lag,w=WIN[mode];
+  const nl=LV[li].inv?1-lane:lane; // 判定するレーン
+  if(down){
+    const n=notes.find(n=>n.l===nl&&!n.st&&Math.abs(n.at-T)<w.c);
+    if(!n)return;
+    const d=Math.abs(n.at-T),q=d<w.p?2:d<w.g?1:0;
+    good(n,q,T);
+  }else{
+    const n=held[nl];if(!n)return;held[nl]=null;
+    if(n.sw&&ac){try{n.sw.gain.cancelScheduledValues(ac.currentTime);n.sw.gain.setTargetAtTime(0,ac.currentTime,.1)}catch(e){}}
+    if(T>=n.end-w.g)holdDone(n);else{n.st=3;lose(n.l)}
+  }
+}
+function good(n,q,T){
+  if(!q){n.st=3;lose(n.l);return}
+  score+=q;combo++;best=Math.max(best,combo);if(q===2)perf++;ki=Math.min(1,ki+.05);
+  flash[n.l]=1;judge={t:now(),q,lane:n.l};burst(n.l,q);bell(n.l,combo);buzz(q===2?16:8);
+  if(n.len){n.st=1;held[n.l]=n;n.sw=swell(true,Math.max(.3,n.end-T))}else n.st=2;
+}
+function voiceHit(T0){
+  if(!run)return;const w=WIN.voice,T=T0-w.lag;
+  let n=null,bd=9;for(const x of notes){if(x.st)continue;const d=Math.abs(x.at-T);if(d<w.c&&d<bd){bd=d;n=x}}
+  if(!n)return;
+  const q=bd<w.p?2:bd<w.g?1:0;
+  const group=n.both?notes.filter(x=>x.both&&!x.st&&Math.abs(x.at-n.at)<.01):[n];
+  const want=n.both?2:(LV[li].inv?1-n.l:n.l);
+  group.forEach(x=>{good(x,q,T);press[x.l]=1;gripT[x.l]=now()});
+  if(q)wordQ.push({t:now(),want,lane:n.l});
+}
+function voiceRel(){if(!run)return;for(let l=0;l<2;l++){press[l]=0;const n=held[l];if(!n)continue;held[l]=null;const T=now();if(T>=n.end-WIN.voice.g)holdDone(n);else{n.st=3;lose(l)}}}
+function holdDone(n){n.st=2;score+=1;flash[n.l]=1;burst(n.l,2);bell(n.l,combo+2,.22);if(LV[li].breath&&n.l===0){swell(false,spb*3.5);tip('吐いて、ひらく',spb*3.5)}}
+function lose(lane){combo=0;ki-=.26;missSnd();judge={t:now(),q:0,lane};if(ki<=.01&&run){failed=true;end()}}
+function tip(t,d){$('tip').textContent=t;show('tip',1);tipEnd=now()+d}
+
+/* ---------- 画面の流れ ---------- */
+function pickMode(m){
+  mode=m;audio();ac&&ac.resume&&ac.resume();
+  if(m==='tap'){renderMap();screen('map');return}
+  $('suT').textContent=m==='cam'?'手をカメラに見せる':'声を聞かせる';
+  $('suD').textContent=m==='cam'?'スマホを枕もとに立てて、内側のカメラに両手が入る所に。部屋が暗いと見えにくいので、少しだけ明かりを。':'小さな声でいい。「みぎ」「ひだり」「りょうほう」と、光に合わせて言う。手も一緒ににぎる。';
+  for(const [id,on] of [['pv',m==='cam'],['hs',m==='cam'],['flip',m==='cam'],['vu',m==='voice']])$(id).style.display=on?'':'none';
+  $('suGo').disabled=true;screen('setup');
+  if(m==='cam')startCam();else startMic();
+}
+function renderMap(){
+  const total=Object.values(save.stars).reduce((a,b)=>a+b,0);
+  $('mapsub').textContent=({cam:'声なし　手をにぎる',voice:'声あり　右・左・両方',tap:'画面を押す'})[mode]+'　｜　星 '+total+' / '+LV.length*3;
+  let open=0;while(open<LV.length&&save.stars[open])open++;
+  $('lv').innerHTML=LV.map((l,i)=>{const s=save.stars[i]||0;return `<button data-i="${i}" ${i>open?'disabled':''} class="${i===open?'next':''} ${l.brain?'brain':''}"><span class="no">${i+1}</span><span class="nm">${l.n}</span><span class="st">${'★'.repeat(s)}${'☆'.repeat(3-s)}</span></button>`}).join('');
+  $('lv').querySelectorAll('button').forEach(b=>b.onclick=()=>play(+b.dataset.i));
+}
+function play(i){
+  audio();ac&&ac.resume&&ac.resume();drone(true);wake();
+  gen++;li=i;run=false;const L=LV[i];
+  $('cn').textContent='LEVEL '+(i+1)+(L.brain?'　脳トレ':'');$('ct').textContent=L.n;
+  $('cd').textContent=mode==='voice'?L.q.replace(/にぎって、開く|にぎる|ぎゅっ/g,m=>m)+(L.inv?'　声も逆を言う。':'　光に合わせて声に出す。'):L.q;
+  screen('card');show('hud',0);show('quit',1);
+  if(mode==='cam'){$('mini').replaceChildren(video,ovl);show('mini',1)}
+  const g=gen;setTimeout(()=>{if(g!==gen)return;show('card',0);begin()},3400);
+}
+function begin(){
+  const L=LV[li];spb=60/L.bpm;
+  t0=now()+TRAVEL+.6;
+  notes=L.c.map(n=>({...n,at:t0+n.b*spb,end:t0+(n.b+n.len)*spb,st:0})).sort((a,b)=>a.at-b.at);
+  maxS=notes.reduce((a,n)=>a+(n.len?3:2),0);
+  score=0;combo=0;best=0;perf=0;ki=1;failed=false;words=0;wordsOK=0;wordQ=[];
+  beatsTo=Math.ceil(Math.max(...L.c.map(n=>n.b+n.len)))+1;nextTick=0;
+  $('dots').innerHTML=LV.map((_,k)=>`<i class="${k<=li?'on':''}"></i>`).join('');
+  $('ttl').textContent=L.n;$('sub').textContent=L.breath?'吸って、にぎる。吐いて、ひらく。':L.inv?'光と逆の手':'';
+  show('hud',1);run=true;
+}
+function end(){run=false;const g=gen;setTimeout(()=>{if(g===gen)result()},failed?700:1300)}
+function result(){
+  show('hud',0);show('tip',0);
+  const pct=Math.round(score/Math.max(1,maxS)*100);
+  const st=failed?0:pct>=92?3:pct>=75?2:pct>=50?1:0;
+  if(st>(save.stars[li]||0))save.stars[li]=st;
+  const td=new Date(),key=td.toDateString(),yk=new Date(td-864e5).toDateString();
+  if(save.last!==key){save.streak=save.last===yk?(save.streak||0)+1:1;save.last=key}
+  store();
+  $('rl').textContent='LEVEL '+(li+1)+'　'+LV[li].n;
+  $('rst').innerHTML='★'.repeat(st)+'<span>'+'★'.repeat(3-st)+'</span>';
+  $('rs').textContent=failed?'気がそれた':pct+'%';
+  const stt=[['ぴたり',perf],['最長コンボ',best],['日つづけて',save.streak]];
+  if(mode==='voice'&&words)stt.splice(2,0,['ことばが合った',wordsOK+'/'+words]);
+  $('rstats').innerHTML=stt.map(([a,b])=>`<div><b>${b}</b>${a}</div>`).join('');
+  $('rm').textContent=failed?'光を4つ落とすと、気がそれる。もう一度。':st===3?'左右の手が、同じ気で動いていた。':st?'星3つは92%から。':'星1つは50%から。';
+  $('next').style.display=st&&li<LV.length-1?'':'none';
+  screen('res');
+}
+function toMap(){gen++;run=false;drone(false);show('hud',0);show('quit',0);show('tip',0);show('mini',0);renderMap();screen('map')}
+
+/* ---------- 入力（画面を押す） ---------- */
+const ptrs=new Map();
+cv.addEventListener('pointerdown',e=>{e.preventDefault();if(mode!=='tap'&&run)return;const l=e.clientX<W/2?0:1;ptrs.set(e.pointerId,l);act(l,true,0)});
+const up=e=>{const l=ptrs.get(e.pointerId);if(l===undefined)return;ptrs.delete(e.pointerId);if(![...ptrs.values()].includes(l))act(l,false,0)};
+addEventListener('pointerup',up);addEventListener('pointercancel',up);
+const KEYS={KeyF:0,KeyJ:1,ArrowLeft:0,ArrowRight:1};
+addEventListener('keydown',e=>{if(e.code in KEYS&&!e.repeat){e.preventDefault();act(KEYS[e.code],true,0)}});
+addEventListener('keyup',e=>{if(e.code in KEYS)act(KEYS[e.code],false,0)});
+
+document.querySelectorAll('.modes button').forEach(b=>b.onclick=()=>pickMode(b.dataset.m));
+$('suGo').onclick=()=>{renderMap();screen('map')};
+$('suBack').onclick=()=>screen('top');
+$('flip').onclick=()=>{save.flip=!save.flip;store();$('suS').textContent=save.flip?'左右を入れかえた。':'左右をもとに戻した。'};
+$('back').onclick=()=>screen('top');
+$('quit').onclick=toMap;$('tomap').onclick=toMap;
+$('again').onclick=()=>play(li);$('next').onclick=()=>play(li+1);
+async function wake(){try{await navigator.wakeLock.request('screen')}catch(e){}}
+document.addEventListener('visibilitychange',()=>{if(!ac)return;if(document.hidden){ac.suspend();if(run||vis('card'))toMap()}else ac.resume()});
+
+/* ---------- 手の絵（自分から見た手の甲） curl 0=開く 1=にぎる ---------- */
+// mir=false で左手（親指が右＝内側）
+function hand(x,y,s,mir,c,fl,col){
+  cx.save();cx.translate(x,y);cx.scale(mir?-s:s,s);
+  const sk1='#eec3a3',sk2='#d29a79',sk3='#b47b5c',nail='#f5dccd';
+  // 気のにじみ
+  const hr=110+fl*40;const hg=cx.createRadialGradient(0,-10,10,0,-10,hr);hg.addColorStop(0,`rgba(${col},${.10+fl*.35+c*.08})`);hg.addColorStop(1,`rgba(${col},0)`);
+  cx.globalCompositeOperation='lighter';cx.fillStyle=hg;cx.beginPath();cx.arc(0,-10,hr,0,7);cx.fill();cx.globalCompositeOperation='source-over';
+  // 手首
+  let g=cx.createLinearGradient(-40,0,40,0);g.addColorStop(0,sk3);g.addColorStop(.45,sk1);g.addColorStop(1,sk2);
+  cx.fillStyle=g;cx.beginPath();cx.moveTo(-36,40);cx.bezierCurveTo(-36,90,-34,130,-33,175);cx.lineTo(33,175);cx.bezierCurveTo(35,130,38,90,36,40);cx.fill();
+  // 親指（内側）
+  cx.save();cx.translate(36,30);cx.rotate(.85-c*.95);
+  const TL=54*(1-.35*c);
+  let tg=cx.createLinearGradient(-12,0,12,0);tg.addColorStop(0,sk2);tg.addColorStop(.5,sk1);tg.addColorStop(1,sk3);
+  cx.fillStyle=tg;cx.beginPath();cx.moveTo(-12,10);cx.lineTo(-11,-TL+11);cx.arc(0,-TL+11,11,Math.PI,0);cx.lineTo(12,10);cx.closePath();cx.fill();
+  cx.fillStyle=nail;cx.globalAlpha=1-c*.5;cx.beginPath();cx.roundRect(-6.5,-TL+3,13,15,6);cx.fill();cx.globalAlpha=1;
+  cx.restore();
+  // 指（小指〜人差し指）
+  const F=[[-29,-22,8.5,48,-.13],[-10,-33,10,62,-.05],[10,-36,10.5,67,.02],[28,-28,9.5,58,.10]];
+  F.forEach(([fx,fy,w,len,a])=>{
+    const L=len*(1-.66*c);
+    cx.save();cx.translate(fx,fy);cx.rotate(a*(1-c*.7));
+    const fg=cx.createLinearGradient(-w,0,w,0);fg.addColorStop(0,sk2);fg.addColorStop(.5,sk1);fg.addColorStop(1,sk2);
+    cx.fillStyle=fg;cx.beginPath();cx.moveTo(-w,8);cx.lineTo(-w,-L+w);cx.arc(0,-L+w,w,Math.PI,0);cx.lineTo(w,8);cx.closePath();cx.fill();
+    // 爪（にぎると隠れる）
+    if(c<.75){cx.globalAlpha=1-c/.75;cx.fillStyle=nail;cx.beginPath();cx.roundRect(-w*.62,-L+2.5,w*1.24,w*1.5,w*.55);cx.fill();cx.strokeStyle='rgba(180,120,95,.35)';cx.lineWidth=.8;cx.stroke();cx.globalAlpha=1}
+    // 関節のしわ（甲側）
+    cx.strokeStyle='rgba(150,95,70,.30)';cx.lineWidth=1;
+    [.36,.66].forEach(k=>{const yy=-k*len*(1-.66*c);if(-yy<L-8){for(let j=0;j<2;j++){cx.beginPath();cx.moveTo(-w*.45,yy+j*2.5);cx.quadraticCurveTo(0,yy-2+j*2.5,w*.45,yy+j*2.5);cx.stroke()}}});
+    // にぎった指先は折れて影になる
+    if(c>.3){cx.fillStyle=`rgba(150,95,70,${(c-.3)*.55})`;cx.beginPath();cx.arc(0,-L+w,w*.92,Math.PI,0);cx.fill()}
+    cx.restore();
+  });
+  // 手の甲
+  g=cx.createRadialGradient(-4,6,6,0,10,72);g.addColorStop(0,'#f2ccae');g.addColorStop(.7,sk1);g.addColorStop(1,sk2);
+  cx.fillStyle=g;cx.beginPath();
+  cx.moveTo(-38,-24);cx.bezierCurveTo(-14,-38,18,-40,40,-26);cx.bezierCurveTo(46,0,44,32,36,52);cx.bezierCurveTo(18,64,-20,64,-36,52);cx.bezierCurveTo(-44,22,-46,-6,-38,-24);cx.fill();
+  // 指の付け根の骨（にぎると盛り上がる）
+  F.forEach(([fx,fy,w])=>{cx.fillStyle=`rgba(255,235,220,${.25+c*.45})`;cx.beginPath();cx.ellipse(fx*.95,fy+6-c*3,w*.85,w*.5+c*2,0,0,7);cx.fill()});
+  // 腱
+  cx.strokeStyle=`rgba(160,105,80,${.18+c*.12})`;cx.lineWidth=1.3;
+  F.forEach(([fx,fy])=>{cx.beginPath();cx.moveTo(fx*.95,fy+12);cx.quadraticCurveTo(fx*.6,20,fx*.25,52);cx.stroke()});
+  cx.restore();
+}
+
+/* ---------- 描画 ---------- */
+const laneX=l=>W/2+(l?1:-1)*Math.min(W*.21,110);
+const hitY=()=>H*.58;
+function burst(lane,q){fx.push({t:now(),lane});if(RM)return;const x=laneX(lane),y=hitY();for(let i=0;i<(q===2?18:9);i++){const a=Math.random()*Math.PI*2,v=60+Math.random()*140;parts.push({x,y,vx:Math.cos(a)*v,vy:Math.sin(a)*v-40,t:now(),l:lane})}}
+let lt=now();
+function draw(){
+  requestAnimationFrame(draw);
+  const T=now(),dt=Math.min(.05,T-lt);lt=T;
+  if(mode==='cam')camFrame();
+  if(mode==='voice')micFrame();
+  const onTop=vis('top'),flat=vis('map')||vis('setup');
+  cx.fillStyle='#0a0a0b';cx.fillRect(0,0,W,H);
+  if(flat)return;
+  const hy=hitY(),hs=Math.min(W/400,H/820);
+  const baseY=onTop?H*.36:hy+118*hs+18;
+  const bg=cx.createRadialGradient(W/2,baseY,0,W/2,baseY,Math.max(W,H)*.6);
+  bg.addColorStop(0,`rgba(90,70,40,${.16+orb*.25})`);bg.addColorStop(1,'rgba(10,10,11,0)');cx.fillStyle=bg;cx.fillRect(0,0,W,H);
+  if(run&&ac){while(nextTick<beatsTo&&t0+nextTick*spb<T+.15){const at=ac.currentTime+(t0+nextTick*spb-T);if(at>ac.currentTime-.01)tick(at,nextTick%4===0);nextTick++}}
+  if(!onTop){
+    const half=Math.min(W*.4,200);
+    cx.strokeStyle='rgba(241,236,226,.22)';cx.lineWidth=1;cx.beginPath();cx.moveTo(W/2-half,hy);cx.lineTo(W/2+half,hy);cx.stroke();
+    for(let l=0;l<2;l++){
+      const x=laneX(l),c=COL[l],p=Math.max(press[l],curl[l]*.8);
+      const lg=cx.createLinearGradient(0,0,0,hy);lg.addColorStop(0,`rgba(${c},0)`);lg.addColorStop(1,`rgba(${c},.45)`);
+      cx.strokeStyle=lg;cx.beginPath();cx.moveTo(x,0);cx.lineTo(x,hy);cx.stroke();
+      cx.strokeStyle=`rgba(${c},${.55+p*.45})`;cx.lineWidth=1.6;
+      cx.beginPath();cx.ellipse(x,hy,34+p*6,12+p*2,0,0,7);cx.stroke();
+      cx.beginPath();cx.arc(x,hy,19,0,7);cx.stroke();
+      if(p>.3){cx.fillStyle=`rgba(${c},.14)`;cx.beginPath();cx.arc(x,hy,19,0,7);cx.fill()}
+    }
+  }
+  if(run){
+    const pxs=hy/TRAVEL,w=WIN[mode];let alive=false;const inv=LV[li].inv;
+    for(const n of notes){
+      if(!n.st&&now()-w.lag>n.at+w.c){n.st=3;lose(n.l)}
+      if(n.st===1&&T>n.end+.4){held[n.l]=null;holdDone(n)}
+      if(n.st<2)alive=true;
+      if(n.st>=2)continue;
+      const x=laneX(n.l),c=COL[n.l],y=n.st===1?hy:hy-(n.at-T)*pxs;
+      if(y<-60)continue;
+      cx.textAlign='center';cx.textBaseline='middle';
+      if(n.len){
+        const y2=hy-(n.end-T)*pxs;
+        const g=cx.createLinearGradient(0,y2,0,y);g.addColorStop(0,`rgba(${c},.12)`);g.addColorStop(1,`rgba(${c},.7)`);
+        cx.fillStyle=g;cx.beginPath();cx.roundRect(x-17,y2-17,34,Math.max(34,y-y2+34),17);cx.fill();
+        if(y-y2>70){cx.fillStyle='rgba(20,18,16,.85)';cx.font='700 13px "Zen Kaku Gothic New",sans-serif';cx.fillText(mode==='voice'?'のばす':'にぎる',x,(y+y2)/2)}
+      }
+      cx.fillStyle=`rgb(${c})`;cx.beginPath();cx.arc(x,y,17,0,7);cx.fill();
+      cx.strokeStyle='rgba(255,255,255,.5)';cx.lineWidth=1.5;cx.stroke();
+      cx.fillStyle='#141210';cx.font='700 14px "Zen Kaku Gothic New",sans-serif';cx.fillText(n.l?'右':'左',x,y+1);
+      if(n.both&&n.l===0&&y>0){cx.fillStyle='rgba(241,236,226,.8)';cx.font='700 12px "Zen Kaku Gothic New",sans-serif';cx.fillText('両方',W/2,y)}
+    }
+    if(!alive&&!failed)end();
+  }
+  fx=fx.filter(f=>T-f.t<.6);
+  for(const f of fx){const k=(T-f.t)/.6,c=COL[f.lane];cx.strokeStyle=`rgba(${c},${1-k})`;cx.lineWidth=2;cx.beginPath();cx.ellipse(laneX(f.lane),hy,34+ease(k)*40,12+ease(k)*14,0,0,7);cx.stroke()}
+  cx.globalCompositeOperation='lighter';
+  parts=parts.filter(p=>T-p.t<.8);
+  for(const p of parts){const k=(T-p.t)/.8;p.x+=p.vx*dt;p.y+=p.vy*dt;p.vy+=160*dt;cx.fillStyle=`rgba(${COL[p.l]},${1-k})`;cx.beginPath();cx.arc(p.x,p.y,2.2*(1-k)+.5,0,7);cx.fill()}
+  cx.globalCompositeOperation='source-over';
+  cx.textAlign='center';cx.textBaseline='alphabetic';
+  if(judge&&T-judge.t<.6){const k=(T-judge.t)/.6;cx.fillStyle=judge.q?`rgba(241,236,226,${1-k})`:`rgba(150,140,130,${1-k})`;cx.font='800 18px "Shippori Mincho",serif';cx.fillText(['それた','よし','ぴたり','ことば◎'][judge.q],laneX(judge.lane),hy-46-ease(k)*10)}
+  if(run&&combo>=4){cx.fillStyle='rgba(241,236,226,.85)';cx.font='800 30px "Shippori Mincho",serif';cx.fillText(combo,W/2,hy-100);cx.font='12px "Zen Kaku Gothic New",sans-serif';cx.fillStyle='rgba(143,138,128,.9)';cx.fillText('コンボ',W/2,hy-80)}
+  // 絵の手：カメラなら本物の握り具合、押す・声ならその瞬間
+  for(let l=0;l<2;l++){
+    let tg;
+    if(mode==='cam'&&camReady&&T-seen[l]<.5)tg=real[l];
+    else tg=(press[l]||held[l]||T-gripT[l]<.25)?1:(onTop?(Math.sin(T*1.2)+1)/2*.7:0);
+    curl[l]+=(tg-curl[l])*(tg>curl[l]?.45:.22);flash[l]*=.9;
+  }
+  orb+=(((run?Math.min(1,combo/12):0)+(onTop?(1-curl[0])*.5:0))-orb)*.06;
+  const ox=W/2,oy=baseY-4*hs,r=(7+orb*20)*hs*1.2+(RM?0:Math.sin(T*3)*1.2);
+  const og=cx.createRadialGradient(ox,oy,0,ox,oy,r*3);og.addColorStop(0,`rgba(255,248,230,${.45+orb*.55})`);og.addColorStop(.3,`rgba(240,200,140,${.2+orb*.4})`);og.addColorStop(1,'rgba(240,200,140,0)');
+  cx.globalCompositeOperation='lighter';cx.fillStyle=og;cx.beginPath();cx.arc(ox,oy,r*3,0,7);cx.fill();cx.globalCompositeOperation='source-over';
+  const gap=Math.min(W*.21,110);
+  hand(W/2-gap,baseY,hs,false,curl[0],flash[0],COL[0]);
+  hand(W/2+gap,baseY,hs,true,curl[1],flash[1],COL[1]);
+  {const f0=baseY+(onTop?40:70)*hs;const fg=cx.createLinearGradient(0,f0,0,baseY+175*hs);fg.addColorStop(0,'rgba(10,10,11,0)');fg.addColorStop(1,'rgba(10,10,11,1)');cx.fillStyle=fg;cx.fillRect(0,f0,W,H)}
+  if(run){for(let i=0;i<4;i++){cx.fillStyle=ki>i/4+.01?'rgba(241,236,226,.85)':'rgba(241,236,226,.15)';cx.beginPath();cx.arc(W-26-i*12,hy+22,3.5,0,7);cx.fill()}}
+  if(tipEnd&&T>tipEnd){show('tip',0);tipEnd=0}
+}
+draw();
+}
+</script>
+</body>
+</html>

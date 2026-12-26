@@ -855,6 +855,7 @@ def main() -> None:
     w("uranai/index.html", build_uranai(spots))
     w("about/index.html", build_about())
     shutil.copytree(ROOT / "site" / "static", OUT / "static")
+    shutil.copytree(ROOT / "site" / "futon", OUT / "futon")  # ふとん気功の試作（noindex）
     urls = ["", "map/", "uranai/", "about/", "sagasu/"] + tax_urls + [f"spots/{s['id']}/" for s in spots]
     w("feed.xml", build_feed(spots, pins=False))
     w("pins.xml", build_feed(spots, pins=True))
