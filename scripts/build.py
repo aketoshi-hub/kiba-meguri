@@ -108,6 +108,7 @@ font-size:13px;cursor:pointer;font-family:inherit}
 .chip.kg{border-color:#e3b9ae;color:var(--accent)}.chip.kg.on{background:var(--accent);border-color:var(--accent);color:#fff}
 .chip.kk{border-color:#dcc89c;color:var(--gold)}.chip.kk.on{background:var(--gold);border-color:var(--gold);color:#fff}
 .chip.pf{font-size:12px;padding:4px 10px}
+.nearbox{max-width:1100px;margin:10px auto 0;padding:0 16px;display:flex;flex-wrap:wrap;gap:8px;align-items:center}.nearbox button{padding:10px 16px;border-radius:999px;border:0;background:#1f78c8;color:#fff;font-size:15px;font-weight:700;font-family:inherit;cursor:pointer}.nearbox select{padding:8px 10px;border-radius:999px;border:1px solid var(--line);font-size:14px;font-family:inherit;background:#fff}#nearlist{max-width:1100px;margin:8px auto 0;padding:0 16px}#nearlist ol{margin:6px 0 0;padding-left:20px}#nearlist li{margin:6px 0}#nearlist .gm{display:inline-block;margin-left:8px;padding:2px 10px;border-radius:999px;background:#e8f1fb;color:#1f78c8;font-size:13px;text-decoration:none;white-space:nowrap}.kmb{display:inline-block;margin:6px 0 0;padding:2px 8px;border-radius:999px;background:#1f78c8;color:#fff;font-size:12px}
 .qbox{max-width:1100px;margin:18px auto 0;padding:0 16px}.qbox input{width:100%;box-sizing:border-box;padding:12px 16px;font-size:16px;border:2px solid var(--line);border-radius:999px;font-family:inherit;background:#fff}.qbox input:focus{outline:none;border-color:#1f78c8}
 .chip.kd{background:color-mix(in srgb,var(--c) 12%,#fff);border-color:color-mix(in srgb,var(--c) 45%,#fff);color:var(--c);font-weight:700}
 .chip.kd.on{background:var(--c);border-color:var(--c);color:#fff}
@@ -318,7 +319,7 @@ def card(s: dict, base: str) -> str:
         "region": s["region"], "pref": s["pref"], "kind": kind_group(s.get("kind", "")), "origin": s["origin_tags"], "kigan": s["kigan"], "ki": s["ki_tags"],
         "large": "可" if s.get("large") == "可" else "",
     }
-    return f"""<a class="card" style="--c:{c}" href="{base}spots/{s['id']}/" data-f='{e(json.dumps(data, ensure_ascii=False))}' data-q="{e(qnorm(" ".join([s['name'], s.get('yomi', ''), s['pref'], s.get('city', ''), s.get('address', ''), s.get('kind', ''), s.get('lead', '')])))}">
+    return f"""<a class="card" style="--c:{c}" href="{base}spots/{s['id']}/" data-f='{e(json.dumps(data, ensure_ascii=False))}' data-ll="{s['lat']},{s['lng']}" data-gm="{e(gmap_dir(s))}" data-q="{e(qnorm(" ".join([s['name'], s.get('yomi', ''), s['pref'], s.get('city', ''), s.get('address', ''), s.get('kind', ''), s.get('lead', '')])))}">
 <div class="ph" style="{ph_style(s)}"><span class="pf"><span class="dot">{e(s['region'])}</span>{e(s['pref'])}・{e(s.get('kind', ''))}</span><span class="badge {cls}">{lab}</span>
 <span class="nm">{e(s['name'])}</span></div>
 <div class="bd">{e(s['lead'])}<div class="tags">{tags}</div></div></a>"""
@@ -384,6 +385,7 @@ def build_index(spots: list[dict]) -> str:
 </div></section>
 <div class="kinds-big" id="kb">{kinds_big}</div>
 <div class="qbox"><input id="q" type="search" placeholder="名前で探す（例：本栖湖、華厳の滝、ほんすこ）" autocomplete="off" enterkeyhint="search"></div>
+<div class="nearbox"><button id="nearbtn" type="button">📍 現在地の近くを探す</button><select id="nearr" style="display:none"><option value="30">30km以内</option><option value="50" selected>50km以内</option><option value="100">100km以内</option><option value="0">全国</option></select><span class="note" id="nearmsg"></span></div><div id="nearlist"></div>
 <div class="filters">
 <div class="lab">地方</div><div class="chips">{rg}</div>
 <div class="lab">種類</div><div class="chips">{kinds_row}</div>
@@ -411,7 +413,7 @@ function apply(){{
  const ps=document.getElementById('prefsel');ps.style.display=sel.region?'none':'';ps.value=sel.region?'':(sel.pref||'');
  const q=qn(document.getElementById('q').value);
  let n=0;document.querySelectorAll('#grid .card').forEach(c=>{{const f=JSON.parse(c.dataset.f);
-  const ok=Object.entries(sel).every(([k,v])=>Array.isArray(f[k])?f[k].includes(v):f[k]===v)&&(!q||c.dataset.q.includes(q));
+  const ok=Object.entries(sel).every(([k,v])=>Array.isArray(f[k])?f[k].includes(v):f[k]===v)&&(!q||c.dataset.q.includes(q))&&nearOK(c);
   c.style.display=ok?'':'none';if(ok)n++}});
  document.getElementById('n').textContent=n;
  document.getElementById('none').style.display=n?'none':'';
@@ -427,6 +429,22 @@ document.querySelectorAll('.filters .chip').forEach(b=>b.addEventListener('click
 document.getElementById('prefsel').onchange=ev=>{{const v=ev.target.value;document.querySelectorAll('.filters .chip.on').forEach(x=>x.classList.remove('on'));for(const k in sel)delete sel[k];
  if(v){{sel.pref=v;document.querySelectorAll('.chip[data-k="pref"]').forEach(x=>x.classList.toggle('on',x.dataset.v===v))}}apply();ev.target.value=v}};
 apply();
+const NT={{top:'現在地から近い気場',km:n=>'現在地から約'+n+'km',gm:'Googleマップで道順',none:'この範囲には見つからない。範囲を広げてみて。',ok:'近い順に並べた',ng:'現在地を取得できなかった。ブラウザの位置情報を許可してほしい。',wait:'現在地を確認中…'}};
+var here=null;
+function nearOK(c){{const r=+document.getElementById('nearr').value;return !here||!r||(+c.dataset.km<=r)}}
+function nearList(){{if(!here)return;const cs=[...document.querySelectorAll('#grid .card')].filter(c=>c.style.display!=='none').slice(0,5);
+ document.getElementById('nearlist').innerHTML=cs.length?'<b>'+NT.top+'</b><ol>'+cs.map(c=>'<li><a href="'+c.getAttribute('href')+'">'+c.querySelector('.nm').textContent+'</a> '+NT.km(Math.round(+c.dataset.km))+'<a class="gm" href="'+c.dataset.gm+'" target="_blank" rel="noopener">'+NT.gm+'</a></li>').join('')+'</ol>':'<p>'+NT.none+'</p>'}}
+function nearSet(la,ln){{here=[la,ln];const R=Math.PI/180,g=document.getElementById('grid');
+ const cs=[...g.querySelectorAll('.card')];cs.forEach(c=>{{const [a,b]=c.dataset.ll.split(',').map(Number);
+  const x=Math.sin((a-la)*R/2)**2+Math.cos(la*R)*Math.cos(a*R)*Math.sin((b-ln)*R/2)**2;c.dataset.km=(2*6371*Math.asin(Math.sqrt(x))).toFixed(1);
+  let k=c.querySelector('.kmb');if(!k){{k=document.createElement('span');k.className='kmb';c.querySelector('.bd').prepend(k)}}k.textContent=NT.km(Math.round(+c.dataset.km))}});
+ cs.sort((p,q)=>p.dataset.km-q.dataset.km).forEach(c=>g.appendChild(c));
+ document.getElementById('nearr').style.display='';document.getElementById('nearmsg').textContent=NT.ok;apply();nearList();
+ document.getElementById('nearlist').scrollIntoView({{behavior:'smooth',block:'start'}})}}
+document.getElementById('nearbtn').onclick=()=>{{const m=document.getElementById('nearmsg');
+ if(!navigator.geolocation){{m.textContent=NT.ng;return}}m.textContent=NT.wait;
+ navigator.geolocation.getCurrentPosition(p=>nearSet(p.coords.latitude,p.coords.longitude),()=>{{m.textContent=NT.ng}},{{enableHighAccuracy:false,timeout:15000,maximumAge:300000}})}};
+document.getElementById('nearr').onchange=()=>{{apply();nearList()}};
 document.getElementById('reset').onclick=()=>{{document.getElementById('q').value='';for(const k in sel)delete sel[k];document.querySelectorAll('.filters .chip.on').forEach(x=>x.classList.remove('on'));apply()}};
 </script>"""
     return page(SITE_NAME, body, path="", desc=f"全国のパワースポット・イヤシロチ（気場）をさがす。滝・山・巨石・湖・森・社など全国のパワースポットを、気の目線の解説、時間・駐車場（大型車の可否）・近くの道の駅、九星気学の吉方位占いつきで紹介。", nav="top")

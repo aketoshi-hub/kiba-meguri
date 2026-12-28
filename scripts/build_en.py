@@ -104,7 +104,7 @@ def card(s: dict, T: dict, base: str) -> str:
     if s.get("large") == "可":
         tags += '<span class="tag" style="background:#e3f0e3;border-color:#b7d3b7;color:#2f6b3a">Large vehicles OK</span>'
     data = {"region": REGION_EN.get(s["region"]), "pref": PREF_EN.get(s["pref"], s["pref"]), "kind": GROUP_EN.get(g), "ki": [KI_EN.get(x, x) for x in s["ki_tags"]]}
-    return f"""<a class="card" style="--c:{c}" href="{base}spots/{s['id']}/" data-f='{e(json.dumps(data))}' data-q="{e(B.qnorm(" ".join([name(s, T), s['name'], s.get('yomi', ''), PREF_EN.get(s['pref'], ''), s['pref'], KIND_EN.get(s.get('kind', ''), '')])))}">
+    return f"""<a class="card" style="--c:{c}" href="{base}spots/{s['id']}/" data-f='{e(json.dumps(data))}' data-ll="{s['lat']},{s['lng']}" data-gm="{e(B.gmap_dir(s))}" data-q="{e(B.qnorm(" ".join([name(s, T), s['name'], s.get('yomi', ''), PREF_EN.get(s['pref'], ''), s['pref'], KIND_EN.get(s.get('kind', ''), '')])))}">
 <div class="ph" style="{B.ph_style(s)}"><span class="pf"><span class="dot">{e(REGION_EN.get(s['region'], ''))}</span>{e(PREF_EN.get(s['pref'], s['pref']))} · {e(KIND_EN.get(s.get('kind', ''), s.get('kind', '')))}</span>
 <span class="nm">{e(name(s, T))}</span></div>
 <div class="bd">{e(t.get('lead') or '')}<div class="tags">{tags}</div></div></a>"""
@@ -159,6 +159,7 @@ def build_index(spots: list[dict], T: dict) -> str:
 </div></section>
 <div class="kinds-big" id="kb">{big}</div>
 <div class="qbox"><input id="q" type="search" placeholder="Search by name (e.g. Lake Motosu, Kegon Falls)" autocomplete="off" enterkeyhint="search"></div>
+<div class="nearbox"><button id="nearbtn" type="button">📍 Find spots near me</button><select id="nearr" style="display:none"><option value="30">Within 30 km</option><option value="50" selected>Within 50 km</option><option value="100">Within 100 km</option><option value="0">All of Japan</option></select><span class="note" id="nearmsg"></span></div><div id="nearlist"></div>
 <div class="filters">
 <div class="lab">Region</div><div class="chips">{rg}</div>
 <div class="lab">Prefecture</div><div class="chips" id="prefs"><select id="prefsel" style="padding:7px 10px;border-radius:999px;border:1px solid var(--line);font-size:14px;font-family:inherit;background:#fff">{prefopts}</select>{pf}</div>
@@ -180,7 +181,7 @@ function apply(){{ const q=qn(document.getElementById('q').value);
  document.querySelectorAll('#prefs .chip').forEach(p=>{{p.style.display=(sel.region&&p.dataset.r===sel.region)?'':'none'}});
  const ps=document.getElementById('prefsel');ps.style.display=sel.region?'none':'';ps.value=sel.region?'':(sel.pref||'');
  let n=0;document.querySelectorAll('#grid .card').forEach(c=>{{const f=JSON.parse(c.dataset.f);
-  const ok=Object.entries(sel).every(([k,v])=>Array.isArray(f[k])?f[k].includes(v):f[k]===v)&&(!q||c.dataset.q.includes(q));c.style.display=ok?'':'none';if(ok)n++}});
+  const ok=Object.entries(sel).every(([k,v])=>Array.isArray(f[k])?f[k].includes(v):f[k]===v)&&(!q||c.dataset.q.includes(q))&&nearOK(c);c.style.display=ok?'':'none';if(ok)n++}});
  document.getElementById('n').textContent=n;document.getElementById('none').style.display=n?'none':'';
  document.getElementById('reset').style.display=(Object.keys(sel).length||q)?'':'none'}}
 document.querySelectorAll('.filters .chip').forEach(b=>b.addEventListener('click',()=>{{const k=b.dataset.k,v=b.dataset.v;
@@ -195,6 +196,22 @@ document.querySelectorAll('#kb button').forEach(b=>b.addEventListener('click',()
  const c=document.querySelector('.chip[data-k="kind"][data-v="'+b.dataset.kind+'"]');if(c)c.click();
  document.querySelectorAll('#kb button').forEach(x=>x.classList.toggle('on',x===b&&c&&c.classList.contains('on')));
  document.querySelector('.count').scrollIntoView({{behavior:'smooth',block:'start'}})}}));
+const NT={{top:'Nearest power spots',km:n=>'About '+n+' km away',gm:'Directions in Google Maps',none:'Nothing in this range. Try a wider one.',ok:'Sorted by distance',ng:'Could not get your location. Please allow location access in your browser.',wait:'Finding your location…'}};
+var here=null;
+function nearOK(c){{const r=+document.getElementById('nearr').value;return !here||!r||(+c.dataset.km<=r)}}
+function nearList(){{if(!here)return;const cs=[...document.querySelectorAll('#grid .card')].filter(c=>c.style.display!=='none').slice(0,5);
+ document.getElementById('nearlist').innerHTML=cs.length?'<b>'+NT.top+'</b><ol>'+cs.map(c=>'<li><a href="'+c.getAttribute('href')+'">'+c.querySelector('.nm').textContent+'</a> '+NT.km(Math.round(+c.dataset.km))+'<a class="gm" href="'+c.dataset.gm+'" target="_blank" rel="noopener">'+NT.gm+'</a></li>').join('')+'</ol>':'<p>'+NT.none+'</p>'}}
+function nearSet(la,ln){{here=[la,ln];const R=Math.PI/180,g=document.getElementById('grid');
+ const cs=[...g.querySelectorAll('.card')];cs.forEach(c=>{{const [a,b]=c.dataset.ll.split(',').map(Number);
+  const x=Math.sin((a-la)*R/2)**2+Math.cos(la*R)*Math.cos(a*R)*Math.sin((b-ln)*R/2)**2;c.dataset.km=(2*6371*Math.asin(Math.sqrt(x))).toFixed(1);
+  let k=c.querySelector('.kmb');if(!k){{k=document.createElement('span');k.className='kmb';c.querySelector('.bd').prepend(k)}}k.textContent=NT.km(Math.round(+c.dataset.km))}});
+ cs.sort((p,q)=>p.dataset.km-q.dataset.km).forEach(c=>g.appendChild(c));
+ document.getElementById('nearr').style.display='';document.getElementById('nearmsg').textContent=NT.ok;apply();nearList();
+ document.getElementById('nearlist').scrollIntoView({{behavior:'smooth',block:'start'}})}}
+document.getElementById('nearbtn').onclick=()=>{{const m=document.getElementById('nearmsg');
+ if(!navigator.geolocation){{m.textContent=NT.ng;return}}m.textContent=NT.wait;
+ navigator.geolocation.getCurrentPosition(p=>nearSet(p.coords.latitude,p.coords.longitude),()=>{{m.textContent=NT.ng}},{{enableHighAccuracy:false,timeout:15000,maximumAge:300000}})}};
+document.getElementById('nearr').onchange=()=>{{apply();nearList()}};
 document.getElementById('reset').onclick=()=>{{document.getElementById('q').value='';for(const k in sel)delete sel[k];document.querySelectorAll('.filters .chip.on').forEach(x=>x.classList.remove('on'));apply()}};
 apply();
 </script>"""
