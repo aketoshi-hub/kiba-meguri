@@ -308,6 +308,7 @@ def qnorm(x: str) -> str:
     import re, unicodedata
     x = unicodedata.normalize("NFKC", x or "").lower()
     x = re.sub(r"\s+", "", x)
+    x = x.translate(str.maketrans("眞國彌櫻氣澤瀧嶽寶廣齋邊濱佛黑圓藏淺髙", "真国弥桜気沢滝岳宝広斎辺浜仏黒円蔵浅高"))
     return "".join(chr(ord(c) - 0x60) if "\u30a1" <= c <= "\u30f6" else c for c in x)
 
 
@@ -410,7 +411,7 @@ document.querySelectorAll('#kb button').forEach(b=>b.addEventListener('click',()
  const c=document.querySelector('.chip[data-k="kind"][data-v="'+b.dataset.kind+'"]');if(c)c.click();
  document.querySelectorAll('#kb button').forEach(x=>x.classList.toggle('on',x===b&&c&&c.classList.contains('on')));
  document.querySelector('.count').scrollIntoView({{behavior:'smooth',block:'start'}})}}));
-const sel={{}};const qn=x=>x.normalize('NFKC').toLowerCase().replace(/\\s+/g,'').replace(/[\\u30a1-\\u30f6]/g,c=>String.fromCharCode(c.charCodeAt(0)-0x60));
+const sel={{}};const QO='眞國彌櫻氣澤瀧嶽寶廣齋邊濱佛黑圓藏淺髙',QN='真国弥桜気沢滝岳宝広斎辺浜仏黒円蔵浅高';const qn=x=>x.normalize('NFKC').toLowerCase().replace(/[眞國彌櫻氣澤瀧嶽寶廣齋邊濱佛黑圓藏淺髙]/g,c=>QN[QO.indexOf(c)]).replace(/\\s+/g,'').replace(/[\\u30a1-\\u30f6]/g,c=>String.fromCharCode(c.charCodeAt(0)-0x60));
 document.getElementById('q').addEventListener('input',()=>apply());
 function apply(){{
  document.querySelectorAll('#prefs .chip').forEach(p=>{{p.style.display=(sel.region&&p.dataset.r===sel.region)?'':'none'}});

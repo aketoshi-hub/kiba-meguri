@@ -175,7 +175,7 @@ def build_index(spots: list[dict], T: dict) -> str:
  setInterval(()=>{{bs[i].classList.remove('on');i=(i+1)%bs.length;const b=bs[i];b.classList.add('on');
   const nm=document.getElementById('hsnm');nm.textContent='📍 '+b.dataset.nm;nm.href=b.dataset.href;
   const cr=document.getElementById('hscr');cr.textContent=b.dataset.cr;cr.href=b.dataset.url}},6000)}})();
-const sel={{}};const qn=x=>x.normalize('NFKC').toLowerCase().replace(/\\s+/g,'').replace(/[\\u30a1-\\u30f6]/g,c=>String.fromCharCode(c.charCodeAt(0)-0x60));
+const sel={{}};const QO='眞國彌櫻氣澤瀧嶽寶廣齋邊濱佛黑圓藏淺髙',QN='真国弥桜気沢滝岳宝広斎辺浜仏黒円蔵浅高';const qn=x=>x.normalize('NFKC').toLowerCase().replace(/[眞國彌櫻氣澤瀧嶽寶廣齋邊濱佛黑圓藏淺髙]/g,c=>QN[QO.indexOf(c)]).replace(/\\s+/g,'').replace(/[\\u30a1-\\u30f6]/g,c=>String.fromCharCode(c.charCodeAt(0)-0x60));
 document.getElementById('q').addEventListener('input',()=>apply());
 function apply(){{ const q=qn(document.getElementById('q').value);
  document.querySelectorAll('#prefs .chip').forEach(p=>{{p.style.display=(sel.region&&p.dataset.r===sel.region)?'':'none'}});
