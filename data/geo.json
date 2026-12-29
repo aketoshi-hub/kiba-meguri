@@ -1975,5 +1975,115 @@
   "official": "http://www.yamanakako.gr.jp/",
   "jawiki": "山中湖",
   "distance_km": 0.0
+ },
+ "chusonji": {
+  "qid": "Q11363889",
+  "lat": 39.001361,
+  "lng": 141.099889,
+  "official": "https://www.chusonji.or.jp/know/konjikido.html",
+  "jawiki": "中尊寺金色堂",
+  "distance_km": 0.2
+ },
+ "rinnoji": {
+  "qid": "Q104696769",
+  "lat": 36.754517,
+  "lng": 139.600808,
+  "official": "https://www.rinnoji.or.jp/history/temple/houmotsuden.html",
+  "jawiki": null,
+  "distance_km": 0.0
+ },
+ "zenkoji": {
+  "qid": "Q189640",
+  "lat": 36.661667,
+  "lng": 138.187778,
+  "official": "https://www.zenkoji.jp/",
+  "jawiki": "善光寺",
+  "distance_km": 0.0
+ },
+ "kuonji": {
+  "qid": "Q1516881",
+  "lat": 35.381921,
+  "lng": 138.424843,
+  "official": "https://www.kuonji.jp/",
+  "jawiki": "久遠寺",
+  "distance_km": 0.0
+ },
+ "enryakuji": {
+  "qid": "Q917195",
+  "lat": 35.070556,
+  "lng": 135.841111,
+  "official": "https://www.hieizan.or.jp/",
+  "jawiki": "延暦寺",
+  "distance_km": 0.0
+ },
+ "kiyomizudera": {
+  "qid": "Q221716",
+  "lat": 34.994831,
+  "lng": 135.785003,
+  "official": "http://www.kiyomizudera.or.jp/",
+  "jawiki": "清水寺",
+  "distance_km": 0.0
+ },
+ "ishiyamadera": {
+  "qid": "Q1082791",
+  "lat": 34.960419,
+  "lng": 135.905625,
+  "official": "https://www.ishiyamadera.or.jp/",
+  "jawiki": "石山寺",
+  "distance_km": 0.0
+ },
+ "engyoji": {
+  "qid": "Q3054354",
+  "lat": 34.891139,
+  "lng": 134.658139,
+  "official": "http://www.shosha.or.jp/",
+  "jawiki": "圓教寺 (姫路市)",
+  "distance_km": 0.4
+ },
+ "murouji": {
+  "qid": "Q1088506",
+  "lat": 34.537886,
+  "lng": 136.040617,
+  "official": "http://www.murouji.or.jp/",
+  "jawiki": "室生寺",
+  "distance_km": 0.0
+ },
+ "hasedera-nara": {
+  "qid": null
+ },
+ "seigantoji": {
+  "qid": "Q1476235",
+  "lat": 33.66964,
+  "lng": 135.889893,
+  "official": "http://www.saikoku33.gr.jp/01/",
+  "jawiki": "青岸渡寺",
+  "distance_km": 0.0
+ },
+ "sanbutsuji": {
+  "qid": null
+ },
+ "tairyuji": {
+  "qid": "Q11444739",
+  "lat": 33.882528,
+  "lng": 134.521889,
+  "official": null,
+  "jawiki": "太龍寺",
+  "distance_km": 0.0
+ },
+ "hotsumisakiji": {
+  "qid": "Q11515607",
+  "lat": 33.249008,
+  "lng": 134.175739,
+  "official": null,
+  "jawiki": "最御崎寺",
+  "distance_km": 0.0
+ },
+ "futagoji": {
+  "qid": "Q3091228",
+  "lat": 33.574,
+  "lng": 131.603222,
+  "official": "http://www.futagoji.jp",
+  "jawiki": "両子寺",
+  "distance_km": 0.0
  }
 }
