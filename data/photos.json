@@ -10653,16 +10653,7 @@
   }
  ],
  "sankoji-fujimi": [],
- "shinpukuji-fujimi": [
-  {
-   "src": "images/shinpukuji-fujimi/1.jpg",
-   "file": "眞福寺（足立区）.jpg",
-   "author": "Koma ab",
-   "license": "CC BY-SA 4.0",
-   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
-   "page": "https://commons.wikimedia.org/wiki/File:%E7%9C%9E%E7%A6%8F%E5%AF%BA%EF%BC%88%E8%B6%B3%E7%AB%8B%E5%8C%BA%EF%BC%89.jpg"
-  }
- ],
+ "shinpukuji-fujimi": [],
  "ojirogawa": [],
  "unpoji": [
   {
@@ -10914,36 +10905,12 @@
    "page": "https://commons.wikimedia.org/wiki/File:Arakurayama_Sengen_Park_01.jpg"
   },
   {
-   "src": "images/arakura-fuji-sengen/3.jpg",
-   "file": "Arakurayama Sengen Park 02.jpg",
-   "author": "Olaf2",
-   "license": "CC BY-SA 4.0",
-   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
-   "page": "https://commons.wikimedia.org/wiki/File:Arakurayama_Sengen_Park_02.jpg"
-  },
-  {
    "src": "images/arakura-fuji-sengen/4.jpg",
    "file": "Arakurayama Sengen Park 03.jpg",
    "author": "Olaf2",
    "license": "CC BY-SA 4.0",
    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
    "page": "https://commons.wikimedia.org/wiki/File:Arakurayama_Sengen_Park_03.jpg"
-  },
-  {
-   "src": "images/arakura-fuji-sengen/5.jpg",
-   "file": "Arakurayama Sengen Park 04.jpg",
-   "author": "Olaf2",
-   "license": "CC BY-SA 4.0",
-   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
-   "page": "https://commons.wikimedia.org/wiki/File:Arakurayama_Sengen_Park_04.jpg"
-  },
-  {
-   "src": "images/arakura-fuji-sengen/6.jpg",
-   "file": "Arakurayama Sengen Park 05.jpg",
-   "author": "Olaf2",
-   "license": "CC BY-SA 4.0",
-   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
-   "page": "https://commons.wikimedia.org/wiki/File:Arakurayama_Sengen_Park_05.jpg"
   }
  ]
 }
