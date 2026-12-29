@@ -2085,5 +2085,66 @@
   "official": "http://www.futagoji.jp",
   "jawiki": "両子寺",
   "distance_km": 0.0
+ },
+ "sankoji-fujimi": {
+  "qid": null
+ },
+ "shinpukuji-fujimi": {
+  "qid": null
+ },
+ "ojirogawa": {
+  "qid": null
+ },
+ "unpoji": {
+  "qid": "Q11660052",
+  "lat": 35.739472,
+  "lng": 138.804444,
+  "official": null,
+  "jawiki": "雲峰寺",
+  "distance_km": 0.0
+ },
+ "erinji": {
+  "qid": "Q6430158",
+  "lat": 35.729917,
+  "lng": 138.713778,
+  "official": null,
+  "jawiki": "恵林寺",
+  "distance_km": 0.0
+ },
+ "kubo-hachiman": {
+  "qid": "Q11432135",
+  "lat": 35.704722,
+  "lng": 138.690056,
+  "official": null,
+  "jawiki": "大井俣窪八幡神社",
+  "distance_km": 0.0
+ },
+ "seihakuji": {
+  "qid": "Q3477895",
+  "lat": 35.693889,
+  "lng": 138.708333,
+  "official": "http://seihakuji.com/",
+  "jawiki": "清白寺",
+  "distance_km": 0.0
+ },
+ "takeda-jinja": {
+  "qid": "Q402368",
+  "lat": 35.686667,
+  "lng": 138.5775,
+  "official": "http://www.takedajinja.or.jp/",
+  "jawiki": "武田神社",
+  "distance_km": 0.0
+ },
+ "kai-zenkoji": {
+  "qid": null
+ },
+ "daizenji-katsunuma": {
+  "qid": null
+ },
+ "kai-ichinomiya-asama": {
+  "qid": null
+ },
+ "arakura-fuji-sengen": {
+  "qid": null
  }
 }
