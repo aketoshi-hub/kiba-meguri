@@ -2060,7 +2060,12 @@
   "distance_km": 0.0
  },
  "sanbutsuji": {
-  "qid": null
+  "qid": "Q139936135",
+  "lat": 35.39955,
+  "lng": 133.95622,
+  "official": null,
+  "jawiki": null,
+  "distance_km": 0.0
  },
  "tairyuji": {
   "qid": "Q11444739",
@@ -2093,7 +2098,12 @@
   "qid": null
  },
  "ojirogawa": {
-  "qid": null
+  "qid": "Q11465392",
+  "lat": 35.800268,
+  "lng": 138.356929,
+  "official": null,
+  "jawiki": "尾白川",
+  "distance_km": 0.0
  },
  "unpoji": {
   "qid": "Q11660052",
@@ -2136,15 +2146,30 @@
   "distance_km": 0.0
  },
  "kai-zenkoji": {
-  "qid": null
+  "qid": "Q6446634",
+  "lat": 35.665944,
+  "lng": 138.592889,
+  "official": null,
+  "jawiki": "甲斐善光寺",
+  "distance_km": 0.0
  },
  "daizenji-katsunuma": {
   "qid": null
  },
  "kai-ichinomiya-asama": {
-  "qid": null
+  "qid": "Q11557476",
+  "lat": 35.647758,
+  "lng": 138.697442,
+  "official": "https://asamajinja.jp",
+  "jawiki": "浅間神社 (笛吹市)",
+  "distance_km": 0.0
  },
  "arakura-fuji-sengen": {
-  "qid": null
+  "qid": "Q21652375",
+  "lat": 35.501194,
+  "lng": 138.801389,
+  "official": "https://www.city.fujiyoshida.yamanashi.jp/info/151",
+  "jawiki": "新倉山浅間公園",
+  "distance_km": 0.1
  }
 }

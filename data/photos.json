@@ -10508,7 +10508,16 @@
    "page": "https://commons.wikimedia.org/wiki/File:Nachikatsuura_Nachi_Falls_10.jpg"
   }
  ],
- "sanbutsuji": [],
+ "sanbutsuji": [
+  {
+   "src": "images/sanbutsuji/1.jpg",
+   "file": "Sanbutsuji 13.JPG",
+   "author": "Reggaeman",
+   "license": "CC BY-SA 3.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Sanbutsuji_13.JPG"
+  }
+ ],
  "tairyuji": [
   {
    "src": "images/tairyuji/1.jpg",
@@ -10644,7 +10653,16 @@
   }
  ],
  "sankoji-fujimi": [],
- "shinpukuji-fujimi": [],
+ "shinpukuji-fujimi": [
+  {
+   "src": "images/shinpukuji-fujimi/1.jpg",
+   "file": "眞福寺（足立区）.jpg",
+   "author": "Koma ab",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "page": "https://commons.wikimedia.org/wiki/File:%E7%9C%9E%E7%A6%8F%E5%AF%BA%EF%BC%88%E8%B6%B3%E7%AB%8B%E5%8C%BA%EF%BC%89.jpg"
+  }
+ ],
  "ojirogawa": [],
  "unpoji": [
   {
@@ -10784,7 +10802,56 @@
    "page": "https://commons.wikimedia.org/wiki/File:Takeda_shrine-4.jpg"
   }
  ],
- "kai-zenkoji": [],
+ "kai-zenkoji": [
+  {
+   "src": "images/kai-zenkoji/1.jpg",
+   "file": "Kai-Zenkoji-temple Kofu-city Yamanashi Japan.JPG",
+   "author": "さかおり (talk)",
+   "license": "CC BY-SA 3.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Kai-Zenkoji-temple_Kofu-city_Yamanashi_Japan.JPG"
+  },
+  {
+   "src": "images/kai-zenkoji/2.jpg",
+   "file": "Kai Zenkoji temple, part of Kai Hyakuhachi Reijō.jpg",
+   "author": "Syced",
+   "license": "CC0",
+   "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+   "page": "https://commons.wikimedia.org/wiki/File:Kai_Zenkoji_temple,_part_of_Kai_Hyakuhachi_Reij%C5%8D.jpg"
+  },
+  {
+   "src": "images/kai-zenkoji/3.jpg",
+   "file": "Kai Zenkoji-1.jpg",
+   "author": "江戸村のとくぞう",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Kai_Zenkoji-1.jpg"
+  },
+  {
+   "src": "images/kai-zenkoji/4.jpg",
+   "file": "Kai Zenkouji Temple from the gate.jpg",
+   "author": "Takuro1202",
+   "license": "CC BY-SA 3.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Kai_Zenkouji_Temple_from_the_gate.jpg"
+  },
+  {
+   "src": "images/kai-zenkoji/5.jpg",
+   "file": "Kai-Zenkoji-temple hall of a Buddhist temple inside №1.JPG",
+   "author": "さかおり (talk)",
+   "license": "CC BY-SA 3.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Kai-Zenkoji-temple_hall_of_a_Buddhist_temple_inside_%E2%84%961.JPG"
+  },
+  {
+   "src": "images/kai-zenkoji/6.jpg",
+   "file": "Kai-Zenkoji-temple hall of a Buddhist temple inside №2.JPG",
+   "author": "さかおり (talk)",
+   "license": "CC BY-SA 3.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Kai-Zenkoji-temple_hall_of_a_Buddhist_temple_inside_%E2%84%962.JPG"
+  }
+ ],
  "daizenji-katsunuma": [
   {
    "src": "images/daizenji-katsunuma/1.jpg",
@@ -10819,6 +10886,64 @@
    "page": "https://commons.wikimedia.org/wiki/File:%E5%A4%A7%E5%96%84%E5%AF%BA_%E5%B1%B1%E6%A2%A8%E7%9C%8C.jpg"
   }
  ],
- "kai-ichinomiya-asama": [],
- "arakura-fuji-sengen": []
+ "kai-ichinomiya-asama": [
+  {
+   "src": "images/kai-ichinomiya-asama/1.jpg",
+   "file": "Asama-jinja (Fuefuki), haiden-1.jpg",
+   "author": "Saigen Jiro",
+   "license": "CC0",
+   "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+   "page": "https://commons.wikimedia.org/wiki/File:Asama-jinja_(Fuefuki),_haiden-1.jpg"
+  }
+ ],
+ "arakura-fuji-sengen": [
+  {
+   "src": "images/arakura-fuji-sengen/1.jpg",
+   "file": "Arakurayama Sengen Park - Japan.jpg",
+   "author": "Otto Domes",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Arakurayama_Sengen_Park_-_Japan.jpg"
+  },
+  {
+   "src": "images/arakura-fuji-sengen/2.jpg",
+   "file": "Arakurayama Sengen Park 01.jpg",
+   "author": "Olaf2",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Arakurayama_Sengen_Park_01.jpg"
+  },
+  {
+   "src": "images/arakura-fuji-sengen/3.jpg",
+   "file": "Arakurayama Sengen Park 02.jpg",
+   "author": "Olaf2",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Arakurayama_Sengen_Park_02.jpg"
+  },
+  {
+   "src": "images/arakura-fuji-sengen/4.jpg",
+   "file": "Arakurayama Sengen Park 03.jpg",
+   "author": "Olaf2",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Arakurayama_Sengen_Park_03.jpg"
+  },
+  {
+   "src": "images/arakura-fuji-sengen/5.jpg",
+   "file": "Arakurayama Sengen Park 04.jpg",
+   "author": "Olaf2",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Arakurayama_Sengen_Park_04.jpg"
+  },
+  {
+   "src": "images/arakura-fuji-sengen/6.jpg",
+   "file": "Arakurayama Sengen Park 05.jpg",
+   "author": "Olaf2",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Arakurayama_Sengen_Park_05.jpg"
+  }
+ ]
 }
