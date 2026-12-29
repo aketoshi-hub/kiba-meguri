@@ -6,6 +6,7 @@ from __future__ import annotations
 
 import html
 import json
+import re
 import shutil
 import sys
 import urllib.parse
@@ -300,6 +301,9 @@ def large_badge(s: dict) -> str:
     return f'<span class="park {cls}">{lab}</span>'
 
 
+CITY_JSON = re.search(r'const CITY=(\{.*?\});', (ROOT / 'site' / 'kyusei.js').read_text(encoding='utf-8')).group(1)
+
+
 def qnorm(x: str) -> str:
     import re, unicodedata
     x = unicodedata.normalize("NFKC", x or "").lower()
@@ -385,7 +389,7 @@ def build_index(spots: list[dict]) -> str:
 </div></section>
 <div class="kinds-big" id="kb">{kinds_big}</div>
 <div class="qbox"><input id="q" type="search" placeholder="名前で探す（例：本栖湖、華厳の滝、ほんすこ）" autocomplete="off" enterkeyhint="search"></div>
-<div class="nearbox"><button id="nearbtn" type="button">📍 現在地の近くを探す</button><select id="nearr" style="display:none"><option value="30">30km以内</option><option value="50" selected>50km以内</option><option value="100">100km以内</option><option value="0">全国</option></select><span class="note" id="nearmsg"></span></div><div id="nearlist"></div>
+<div class="nearbox"><button id="nearbtn" type="button">📍 現在地の近くを探す</button><select id="nearpref"><option value="">または県から（県庁から近い順）</option>{"".join(f'<option>{x}</option>' for x in PREF_ORDER)}</select><select id="nearr" style="display:none"><option value="30">30km以内</option><option value="50" selected>50km以内</option><option value="100">100km以内</option><option value="0">全国</option></select><span class="note" id="nearmsg"></span></div><div id="nearlist"></div>
 <div class="filters">
 <div class="lab">地方</div><div class="chips">{rg}</div>
 <div class="lab">種類</div><div class="chips">{kinds_row}</div>
@@ -429,21 +433,29 @@ document.querySelectorAll('.filters .chip').forEach(b=>b.addEventListener('click
 document.getElementById('prefsel').onchange=ev=>{{const v=ev.target.value;document.querySelectorAll('.filters .chip.on').forEach(x=>x.classList.remove('on'));for(const k in sel)delete sel[k];
  if(v){{sel.pref=v;document.querySelectorAll('.chip[data-k="pref"]').forEach(x=>x.classList.toggle('on',x.dataset.v===v))}}apply();ev.target.value=v}};
 apply();
-const NT={{top:'現在地から近い気場',km:n=>'現在地から約'+n+'km',gm:'Googleマップで道順',none:'この範囲には見つからない。範囲を広げてみて。',ok:'近い順に並べた',ng:'現在地を取得できなかった。ブラウザの位置情報を許可してほしい。',wait:'現在地を確認中…'}};
-var here=null;
+const NT={{topf:'選んだ県から近い気場',kmf:(f,n)=>f+'（県庁）から約'+n+'km',top:'現在地から近い気場',km:n=>'現在地から約'+n+'km',gm:'Googleマップで道順',none:'この範囲には見つからない。範囲を広げてみて。',ok:'近い順に並べた',ng:'今は現在地がうまく取れなかった（Wi-Fiや電波の状態による）。右の「県から」でも探せる。',deny:'位置情報の使用がブロックされている。アドレスバー左のアイコン→「サイトの設定」→「位置情報」を「許可」にして、もう一度押してほしい。Macは「システム設定」→「プライバシーとセキュリティ」→「位置情報サービス」でブラウザをオンに。',retry:'もう少し時間をかけて現在地を探している…',frompref:'県庁所在地から近い順に並べた',wait:'現在地を確認中…'}};
+var here=null,nearFrom='';function nkm(n){{return nearFrom?NT.kmf(nearFrom,n):NT.km(n)}}
 function nearOK(c){{const r=+document.getElementById('nearr').value;return !here||!r||(+c.dataset.km<=r)}}
 function nearList(){{if(!here)return;const cs=[...document.querySelectorAll('#grid .card')].filter(c=>c.style.display!=='none').slice(0,5);
- document.getElementById('nearlist').innerHTML=cs.length?'<b>'+NT.top+'</b><ol>'+cs.map(c=>'<li><a href="'+c.getAttribute('href')+'">'+c.querySelector('.nm').textContent+'</a> '+NT.km(Math.round(+c.dataset.km))+'<a class="gm" href="'+c.dataset.gm+'" target="_blank" rel="noopener">'+NT.gm+'</a></li>').join('')+'</ol>':'<p>'+NT.none+'</p>'}}
+ document.getElementById('nearlist').innerHTML=cs.length?'<b>'+(nearFrom?NT.topf:NT.top)+'</b><ol>'+cs.map(c=>'<li><a href="'+c.getAttribute('href')+'">'+c.querySelector('.nm').textContent+'</a> '+nkm(Math.round(+c.dataset.km))+'<a class="gm" href="'+c.dataset.gm+'" target="_blank" rel="noopener">'+NT.gm+'</a></li>').join('')+'</ol>':'<p>'+NT.none+'</p>'}}
 function nearSet(la,ln){{here=[la,ln];const R=Math.PI/180,g=document.getElementById('grid');
  const cs=[...g.querySelectorAll('.card')];cs.forEach(c=>{{const [a,b]=c.dataset.ll.split(',').map(Number);
   const x=Math.sin((a-la)*R/2)**2+Math.cos(la*R)*Math.cos(a*R)*Math.sin((b-ln)*R/2)**2;c.dataset.km=(2*6371*Math.asin(Math.sqrt(x))).toFixed(1);
-  let k=c.querySelector('.kmb');if(!k){{k=document.createElement('span');k.className='kmb';c.querySelector('.bd').prepend(k)}}k.textContent=NT.km(Math.round(+c.dataset.km))}});
+  let k=c.querySelector('.kmb');if(!k){{k=document.createElement('span');k.className='kmb';c.querySelector('.bd').prepend(k)}}k.textContent=nkm(Math.round(+c.dataset.km))}});
  cs.sort((p,q)=>p.dataset.km-q.dataset.km).forEach(c=>g.appendChild(c));
  document.getElementById('nearr').style.display='';document.getElementById('nearmsg').textContent=NT.ok;apply();nearList();
  document.getElementById('nearlist').scrollIntoView({{behavior:'smooth',block:'start'}})}}
+const CITY_LL={CITY_JSON};
+function nearErr(err,m){{m.innerHTML=(err&&err.code===1)?NT.deny:NT.ng}}
 document.getElementById('nearbtn').onclick=()=>{{const m=document.getElementById('nearmsg');
- if(!navigator.geolocation){{m.textContent=NT.ng;return}}m.textContent=NT.wait;
- navigator.geolocation.getCurrentPosition(p=>nearSet(p.coords.latitude,p.coords.longitude),()=>{{m.textContent=NT.ng}},{{enableHighAccuracy:false,timeout:15000,maximumAge:300000}})}};
+ if(!navigator.geolocation){{m.innerHTML=NT.ng;return}}m.textContent=NT.wait;
+ const ok=p=>{{document.getElementById('nearpref').value='';nearFrom='';nearSet(p.coords.latitude,p.coords.longitude)}};
+ navigator.geolocation.getCurrentPosition(ok,e1=>{{
+  if(e1&&e1.code===1){{nearErr(e1,m);return}}
+  m.textContent=NT.retry;navigator.geolocation.getCurrentPosition(ok,e2=>nearErr(e2,m),{{enableHighAccuracy:true,timeout:45000,maximumAge:0}})}},
+  {{enableHighAccuracy:false,timeout:30000,maximumAge:600000}})}};
+document.getElementById('nearpref').onchange=ev=>{{const v=ev.target.value;if(!v||!CITY_LL[v])return;
+ nearFrom=v;nearSet(CITY_LL[v][0],CITY_LL[v][1]);document.getElementById('nearmsg').textContent=NT.frompref}};
 document.getElementById('nearr').onchange=()=>{{apply();nearList()}};
 document.getElementById('reset').onclick=()=>{{document.getElementById('q').value='';for(const k in sel)delete sel[k];document.querySelectorAll('.filters .chip.on').forEach(x=>x.classList.remove('on'));apply()}};
 </script>"""

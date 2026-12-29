@@ -159,7 +159,7 @@ def build_index(spots: list[dict], T: dict) -> str:
 </div></section>
 <div class="kinds-big" id="kb">{big}</div>
 <div class="qbox"><input id="q" type="search" placeholder="Search by name (e.g. Lake Motosu, Kegon Falls)" autocomplete="off" enterkeyhint="search"></div>
-<div class="nearbox"><button id="nearbtn" type="button">📍 Find spots near me</button><select id="nearr" style="display:none"><option value="30">Within 30 km</option><option value="50" selected>Within 50 km</option><option value="100">Within 100 km</option><option value="0">All of Japan</option></select><span class="note" id="nearmsg"></span></div><div id="nearlist"></div>
+<div class="nearbox"><button id="nearbtn" type="button">📍 Find spots near me</button><select id="nearpref"><option value="">or start from a prefecture</option>{"".join(f'<option value="{x}">{e(PREF_EN.get(x, x))}</option>' for x in B.PREF_ORDER)}</select><select id="nearr" style="display:none"><option value="30">Within 30 km</option><option value="50" selected>Within 50 km</option><option value="100">Within 100 km</option><option value="0">All of Japan</option></select><span class="note" id="nearmsg"></span></div><div id="nearlist"></div>
 <div class="filters">
 <div class="lab">Region</div><div class="chips">{rg}</div>
 <div class="lab">Prefecture</div><div class="chips" id="prefs"><select id="prefsel" style="padding:7px 10px;border-radius:999px;border:1px solid var(--line);font-size:14px;font-family:inherit;background:#fff">{prefopts}</select>{pf}</div>
@@ -196,21 +196,29 @@ document.querySelectorAll('#kb button').forEach(b=>b.addEventListener('click',()
  const c=document.querySelector('.chip[data-k="kind"][data-v="'+b.dataset.kind+'"]');if(c)c.click();
  document.querySelectorAll('#kb button').forEach(x=>x.classList.toggle('on',x===b&&c&&c.classList.contains('on')));
  document.querySelector('.count').scrollIntoView({{behavior:'smooth',block:'start'}})}}));
-const NT={{top:'Nearest power spots',km:n=>'About '+n+' km away',gm:'Directions in Google Maps',none:'Nothing in this range. Try a wider one.',ok:'Sorted by distance',ng:'Could not get your location. Please allow location access in your browser.',wait:'Finding your location…'}};
-var here=null;
+const NT={{topf:'Nearest power spots from there',kmf:(f,n)=>'About '+n+' km from '+f,top:'Nearest power spots',km:n=>'About '+n+' km away',gm:'Directions in Google Maps',none:'Nothing in this range. Try a wider one.',ok:'Sorted by distance',ng:'Could not get your location this time (it depends on Wi-Fi or signal). You can pick a prefecture instead.',deny:'Location access is blocked. Allow it from the icon at the left of the address bar (Site settings → Location), then try again. On a Mac, also turn on Location Services for your browser in System Settings → Privacy &amp; Security.',retry:'Still trying to find your location…',frompref:'Sorted by distance from the prefectural capital',wait:'Finding your location…'}};
+var here=null,nearFrom='';function nkm(n){{return nearFrom?NT.kmf(nearFrom,n):NT.km(n)}}
 function nearOK(c){{const r=+document.getElementById('nearr').value;return !here||!r||(+c.dataset.km<=r)}}
 function nearList(){{if(!here)return;const cs=[...document.querySelectorAll('#grid .card')].filter(c=>c.style.display!=='none').slice(0,5);
- document.getElementById('nearlist').innerHTML=cs.length?'<b>'+NT.top+'</b><ol>'+cs.map(c=>'<li><a href="'+c.getAttribute('href')+'">'+c.querySelector('.nm').textContent+'</a> '+NT.km(Math.round(+c.dataset.km))+'<a class="gm" href="'+c.dataset.gm+'" target="_blank" rel="noopener">'+NT.gm+'</a></li>').join('')+'</ol>':'<p>'+NT.none+'</p>'}}
+ document.getElementById('nearlist').innerHTML=cs.length?'<b>'+(nearFrom?NT.topf:NT.top)+'</b><ol>'+cs.map(c=>'<li><a href="'+c.getAttribute('href')+'">'+c.querySelector('.nm').textContent+'</a> '+nkm(Math.round(+c.dataset.km))+'<a class="gm" href="'+c.dataset.gm+'" target="_blank" rel="noopener">'+NT.gm+'</a></li>').join('')+'</ol>':'<p>'+NT.none+'</p>'}}
 function nearSet(la,ln){{here=[la,ln];const R=Math.PI/180,g=document.getElementById('grid');
  const cs=[...g.querySelectorAll('.card')];cs.forEach(c=>{{const [a,b]=c.dataset.ll.split(',').map(Number);
   const x=Math.sin((a-la)*R/2)**2+Math.cos(la*R)*Math.cos(a*R)*Math.sin((b-ln)*R/2)**2;c.dataset.km=(2*6371*Math.asin(Math.sqrt(x))).toFixed(1);
-  let k=c.querySelector('.kmb');if(!k){{k=document.createElement('span');k.className='kmb';c.querySelector('.bd').prepend(k)}}k.textContent=NT.km(Math.round(+c.dataset.km))}});
+  let k=c.querySelector('.kmb');if(!k){{k=document.createElement('span');k.className='kmb';c.querySelector('.bd').prepend(k)}}k.textContent=nkm(Math.round(+c.dataset.km))}});
  cs.sort((p,q)=>p.dataset.km-q.dataset.km).forEach(c=>g.appendChild(c));
  document.getElementById('nearr').style.display='';document.getElementById('nearmsg').textContent=NT.ok;apply();nearList();
  document.getElementById('nearlist').scrollIntoView({{behavior:'smooth',block:'start'}})}}
+const CITY_LL={B.CITY_JSON};
+function nearErr(err,m){{m.innerHTML=(err&&err.code===1)?NT.deny:NT.ng}}
 document.getElementById('nearbtn').onclick=()=>{{const m=document.getElementById('nearmsg');
- if(!navigator.geolocation){{m.textContent=NT.ng;return}}m.textContent=NT.wait;
- navigator.geolocation.getCurrentPosition(p=>nearSet(p.coords.latitude,p.coords.longitude),()=>{{m.textContent=NT.ng}},{{enableHighAccuracy:false,timeout:15000,maximumAge:300000}})}};
+ if(!navigator.geolocation){{m.innerHTML=NT.ng;return}}m.textContent=NT.wait;
+ const ok=p=>{{document.getElementById('nearpref').value='';nearFrom='';nearSet(p.coords.latitude,p.coords.longitude)}};
+ navigator.geolocation.getCurrentPosition(ok,e1=>{{
+  if(e1&&e1.code===1){{nearErr(e1,m);return}}
+  m.textContent=NT.retry;navigator.geolocation.getCurrentPosition(ok,e2=>nearErr(e2,m),{{enableHighAccuracy:true,timeout:45000,maximumAge:0}})}},
+  {{enableHighAccuracy:false,timeout:30000,maximumAge:600000}})}};
+document.getElementById('nearpref').onchange=ev=>{{const v=ev.target.value;if(!v||!CITY_LL[v])return;
+ nearFrom=ev.target.selectedOptions[0].textContent;nearSet(CITY_LL[v][0],CITY_LL[v][1]);document.getElementById('nearmsg').textContent=NT.frompref}};
 document.getElementById('nearr').onchange=()=>{{apply();nearList()}};
 document.getElementById('reset').onclick=()=>{{document.getElementById('q').value='';for(const k in sel)delete sel[k];document.querySelectorAll('.filters .chip.on').forEach(x=>x.classList.remove('on'));apply()}};
 apply();
