@@ -336,7 +336,7 @@ def build_map(spots: list[dict], T: dict) -> str:
     body = f"""<div class="hero" style="padding-bottom:16px"><h1>Map</h1><p>Tap a pin to open the spot. Use “Sort by distance” to find spots near you.</p></div>
 <div id="map"></div>
 <p><button class="btn" id="near" style="width:100%;margin-top:12px;cursor:pointer">Sort by distance from me</button></p>
-<ol id="list" class="plain"></ol>
+<select id="mpref" style="width:100%;margin-top:8px;padding:10px;border-radius:10px;border:1px solid var(--line);font-size:15px"><option value="">No location? Pick a prefecture instead</option>{"".join(f'<option value="{x}">{e(PREF_EN.get(x, x))}</option>' for x in B.PREF_ORDER)}</select><p class="note" id="mmsg"></p><ol id="list" class="plain"></ol>
 <p class="note">Map tiles: <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">© OpenStreetMap contributors</a></p>
 <script>
 const P={json.dumps(pts, ensure_ascii=False)};
@@ -344,14 +344,20 @@ const m=L.map('map').setView([36.2,137.8],5);
 L.tileLayer('https://tile.openstreetmap.org/{{z}}/{{x}}/{{y}}.png',{{maxZoom:18,attribution:'© OpenStreetMap contributors'}}).addTo(m);
 P.forEach(p=>L.marker([p.lat,p.lng]).addTo(m).bindPopup((p.img?'<img src="/'+p.img+'" style="width:200px;height:120px;object-fit:cover;border-radius:6px"><br>':'')+'<b>'+p.name+'</b><br>'+p.pref+'<br><a href="../spots/'+p.id+'/">Details</a>　<a href="'+p.g+'" target="_blank">Google Maps</a>'));
 function km(a,b,c,d){{const R=6371,r=Math.PI/180,x=Math.sin((c-a)*r/2)**2+Math.cos(a*r)*Math.cos(c*r)*Math.sin((d-b)*r/2)**2;return 2*R*Math.asin(Math.sqrt(x))}}
-document.getElementById('near').onclick=()=>{{
- if(!navigator.geolocation)return;
- navigator.geolocation.getCurrentPosition(pos=>{{const la=pos.coords.latitude,ln=pos.coords.longitude;
-  const s=P.map(p=>({{...p,d:km(la,ln,p.lat,p.lng)}})).sort((a,b)=>a.d-b.d);
-  document.getElementById('list').innerHTML=s.map(p=>'<li><a href="../spots/'+p.id+'/">'+p.name+'</a> ('+p.pref+') about '+Math.round(p.d)+' km</li>').join('');
-  m.setView([la,ln],7);L.circleMarker([la,ln],{{radius:7,color:'#a8432f'}}).addTo(m);
- }},()=>{{document.getElementById('list').innerHTML='<li>Could not get your location. Please check location permission.</li>'}});
-}};
+const CITY_LL={B.CITY_JSON};let meMk=null;
+function sortFrom(la,ln){{const s=P.map(p=>({{...p,d:km(la,ln,p.lat,p.lng)}})).sort((a,b)=>a.d-b.d);
+ document.getElementById('list').innerHTML=s.slice(0,40).map(p=>'<li><a href="../spots/'+p.id+'/">'+p.name+'</a> ('+p.pref+') about '+Math.round(p.d)+' km</li>').join('');
+ m.setView([la,ln],8);if(meMk)m.removeLayer(meMk);meMk=L.circleMarker([la,ln],{{radius:8,color:'#a8432f'}}).addTo(m);
+ document.getElementById('list').scrollIntoView({{behavior:'smooth',block:'start'}})}}
+function mErr(err){{document.getElementById('mmsg').innerHTML=(err&&err.code===1)?'Location access is blocked. Allow it from the icon at the left of the address bar (Site settings → Location), then try again.':'Could not get your location this time. On a Mac, check that Location Services is on for your browser (System Settings → Privacy &amp; Security) and that Wi-Fi is on. You can also pick a prefecture below.'}}
+document.getElementById('near').onclick=()=>{{const g=document.getElementById('mmsg');
+ if(!navigator.geolocation){{mErr(null);return}}g.textContent='Finding your location…';
+ const ok=pos=>{{g.textContent='';document.getElementById('mpref').value='';sortFrom(pos.coords.latitude,pos.coords.longitude)}};
+ navigator.geolocation.getCurrentPosition(ok,e1=>{{if(e1&&e1.code===1){{mErr(e1);return}}
+  g.textContent='Still trying to find your location…';navigator.geolocation.getCurrentPosition(ok,mErr,{{enableHighAccuracy:true,timeout:45000,maximumAge:0}})}},
+  {{enableHighAccuracy:false,timeout:30000,maximumAge:600000}})}};
+document.getElementById('mpref').onchange=ev=>{{const v=ev.target.value;if(!v||!CITY_LL[v])return;
+ sortFrom(CITY_LL[v][0],CITY_LL[v][1]);document.getElementById('mmsg').textContent='Sorted by distance from the prefectural capital'}};
 </script>"""
     return page("Map", body, path="map/", nav="map", depth=1, extra_head=head, desc="All power spots on a map of Japan.")
 

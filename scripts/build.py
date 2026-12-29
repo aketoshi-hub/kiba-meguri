@@ -86,7 +86,7 @@ body{margin:0;background:var(--paper);color:var(--ink);font-family:"Noto Sans JP
 line-height:1.85;font-size:16px}
 a{color:var(--indigo)}
 .serif{font-family:"Noto Serif JP",serif}
-header.site{position:sticky;top:0;z-index:20;background:rgba(246,242,234,.94);backdrop-filter:blur(6px);
+header.site{position:sticky;top:0;z-index:1000;background:rgba(246,242,234,.94);backdrop-filter:blur(6px);
 border-bottom:1px solid var(--line)}
 header.site .in{max-width:1080px;margin:0 auto;padding:10px 16px;display:flex;align-items:center;gap:16px;flex-wrap:wrap}
 .logo{font-family:"Noto Serif JP",serif;font-weight:700;font-size:clamp(20px,5.4vw,26px);color:var(--ink);text-decoration:none;letter-spacing:.08em}
@@ -229,7 +229,7 @@ ul.plain{padding-left:18px;margin:0}
 .mienai{display:block;margin-top:30px;padding:16px;border-radius:14px;background:var(--indigo);color:#fff;text-decoration:none}
 .mienai small{opacity:.8}
 footer{border-top:1px solid var(--line);padding:24px 16px;text-align:center;font-size:12px;color:var(--ink2)}
-#map{height:70vh;min-height:420px;border-radius:14px;border:1px solid var(--line)}
+#map{position:relative;z-index:0;height:70vh;min-height:420px;border-radius:14px;border:1px solid var(--line)}
 .form{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px}
 .form label{display:block;font-size:13px;color:var(--ink2);margin:12px 0 4px}
 .form input,.form select{width:100%;padding:11px 12px;font-size:16px;border:1px solid var(--line);border-radius:10px;background:#fff;font-family:inherit}
@@ -433,7 +433,7 @@ document.querySelectorAll('.filters .chip').forEach(b=>b.addEventListener('click
 document.getElementById('prefsel').onchange=ev=>{{const v=ev.target.value;document.querySelectorAll('.filters .chip.on').forEach(x=>x.classList.remove('on'));for(const k in sel)delete sel[k];
  if(v){{sel.pref=v;document.querySelectorAll('.chip[data-k="pref"]').forEach(x=>x.classList.toggle('on',x.dataset.v===v))}}apply();ev.target.value=v}};
 apply();
-const NT={{topf:'選んだ県から近い気場',kmf:(f,n)=>f+'（県庁）から約'+n+'km',top:'現在地から近い気場',km:n=>'現在地から約'+n+'km',gm:'Googleマップで道順',none:'この範囲には見つからない。範囲を広げてみて。',ok:'近い順に並べた',ng:'今は現在地がうまく取れなかった（Wi-Fiや電波の状態による）。右の「県から」でも探せる。',deny:'位置情報の使用がブロックされている。アドレスバー左のアイコン→「サイトの設定」→「位置情報」を「許可」にして、もう一度押してほしい。Macは「システム設定」→「プライバシーとセキュリティ」→「位置情報サービス」でブラウザをオンに。',retry:'もう少し時間をかけて現在地を探している…',frompref:'県庁所在地から近い順に並べた',wait:'現在地を確認中…'}};
+const NT={{topf:'選んだ県から近い気場',kmf:(f,n)=>f+'（県庁）から約'+n+'km',top:'現在地から近い気場',km:n=>'現在地から約'+n+'km',gm:'Googleマップで道順',none:'この範囲には見つからない。範囲を広げてみて。',ok:'近い順に並べた',ng:'今は現在地がうまく取れなかった。Macなら「システム設定」→「プライバシーとセキュリティ」→「位置情報サービス」でChromeがオンか、Wi-Fiがオンかを確かめてほしい。右の「県から」でも探せる。',deny:'位置情報の使用がブロックされている。アドレスバー左のアイコン→「サイトの設定」→「位置情報」を「許可」にして、もう一度押してほしい。Macは「システム設定」→「プライバシーとセキュリティ」→「位置情報サービス」でブラウザをオンに。',retry:'もう少し時間をかけて現在地を探している…',frompref:'県庁所在地から近い順に並べた',wait:'現在地を確認中…'}};
 var here=null,nearFrom='';function nkm(n){{return nearFrom?NT.kmf(nearFrom,n):NT.km(n)}}
 function nearOK(c){{const r=+document.getElementById('nearr').value;return !here||!r||(+c.dataset.km<=r)}}
 function nearList(){{if(!here)return;const cs=[...document.querySelectorAll('#grid .card')].filter(c=>c.style.display!=='none').slice(0,5);
@@ -724,7 +724,7 @@ def build_map(spots: list[dict]) -> str:
     body = f"""<div class="hero" style="padding-bottom:16px"><h1>地図でさがす</h1><p>ピンを押すと、その場所のページへ進める。「現在地から近い順」で、今いる場所の近くも探せる。</p></div>
 <div id="map"></div>
 <p><button class="btn" id="near" style="width:100%;margin-top:12px;cursor:pointer">現在地から近い順に並べる</button></p>
-<ol id="list" class="plain"></ol>
+<select id="mpref" style="width:100%;margin-top:8px;padding:10px;border-radius:10px;border:1px solid var(--line);font-size:15px"><option value="">現在地が取れないときは、県を選ぶ（県庁から近い順）</option>{"".join(f"<option>{x}</option>" for x in PREF_ORDER)}</select><p class="note" id="mmsg"></p><ol id="list" class="plain"></ol>
 <div class="side" style="margin:14px 0"><b>Googleマップに全部入れる</b><br>
 <a href="/kiba-meguri.kml" download>パワースポットめぐりの全スポット（KMLファイル）</a>をダウンロードして、<a href="https://www.google.com/maps/d/" target="_blank" rel="noopener">Googleマイマップ</a>で「新しい地図を作成」→「インポート」で読み込むと、Googleマップのアプリの「保存済み」→「マップ」からいつでも見られる。</div>
 <p class="note">地図：<a href="https://maps.gsi.go.jp/development/ichiran.html" target="_blank" rel="noopener">地理院タイル</a>（国土地理院）</p>
@@ -734,14 +734,20 @@ const m=L.map('map').setView([36.2,137.8],5);
 L.tileLayer('https://cyberjapandata.gsi.go.jp/xyz/pale/{{z}}/{{x}}/{{y}}.png',{{maxZoom:18,attribution:'<a href="https://maps.gsi.go.jp/development/ichiran.html">地理院タイル</a>'}}).addTo(m);
 P.forEach(p=>L.marker([p.lat,p.lng]).addTo(m).bindPopup((p.img?'<img src="/'+p.img+'" style="width:200px;height:120px;object-fit:cover;border-radius:6px"><br>':'')+'<b>'+p.name+'</b><br>'+p.pref+'<br><a href="../spots/'+p.id+'/">くわしく見る</a>　<a href="'+p.g+'" target="_blank">Googleマップ</a>　<a href="'+p.nav+'" target="_blank">ナビ</a>'));
 function km(a,b,c,d){{const R=6371,r=Math.PI/180,x=Math.sin((c-a)*r/2)**2+Math.cos(a*r)*Math.cos(c*r)*Math.sin((d-b)*r/2)**2;return 2*R*Math.asin(Math.sqrt(x))}}
-document.getElementById('near').onclick=()=>{{
- if(!navigator.geolocation){{alert('この端末では現在地が使えない');return}}
- navigator.geolocation.getCurrentPosition(pos=>{{const la=pos.coords.latitude,ln=pos.coords.longitude;
-  const s=P.map(p=>({{...p,d:km(la,ln,p.lat,p.lng)}})).sort((a,b)=>a.d-b.d);
-  document.getElementById('list').innerHTML=s.map(p=>'<li><a href="../spots/'+p.id+'/">'+p.name+'</a>（'+p.pref+'）約'+Math.round(p.d)+'km</li>').join('');
-  m.setView([la,ln],7);L.circleMarker([la,ln],{{radius:7,color:'#a8432f'}}).addTo(m);
- }},()=>{{document.getElementById('list').innerHTML='<li>現在地を取得できなかった。端末の位置情報の許可を確かめてほしい。</li>'}});
-}};
+const CITY_LL={CITY_JSON};let meMk=null;
+function sortFrom(la,ln){{const s=P.map(p=>({{...p,d:km(la,ln,p.lat,p.lng)}})).sort((a,b)=>a.d-b.d);
+ document.getElementById('list').innerHTML=s.slice(0,40).map(p=>'<li><a href="../spots/'+p.id+'/">'+p.name+'</a>（'+p.pref+'）約'+Math.round(p.d)+'km</li>').join('');
+ m.setView([la,ln],8);if(meMk)m.removeLayer(meMk);meMk=L.circleMarker([la,ln],{{radius:8,color:'#a8432f'}}).addTo(m);
+ document.getElementById('list').scrollIntoView({{behavior:'smooth',block:'start'}})}}
+function mErr(err){{document.getElementById('mmsg').innerHTML=(err&&err.code===1)?'位置情報の使用がブロックされている。アドレスバー左のアイコン→「サイトの設定」→「位置情報」を「許可」にして、もう一度押してほしい。':'今は現在地がうまく取れなかった。Macなら「システム設定」→「プライバシーとセキュリティ」→「位置情報サービス」でChromeがオンか、Wi-Fiがオンかを確かめてほしい。下の「県を選ぶ」でも探せる。'}}
+document.getElementById('near').onclick=()=>{{const g=document.getElementById('mmsg');
+ if(!navigator.geolocation){{mErr(null);return}}g.textContent='現在地を確認中…';
+ const ok=pos=>{{g.textContent='';document.getElementById('mpref').value='';sortFrom(pos.coords.latitude,pos.coords.longitude)}};
+ navigator.geolocation.getCurrentPosition(ok,e1=>{{if(e1&&e1.code===1){{mErr(e1);return}}
+  g.textContent='もう少し時間をかけて現在地を探している…';navigator.geolocation.getCurrentPosition(ok,mErr,{{enableHighAccuracy:true,timeout:45000,maximumAge:0}})}},
+  {{enableHighAccuracy:false,timeout:30000,maximumAge:600000}})}};
+document.getElementById('mpref').onchange=ev=>{{const v=ev.target.value;if(!v||!CITY_LL[v])return;
+ sortFrom(CITY_LL[v][0],CITY_LL[v][1]);document.getElementById('mmsg').textContent='県庁所在地から近い順に並べた'}};
 </script>"""
     return page("地図でさがす", body, path="map/", desc="全国の気場を地図でさがす。", nav="map", extra_head=head, depth=1)
 
