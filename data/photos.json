@@ -10114,14 +10114,6 @@
  ],
  "rinnoji": [
   {
-   "src": "images/rinnoji/1.jpg",
-   "file": "Treasure house of Rinnoji Temple.JPG",
-   "author": "そらみみ",
-   "license": "CC BY-SA 3.0",
-   "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
-   "page": "https://commons.wikimedia.org/wiki/File:Treasure_house_of_Rinnoji_Temple.JPG"
-  },
-  {
    "src": "images/rinnoji/2.jpg",
    "file": "View in front of Hondo of Rinnoji Temple.JPG",
    "author": "そらみみ",
@@ -10162,22 +10154,6 @@
    "license": "CC BY 2.0",
    "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
    "page": "https://commons.wikimedia.org/wiki/File:71-1432a_Zenkoji_Temple_Nagano,_Japan_1971_(51406413565).jpg"
-  },
-  {
-   "src": "images/zenkoji/5.jpg",
-   "file": "Amulet vending machine at Zenkō-ji Temple.jpg",
-   "author": "Benlisquare",
-   "license": "CC BY-SA 4.0",
-   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
-   "page": "https://commons.wikimedia.org/wiki/File:Amulet_vending_machine_at_Zenk%C5%8D-ji_Temple.jpg"
-  },
-  {
-   "src": "images/zenkoji/6.jpg",
-   "file": "Binzuru preparation as seen from Zenkoji.jpg",
-   "author": "Chris 73",
-   "license": "CC BY-SA 3.0",
-   "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
-   "page": "https://commons.wikimedia.org/wiki/File:Binzuru_preparation_as_seen_from_Zenkoji.jpg"
   }
  ],
  "kuonji": [
@@ -10290,14 +10266,6 @@
    "page": "https://commons.wikimedia.org/wiki/File:Kiyomizu-dera,_Kyoto,_November_2016_-02.jpg"
   },
   {
-   "src": "images/kiyomizudera/2.jpg",
-   "file": "A wash basin in the shape of an urinal- I thought that was a dumb idea! (48743787956).jpg",
-   "author": "shankar s. from Poona (pune), India, India",
-   "license": "CC BY 2.0",
-   "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
-   "page": "https://commons.wikimedia.org/wiki/File:A_wash_basin_in_the_shape_of_an_urinal-_I_thought_that_was_a_dumb_idea!_(48743787956).jpg"
-  },
-  {
    "src": "images/kiyomizudera/3.jpg",
    "file": "At Kyoto 2024 485.jpg",
    "author": "Photograph by Mike Peel (www.mikepeel.net).",
@@ -10346,22 +10314,6 @@
    "license": "CC BY 3.0",
    "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
    "page": "https://commons.wikimedia.org/wiki/File:1_Chome-1_Ishiyamadera,_%C5%8Ctsu-shi,_Shiga-ken_520-0861,_Japan_-_panoramio_(1).jpg"
-  },
-  {
-   "src": "images/ishiyamadera/3.jpg",
-   "file": "Daihonzan Ishiyama-dera (Otsu Shiga) Temple hdsr S5 pn01.jpg",
-   "author": "Hyppolyte de Saint-Rambert",
-   "license": "CC BY 4.0",
-   "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
-   "page": "https://commons.wikimedia.org/wiki/File:Daihonzan_Ishiyama-dera_(Otsu_Shiga)_Temple_hdsr_S5_pn01.jpg"
-  },
-  {
-   "src": "images/ishiyamadera/4.jpg",
-   "file": "Daihonzan Ishiyama-dera (Otsu Shiga) Temple hdsr S5 pn02.jpg",
-   "author": "Hyppolyte de Saint-Rambert",
-   "license": "CC BY 4.0",
-   "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
-   "page": "https://commons.wikimedia.org/wiki/File:Daihonzan_Ishiyama-dera_(Otsu_Shiga)_Temple_hdsr_S5_pn02.jpg"
   },
   {
    "src": "images/ishiyamadera/5.jpg",
@@ -10482,14 +10434,6 @@
  ],
  "hasedera-nara": [
   {
-   "src": "images/hasedera-nara/1.jpg",
-   "file": "Hasedera,長谷寺 門前 - panoramio.jpg",
-   "author": "z tanuki",
-   "license": "CC BY 3.0",
-   "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
-   "page": "https://commons.wikimedia.org/wiki/File:Hasedera,%E9%95%B7%E8%B0%B7%E5%AF%BA_%E9%96%80%E5%89%8D_-_panoramio.jpg"
-  },
-  {
    "src": "images/hasedera-nara/2.jpg",
    "file": "Hasedera,長谷寺 - panoramio - z tanuki (3).jpg",
    "author": "z tanuki",
@@ -10540,22 +10484,6 @@
    "page": "https://commons.wikimedia.org/wiki/File:Three-storied_Pagoda_of_Seiganto-ji_and_Nachi_Falls.jpg"
   },
   {
-   "src": "images/seigantoji/2.jpg",
-   "file": "Entrance of Sandō, Nachi, Wakayama (1) Oct 26, 2019.jpg",
-   "author": "bryan...",
-   "license": "CC BY-SA 2.0",
-   "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
-   "page": "https://commons.wikimedia.org/wiki/File:Entrance_of_Sand%C5%8D,_Nachi,_Wakayama_(1)_Oct_26,_2019.jpg"
-  },
-  {
-   "src": "images/seigantoji/3.jpg",
-   "file": "Entrance of Sandō, Nachi, Wakayama (2) Oct 26, 2019.jpg",
-   "author": "bryan...",
-   "license": "CC BY-SA 2.0",
-   "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
-   "page": "https://commons.wikimedia.org/wiki/File:Entrance_of_Sand%C5%8D,_Nachi,_Wakayama_(2)_Oct_26,_2019.jpg"
-  },
-  {
    "src": "images/seigantoji/4.jpg",
    "file": "Gyoja-do-Seiganto-ji.jpg",
    "author": "うぃき野郎",
@@ -10589,14 +10517,6 @@
    "license": "CC BY-SA 3.0",
    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
    "page": "https://commons.wikimedia.org/wiki/File:Tairyuji_06.JPG"
-  },
-  {
-   "src": "images/tairyuji/2.jpg",
-   "file": "Henromiti 21b1.jpg",
-   "author": "Dokudami",
-   "license": "CC BY-SA 4.0",
-   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
-   "page": "https://commons.wikimedia.org/wiki/File:Henromiti_21b1.jpg"
   },
   {
    "src": "images/tairyuji/3.jpg",
@@ -10721,34 +10641,9 @@
    "license": "Public domain",
    "licenseUrl": "",
    "page": "https://commons.wikimedia.org/wiki/File:%E4%B8%A1%E5%AD%90%E5%AF%BA%E5%A5%A5%E3%81%AE%E9%99%A2%E6%9C%AC%E6%AE%BF.jpg"
-  },
-  {
-   "src": "images/futagoji/6.jpg",
-   "file": "両子寺崖上国東塔 (48460870586).jpg",
-   "author": "Hajime NAKANO",
-   "license": "CC BY 2.0",
-   "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
-   "page": "https://commons.wikimedia.org/wiki/File:%E4%B8%A1%E5%AD%90%E5%AF%BA%E5%B4%96%E4%B8%8A%E5%9B%BD%E6%9D%B1%E5%A1%94_(48460870586).jpg"
   }
  ],
- "sankoji-fujimi": [
-  {
-   "src": "images/sankoji-fujimi/1.jpg",
-   "file": "戸田三光寺本堂.jpg",
-   "author": "Norinoyama",
-   "license": "CC0",
-   "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
-   "page": "https://commons.wikimedia.org/wiki/File:%E6%88%B8%E7%94%B0%E4%B8%89%E5%85%89%E5%AF%BA%E6%9C%AC%E5%A0%82.jpg"
-  },
-  {
-   "src": "images/sankoji-fujimi/2.jpg",
-   "file": "第７番 第８番 三光寺.jpg",
-   "author": "Ukulele123",
-   "license": "CC0",
-   "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
-   "page": "https://commons.wikimedia.org/wiki/File:%E7%AC%AC%EF%BC%97%E7%95%AA_%E7%AC%AC%EF%BC%98%E7%95%AA_%E4%B8%89%E5%85%89%E5%AF%BA.jpg"
-  }
- ],
+ "sankoji-fujimi": [],
  "shinpukuji-fujimi": [],
  "ojirogawa": [],
  "unpoji": [
@@ -10769,38 +10664,6 @@
    "license": "CC BY-SA 3.0",
    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
    "page": "https://commons.wikimedia.org/wiki/File:Erinji_main_gate.JPG"
-  },
-  {
-   "src": "images/erinji/2.jpg",
-   "file": "Erinji 13.JPG",
-   "author": "Hannes Ulbricht",
-   "license": "CC BY-SA 3.0",
-   "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
-   "page": "https://commons.wikimedia.org/wiki/File:Erinji_13.JPG"
-  },
-  {
-   "src": "images/erinji/3.jpg",
-   "file": "Erinji 17.JPG",
-   "author": "Hannes Ulbricht",
-   "license": "CC BY-SA 3.0",
-   "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
-   "page": "https://commons.wikimedia.org/wiki/File:Erinji_17.JPG"
-  },
-  {
-   "src": "images/erinji/4.jpg",
-   "file": "Erinji 23.JPG",
-   "author": "Hannes Ulbricht",
-   "license": "CC BY-SA 3.0",
-   "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
-   "page": "https://commons.wikimedia.org/wiki/File:Erinji_23.JPG"
-  },
-  {
-   "src": "images/erinji/5.jpg",
-   "file": "Erinji 27.JPG",
-   "author": "Hannes Ulbricht",
-   "license": "CC BY-SA 3.0",
-   "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
-   "page": "https://commons.wikimedia.org/wiki/File:Erinji_27.JPG"
   },
   {
    "src": "images/erinji/6.jpg",
@@ -10897,14 +10760,6 @@
  ],
  "takeda-jinja": [
   {
-   "src": "images/takeda-jinja/1.jpg",
-   "file": "(山梨県) 風林火山で有名な武田神社にて。JR甲府駅北口から武田神社までの約2キロ、桜並木が続きます。道路の両側 - panoramio.jpg",
-   "author": "Shift",
-   "license": "CC BY-SA 3.0",
-   "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
-   "page": "https://commons.wikimedia.org/wiki/File:(%E5%B1%B1%E6%A2%A8%E7%9C%8C)_%E9%A2%A8%E6%9E%97%E7%81%AB%E5%B1%B1%E3%81%A7%E6%9C%89%E5%90%8D%E3%81%AA%E6%AD%A6%E7%94%B0%E7%A5%9E%E7%A4%BE%E3%81%AB%E3%81%A6%E3%80%82JR%E7%94%B2%E5%BA%9C%E9%A7%85%E5%8C%97%E5%8F%A3%E3%81%8B%E3%82%89%E6%AD%A6%E7%94%B0%E7%A5%9E%E7%A4%BE%E3%81%BE%E3%81%A7%E3%81%AE%E7%B4%842%E3%82%AD%E3%83%AD%E3%80%81%E6%A1%9C%E4%B8%A6%E6%9C%A8%E3%81%8C%E7%B6%9A%E3%81%8D%E3%81%BE%E3%81%99%E3%80%82%E9%81%93%E8%B7%AF%E3%81%AE%E4%B8%A1%E5%81%B4_-_panoramio.jpg"
-  },
-  {
    "src": "images/takeda-jinja/2.jpg",
    "file": "KofuTakedaJinja2.jpg",
    "author": "No machine-readable author provided. Fg2 assumed (based on copyright claims).",
@@ -10927,22 +10782,6 @@
    "license": "CC0",
    "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
    "page": "https://commons.wikimedia.org/wiki/File:Takeda_shrine-4.jpg"
-  },
-  {
-   "src": "images/takeda-jinja/5.jpg",
-   "file": "Takeda water harp.jpg",
-   "author": "Drivephotographer",
-   "license": "CC0",
-   "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
-   "page": "https://commons.wikimedia.org/wiki/File:Takeda_water_harp.jpg"
-  },
-  {
-   "src": "images/takeda-jinja/6.jpg",
-   "file": "Takeda-jinja 201905a.jpg",
-   "author": "江戸村のとくぞう",
-   "license": "CC BY-SA 4.0",
-   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
-   "page": "https://commons.wikimedia.org/wiki/File:Takeda-jinja_201905a.jpg"
   }
  ],
  "kai-zenkoji": [],
@@ -10954,22 +10793,6 @@
    "license": "CC BY 3.0",
    "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
    "page": "https://commons.wikimedia.org/wiki/File:%E5%A4%A7%E5%96%84%E5%AF%BA%E6%9C%AC%E5%A0%82_-_panoramio.jpg"
-  },
-  {
-   "src": "images/daizenji-katsunuma/2.jpg",
-   "file": "大善寺の外観.jpg",
-   "author": "七寶山大善寺",
-   "license": "CC BY-SA 4.0",
-   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
-   "page": "https://commons.wikimedia.org/wiki/File:%E5%A4%A7%E5%96%84%E5%AF%BA%E3%81%AE%E5%A4%96%E8%A6%B3.jpg"
-  },
-  {
-   "src": "images/daizenji-katsunuma/3.jpg",
-   "file": "大善寺 山梨県 道2.jpg",
-   "author": "NMaia",
-   "license": "CC BY-SA 4.0",
-   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
-   "page": "https://commons.wikimedia.org/wiki/File:%E5%A4%A7%E5%96%84%E5%AF%BA_%E5%B1%B1%E6%A2%A8%E7%9C%8C_%E9%81%932.jpg"
   },
   {
    "src": "images/daizenji-katsunuma/4.jpg",
